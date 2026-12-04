@@ -4,7 +4,7 @@ This is the master plan for moving ShowTime off Vercel + Render and onto
 Google Cloud (GCP). Each step teaches one DevOps concept and also
 applies it to this real project.
 
-Revision 1.1 — 4 December 2026. The Markdown plan is the source of truth;
+Revision 1.2 — 4 December 2026. The Markdown plan is the source of truth;
 [the PDF guide](ShowTime-DevOps-Learning-Plan.pdf) is generated from it.
 All phases are planned until completion evidence is recorded in the journal.
 
@@ -13,6 +13,10 @@ All phases are planned until completion evidence is recorded in the journal.
   the commands you ran, what broke, and how you fixed it. Write in it
   after every working session. It becomes your proof of work for your
   boss and for interviews.
+
+**Continuing in a new chat:** read [CONTINUE.md](CONTINUE.md) for the
+current checkpoint and a ready-to-paste restart prompt. Repository
+instructions live in [AGENTS.md](../AGENTS.md).
 
 Decisions already made:
 
@@ -149,8 +153,41 @@ Every phase follows the same loop:
 4. **Record:** fill in a [JOURNAL.md](JOURNAL.md) entry.
 5. **Ship:** commit on a branch, open a pull request, merge.
 
-Rough pace: 1–3 sessions per phase, about 6–8 weeks total at a few
-hours a day. Don't rush. Understanding beats speed.
+### Agreed schedule: six hours daily
+
+The learner selected **six focused hours per day**, targeting **14 working
+days / 84 hours**. Use two three-hour blocks with a substantial break.
+Learning, debugging, verification, journal writing, and commits all count
+inside those six hours. Allow extra days if required; completion criteria
+remain unchanged. No start date or fixed calendar deadline is set.
+
+| Working day | Focus and expected evidence |
+|---|---|
+| 1 | Phase 0: tools, Linux/networking, Git workflow, GCP project, budget alerts, cost estimate and cleanup plan |
+| 2 | Phase 1: API/web/admin Docker images; explain Dockerfiles and verify each app |
+| 3 | Phase 2: Compose stack; booking and live updates across two browser tabs |
+| 4 | Phase 3: CI, race/auth/booking tests, image scan, branch protection |
+| 5 | Phases 4–5: Artifact Registry, VM, Nginx/HTTPS, logs/troubleshooting and VM cleanup |
+| 6 | Phase 6: Cloud SQL, secrets, staging/production data isolation |
+| 7 | Phase 6 completion: verified restore, compatible migration exercise and catch-up |
+| 8 | Phase 7: local Kubernetes, health probes, shutdown, Redis recovery and rollback |
+| 9 | Phase 8: GKE, controller decision, routing and HTTPS |
+| 10 | Phase 8 completion: two-pod booking/events, live rollout/reconnect and node-failure exercises |
+| 11 | Phase 9: staging automation, production approval, immutable promotion and rollback |
+| 12 | Phase 10: Terraform import, no-change plan and safe staging rebuild |
+| 13 | Phases 11–12: dashboards, alert/diagnosis exercise and security review |
+| 14 | Phase 13: rehearsed/verified cutover, observation, cleanup and final documentation |
+
+This is a target allocation, not evidence of completion. Keep the phases
+in order and carry unfinished checks into the next day. In particular,
+cloud provisioning, DNS/certificates, required observation time, and
+troubleshooting may extend the calendar. Never shorten a recovery or
+cutover check to fit Day 14. Reassess the remaining effort after Days 3
+and 7 using actual progress.
+
+Within each three-hour block, aim for 30 minutes of concepts/review,
+100 minutes of practical work, 30 minutes of verification and explanation,
+and 20 minutes of journal/commit work. Adjust the split to the task.
 
 ---
 
@@ -725,5 +762,5 @@ node devops/scripts/build-guide.cjs
 The generator uses the repository's Playwright dependency and a locally
 installed Google Chrome, or Playwright Chromium if available. To choose
 a different Chrome executable, set `SHOWTIME_CHROME_PATH`. The PDF contains
-the complete master plan and journal template/tracker. Visually inspect
+the complete master plan, journal template/tracker, and restart handoff. Visually inspect
 all pages after regeneration.

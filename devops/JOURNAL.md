@@ -42,6 +42,8 @@ strings with passwords). Write `<redacted>` instead.
 
 **Cleanup performed / resources still running:**
 
+**Current day/phase, time spent and exact resume action:**
+
 **Next step:**
 ```
 
@@ -90,3 +92,24 @@ was performed. All phase statuses remain Not started.
 
 **Next step:** Phase 0, with the learner running commands and recording
 actual results. Add the documentation commit/PR link when available.
+
+
+## 2026-12-04: Six-hour schedule and chat-independent handoff
+
+**Decision:** work six hours daily, targeting 14 working days (84 hours).
+Use two three-hour blocks; include study, debugging, verification and
+documentation. Extra days are allowed; no exercises or checks are skipped.
+No start date has been chosen. Review the estimate after Days 3 and 7.
+
+**Documentation prepared:** day-by-day allocation in `README.md`,
+`CONTINUE.md` with a restart prompt and exact next action, and root
+`AGENTS.md` with DevOps teaching and session-handoff instructions.
+The earlier plan update is commit `1697a7f`.
+
+**Verified progress:** planning/documentation only. All implementation
+phases remain Not started; no tool inventory or cloud verification has
+been performed. No GCP resources were created during this session.
+Costs and existing resources remain unverified.
+
+**Next action:** start Phase 0 with a read-only tool inventory run by the
+learner, then use those results to choose setup steps. See `CONTINUE.md`.
