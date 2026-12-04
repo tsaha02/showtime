@@ -7,6 +7,10 @@ that's this project's signature feature.
 
 ---
 
+**Scope note:** answers describe the current application. Infrastructure
+work in the [DevOps roadmap](devops/README.md) is planned; only describe
+it as completed when the [journal](devops/JOURNAL.md) records evidence.
+
 ## Project
 
 **1. What does ShowTime do, in one sentence?**
@@ -28,11 +32,12 @@ an interview.
 *Follow-up:* What would you add if you had another week?
 
 **3. What's explicitly out of scope, and why?**
-*Short:* Real payments, Docker/K8s, message queues, GraphQL, a visual
-drag-and-drop seat layout builder.
-*Deeper:* Each either adds complexity that doesn't showcase the
-concurrency design (payments, infra) or spends the project's complexity
-budget somewhere other than where it matters (the admin panel).
+*Short:* Live payments, message queues, GraphQL, and a visual
+drag-and-drop seat layout builder. Docker/Kubernetes were outside the
+original deployment and are now planned in a separate DevOps track.
+*Deeper:* Keep the application focused on concurrency while learning
+infrastructure through a phased migration. Distinguish planned work from
+completed, tested experience.
 *Follow-up:* If you had to add a real payment gateway, what would change
 architecturally?
 
@@ -961,3 +966,22 @@ hold-release cut (§ "What was deliberately cut"), or the average-rating-
 on-read choice at higher scale.
 *Follow-up:* What would make you more confident about it — a test, a load
 test, a code review, production data?
+
+
+## DevOps practice questions (planned work)
+
+Use these after completing the corresponding phases; answer with actual
+commands, outcomes, and journal/PR evidence.
+
+1. Trace a request through DNS, TLS, proxy, API, Redis, and PostgreSQL.
+2. Which CI test proves that two customers cannot book the same seat?
+3. Why does the Redis adapter not remove polling's sticky-session requirement?
+4. How do staging credentials prevent writes to production data?
+5. How do liveness, readiness, and startup probes differ?
+6. What happens to active holds and sockets when Redis or a node restarts?
+7. Why can a schema change make an image rollback unsafe?
+8. What did a backup restore prove, and what were its RTO/RPO limits?
+9. Which costs remain after scaling the GKE node pool to zero?
+10. How do you freeze writes, verify data, and define the cutover rollback boundary?
+11. What can Terraform safely destroy when staging shares a Cloud SQL instance?
+12. Which alert helped you find an intentionally introduced failure?
