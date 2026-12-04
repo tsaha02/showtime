@@ -15,6 +15,14 @@ shows, pricing) and moderates bookings/ratings.
 handling** — see [Race-condition handling](#race-condition-handling-the-centerpiece)
 below, and [INTERVIEW_NOTES.md](./INTERVIEW_NOTES.md) for the deep dive.
 
+## DevOps learning roadmap
+
+A planned migration will use this application to learn Docker, CI/CD, GCP,
+Kubernetes, Terraform, and operations. See the [master plan](devops/README.md),
+[learning guide PDF](devops/ShowTime-DevOps-Learning-Plan.pdf), and
+[progress journal](devops/JOURNAL.md). Implementation has not started;
+the deployment described below remains Vercel + Render until cutover.
+
 ## Live demo
 
 | | |
@@ -1324,9 +1332,10 @@ exactly the element Lighthouse measures as Largest Contentful Paint).
   brief explicitly calls a visual builder a nice-to-have, not required,
   and it would spend complexity budget on the admin app instead of the
   booking logic.
-- **Docker / Kubernetes / message queues / GraphQL.** Not needed at this
-  scale, and would obscure rather than showcase the concurrency design
-  that's the actual point of the project.
+- **Message queues / GraphQL.** Outside the application scope. Docker
+  and Kubernetes were omitted from the original deployment; they are now
+  planned as a separate hands-on DevOps learning track, rather than a
+  requirement imposed by current traffic. See [the roadmap](devops/README.md).
 - **Releasing a seat hold on socket disconnect.** Holds rely solely on
   the 5-minute Redis TTL, not on tracking which socket owns which
   session's holds. Wiring disconnect-triggered release correctly (across

@@ -1,5 +1,11 @@
 # Deploying ShowTime
 
+This documents the **current Vercel + Render deployment**. The planned
+GCP migration is in [devops/README.md](devops/README.md), with progress in
+[devops/JOURNAL.md](devops/JOURNAL.md). Docker/GKE/Terraform are planned,
+not implemented. Keep these operational instructions until Phase 13;
+replace them with verified GCP instructions after cutover.
+
 ## Live deployment
 
 | | |
@@ -17,12 +23,12 @@ even though it's just free-tier infrastructure behavior.
 
 ---
 
-**Target architecture:** `apps/web` and `apps/admin` on Vercel (static Vite
+**Current architecture:** `apps/web` and `apps/admin` on Vercel (static Vite
 builds), `apps/api` on Render (a long-running Node web service — required
 because Socket.io needs persistent connections, which rules out any
 serverless/edge platform for this piece), with Render's managed Postgres
 and Redis add-ons. No Docker anywhere — neither platform needs it; see
-"Why no Docker" at the bottom.
+"Why the original deployment does not use Docker" at the bottom.
 
 Two real problems had to be fixed in the codebase before any of this
 would actually work — both are already done, but they're worth
@@ -214,15 +220,13 @@ Render's CORS whitelist.
 
 ---
 
-## Why no Docker
+## Why the original deployment does not use Docker
 
 Neither platform needs it: Vercel builds static Vite output directly from
 source, and Render's "Web Service" natively runs a Node build/start
 command against your repo — no image to build, push, or maintain.
-Docker would only earn its keep if targeting something that specifically
-wants a container (Kubernetes, Fly.io, AWS ECS, etc.) or if you needed
-byte-identical environment parity across many services — neither applies
-to a 3-app monorepo going to two managed platforms that already handle
-the runtime for you. Adding it here would be pure overhead with no real
-benefit, the kind of complexity this project has deliberately avoided
-throughout (see README's "What was deliberately cut").
+Docker was unnecessary for the original hosted deployment. The planned
+GCP learning track introduces containers for repeatable packaging, local
+Compose, CI image scanning, and Kubernetes deployment. This changes the
+learning scope, while the current Vercel/Render deployment stays live
+until the migration has passed acceptance checks.
