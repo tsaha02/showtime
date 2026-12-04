@@ -216,9 +216,13 @@ workflow in place.
   needs.
 
 **Steps**
-- [ ] Install the **gcloud CLI**, **Helm**, **Terraform**, and **GitHub
-      CLI (`gh`)**. Already installed: Docker 27, kubectl 1.31, Node 22,
-      git.
+- [x] Verify installed tools and install/configure missing tools. The
+      Day 1 inventory found Git 2.54.0, Node 24.15.0, npm 11.12.1, Docker
+      CLI/engine 29.4.1, kubectl 1.34.1, Terraform 1.16.3, and Homebrew
+      7.0.13. The initial Docker engine issue is resolved. Follow-up checks
+      verified Google Cloud SDK 594.0.1, Helm 4.3.2, and gh 2.106.1.
+      The hello-world container test and GitHub login (`tsaha02`) passed. See the
+      journal for evidence and the handoff for the next check.
 - [ ] Create the GCP account (free trial) and a project, e.g.
       `showtime-devops`.
 - [ ] Set **budget alerts** (Billing → Budgets & alerts).

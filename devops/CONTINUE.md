@@ -22,34 +22,51 @@ is not a remote backup. Never include `.env` files or secret values.
 - Last updated: 4 December 2026 (Asia/Kolkata).
 - Objective: learn DevOps by migrating ShowTime from Vercel/Render to GCP.
 - Agreed pace: six focused hours daily, preferably two three-hour blocks.
-- Target: 14 working days / 84 hours, with extra days when needed. No fixed
-  start/end date has been selected. Follow the schedule in `README.md`.
-- Implementation status: all phases 0–13 are **Not started**.
-- Last completed work: documentation review and plan improvements,
-  committed as `1697a7f` on `devops/update-learning-plan`; the follow-up
-  schedule and handoff are recorded in this documentation update.
-- Runtime/cloud verification: none performed in these planning sessions.
-  GCP account, billing, project, installed tool versions, and running
-  resources still need verification. Do not assume setup is complete.
-- Known implementation blockers: none established; tool/account readiness
-  is unverified.
+- Target: 14 working days / 84 hours, with extra days when needed.
+  Day 1 started on 4 December 2026. Follow the schedule in `README.md`.
+- Implementation status: Phase 0 **In progress**; phases 1–13 Not started.
+- Current branch: `devops/phase-0-setup`, created by the learner from
+  `devops/update-learning-plan`. HEAD before the first Phase 0 commit is
+  `9bb3fb7`; earlier plan commit `1697a7f` is also inherited.
+- Learner verified repository `tsaha02/showtime`, default branch `main`.
+  Phase 0 commit, remote push and draft PR are not yet verified.
+- Verified by learner terminal output: Git 2.54.0, Node 24.15.0,
+  npm 11.12.1, Docker CLI 29.4.1, kubectl 1.34.1 / Kustomize 5.7.1,
+  Terraform 1.16.3 (darwin_arm64).
+- Docker engine now responds: learner repeated the server-version check
+  and received `29.4.1`. Initial missing-socket issue is resolved; the
+  exact startup action was not reported. `docker run --rm hello-world`
+  now passed: image downloaded for arm64v8 and Hello from Docker printed.
+- Missing-tool checks now pass: Google Cloud SDK 594.0.1 (core
+  2026.11.21), Helm v4.3.2+g8346aaa, and gh 2.106.1. Homebrew 7.0.13
+  is verified. Exact installation commands were not reported.
+- GitHub authentication now verified by learner: active account `tsaha02`,
+  credentials in keyring, Git protocol HTTPS. No token values recorded.
+- Four documentation files have uncommitted progress updates:
+  `devops/CONTINUE.md`, `devops/JOURNAL.md`, `devops/README.md`, and
+  `devops/ShowTime-DevOps-Learning-Plan.pdf`. Preserve and review them
+  before staging. They record today's learning progress.
+- Terraform printed an update notice; no upgrade has been performed.
+- GCP account, billing, project, costs, and running cloud resources remain
+  unverified. No cloud resources were created in these sessions.
 
 ## Exact next action: Phase 0, Day 1
 
-1. Read the Phase 0 goals and explain the day's sequence.
-2. Inspect the current branch and working tree. Resolve or preserve any
-   unfinished documentation work before creating the Phase 0 branch.
-3. Ask the learner to run a read-only tool inventory: `git --version`,
-   `node --version`, `npm --version`, `docker --version`, `docker info`,
-   `kubectl version --client`, `gcloud version`, `helm version --short`,
-   `terraform version`, and `gh --version`. Explain each command first.
-   Missing tools are findings to address, not failed learning progress.
-   Do not request authentication tokens or print environment secrets.
-4. Use the results to choose installation/configuration steps. Then cover
-   Linux/networking foundations and establish GCP project, budget alerts,
-   cost estimate, and cleanup plan. Follow the phase's completion checks.
-5. Record actual outcomes, remaining work, and the next small action in
-   `JOURNAL.md` and update this checkpoint.
+1. All requested tool version checks and Docker engine check passed.
+   Do not reinstall or repeat the inventory.
+2. Docker container execution passed. No need to repeat hello-world.
+3. Branch creation and repository identity are verified. Next: learner
+   stages the four progress files explicitly, reviews `git diff --cached
+   --stat`, and commits with message `docs: record Phase 0 setup progress`.
+   Then `git push -u origin devops/phase-0-setup` and open a draft PR to
+   `main` in `tsaha02/showtime`. These actions are proposed, not verified.
+   The PR includes the two inherited planning commits as well as the new
+   Phase 0 progress commit. Keep it draft until Phase 0 checks are complete.
+   Record the actual commit and PR URL when supplied; never assume a
+   successful push or PR from the local branch alone.
+4. Guide the branch/PR workflow, Linux/networking foundations, GCP project,
+   budget alerts, cost estimate, and cleanup plan. Follow Phase 0 checks.
+5. Record actual outcomes and update this checkpoint.
 
 ## Handoff checklist for every future session
 
