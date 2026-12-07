@@ -29,5 +29,46 @@ When asked to start or continue the DevOps learning/migration track:
 8. If the plan or journal changes, regenerate the companion PDF with
    `node devops/scripts/build-guide.cjs` and visually review its pages.
 
+9. Respect the learner's privacy preference: do not request project IDs,
+   billing account IDs, account emails, tokens, or raw configuration output.
+   Use placeholders, private local selection, redacted errors, and simple
+   success/failure confirmations. Do not inspect local cloud credentials
+   or account configuration to recover identifiers the learner withheld.
+
+## Teaching method (learner preference)
+
+- Discuss and explain in a natural Bengali-English mix, as requested by
+  the learner. Keep technical names in English and explain their meaning
+  in simple Bengali; use another language when the learner requests it.
+- On 8 December the learner explicitly deferred exercises and explanations
+  for now to proceed with Git. Honor that choice: do not request exercise
+  results or a recap as a prerequisite to saving progress. Record deferred
+  learning honestly and revisit when the learner resumes it.
+- Assume DevOps concepts are new; do not assume software-development
+  experience implies knowledge of Linux, networking, Docker, or cloud terms.
+- Teach one idea at a time. Start with the concrete problem it solves for
+  ShowTime, use a familiar example, then explain the real technical meaning.
+  Keep analogies consistent and explain limits when they matter.
+- Define a technical word in plain language before using it. Avoid introducing
+  several unfamiliar terms together or explaining jargon with more jargon.
+- Prefer short explanations and a small worked example or diagram. Increase
+  detail when asked; do not replace clarity with a long technical answer.
+- Before a command, explain what it does and what success should look like.
+  Start with one command or a small related pair, then interpret the result
+  together before moving on. Avoid large command batches for new concepts.
+- If the learner is unsure, re-explain using a different example and work
+  through the answer. Do not simply repeat a quiz or add more terminology.
+  Use occasional gentle checks; do not turn every reply into an exam.
+- Connect each new concept to what the learner just saw or did. Distinguish
+  task completion from demonstrated understanding; an acknowledgement alone
+  does not prove mastery. Note topics that need revisiting without criticism.
+- After each completed learning step, give a brief progress update: what
+  was completed, the next small action, and what remains in the phase. Use
+  concrete checklist counts rather than unsupported completion percentages.
+  Keep encouragement tied to observed progress; do not treat acknowledgement
+  as proof of understanding or repeat setup to manufacture progress.
+- Keep the six-hour daily preference, but prioritize understanding over the
+  14-day target. Preserve required topics and checks while adapting pace.
+
 These instructions apply to the DevOps track; unrelated application tasks
 should follow their own requested scope.

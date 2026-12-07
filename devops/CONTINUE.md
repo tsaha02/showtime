@@ -19,17 +19,35 @@ is not a remote backup. Never include `.env` files or secret values.
 
 ## Current checkpoint
 
-- Last updated: 4 December 2026 (Asia/Kolkata).
+- Last updated: 8 December 2026 (Asia/Kolkata).
 - Objective: learn DevOps by migrating ShowTime from Vercel/Render to GCP.
 - Agreed pace: six focused hours daily, preferably two three-hour blocks.
+- Progress updates requested on 6 December: after each completed step,
+  state what was finished, the next small action and remaining phase work.
+  All five setup checklist items are complete; initial cost estimate and
+  cleanup plan are recorded. Learner explicitly deferred further exercises,
+  explanations and recap for now on 8 December. Current work is Git only;
+  do not ask for those learning results before saving progress. Record them
+  as deferred, not completed. Phase 0 remains In progress.
+- Teaching preference (explicit learner feedback): previous explanations
+  were too technical and hard to follow. Use one idea at a time, plain words,
+  a familiar example, then a concrete ShowTime example and a small practical
+  step with expected results. Define terms first; avoid jargon-heavy command
+  batches and frequent quizzes. If unsure, re-explain differently with a
+  worked example. Use a natural Bengali-English mix. On 8 December the
+  learner specifically requested all remaining Phase 0 explanation and
+  local exercises in one response, with Git work in the next prompt.
+  Read the Teaching method section in root AGENTS.md.
 - Target: 14 working days / 84 hours, with extra days when needed.
   Day 1 started on 4 December 2026. Follow the schedule in `README.md`.
 - Implementation status: Phase 0 **In progress**; phases 1–13 Not started.
 - Current branch: `devops/phase-0-setup`, created by the learner from
-  `devops/update-learning-plan`. HEAD before the first Phase 0 commit is
-  `9bb3fb7`; earlier plan commit `1697a7f` is also inherited.
-- Learner verified repository `tsaha02/showtime`, default branch `main`.
-  Phase 0 commit, remote push and draft PR are not yet verified.
+  `devops/update-learning-plan`. Latest verified commit: `1b53614`
+  (`docs: record Phase 0 setup progress`); local upstream reference matches.
+- Repository: `tsaha02/showtime`, default branch `main`.
+- PR [#1](https://github.com/tsaha02/showtime/pull/1) verified through GitHub
+  CLI: OPEN, draft, head `devops/phase-0-setup`, base `main`. Keep it draft
+  until Phase 0 completion checks pass. Do not recreate the PR.
 - Verified by learner terminal output: Git 2.54.0, Node 24.15.0,
   npm 11.12.1, Docker CLI 29.4.1, kubectl 1.34.1 / Kustomize 5.7.1,
   Terraform 1.16.3 (darwin_arm64).
@@ -42,31 +60,75 @@ is not a remote backup. Never include `.env` files or secret values.
   is verified. Exact installation commands were not reported.
 - GitHub authentication now verified by learner: active account `tsaha02`,
   credentials in keyring, Git protocol HTTPS. No token values recorded.
-- Four documentation files have uncommitted progress updates:
-  `devops/CONTINUE.md`, `devops/JOURNAL.md`, `devops/README.md`, and
-  `devops/ShowTime-DevOps-Learning-Plan.pdf`. Preserve and review them
-  before staging. They record today's learning progress.
+- Working tree was clean after the learner's commit/push. This checkpoint,
+  journal and PDF update are new local edits; commit/push them with later
+  Phase 0 progress rather than claiming they are already on GitHub.
 - Terraform printed an update notice; no upgrade has been performed.
-- GCP account, billing, project, costs, and running cloud resources remain
-  unverified. No cloud resources were created in these sessions.
+- Learner reports GCP account setup and approximately 27,000 credits.
+  INR is inferred; exact currency and balance remain hidden/unconfirmed.
+- Learner screenshot confirms active free-of-charge trial expiring
+  5 March 2027. Selected project in that screenshot: My First Project.
+- Learner confirms the dedicated project was created under the intended
+  organization and billing is linked. IDs are intentionally private.
+- Privacy preference: do not ask for project/billing identifiers or account
+  emails, and do not inspect local credentials/configuration to obtain
+  them. Guide private local selection and accept success/failure reports.
+- Budget creation confirmed by learner after guidance: alerts-only budget
+  named `showtime-learning-budget`; monthly target INR 10,000; actual-spend
+  thresholds 25/50/75/100 percent; billing admins/users email enabled.
+  Screenshots confirmed INR, monthly scope, one selected project, all
+  services, and checked billing email notifications before saving. Correct
+  project selection and exclusion of promotional credits were instructed
+  but not independently inspected; do not claim they were API-verified.
+- Learner supplied configuration output: active configuration `default`,
+  region `asia-south1`, zone `asia-south1-a`, usage reporting disabled.
+  They subsequently identified that the original selected project was
+  wrong. The assistant proposed `gcloud config set project` with a private
+  local project ID and `gcloud config get-value project` for verification;
+  the learner then confirmed Done. Correct project selection is now
+  learner-confirmed; identifiers remain private. Do not repeat init.
+  No live project API permission test/resource inventory was performed.
+- Cloud costs/resources are not independently inspected; the assistant
+  has provisioned no cloud resources. Do not repeat signup/project creation.
 
-## Exact next action: Phase 0, Day 1
+## Exact next action: Phase 0 finishing work
 
-1. All requested tool version checks and Docker engine check passed.
-   Do not reinstall or repeat the inventory.
-2. Docker container execution passed. No need to repeat hello-world.
-3. Branch creation and repository identity are verified. Next: learner
-   stages the four progress files explicitly, reviews `git diff --cached
-   --stat`, and commits with message `docs: record Phase 0 setup progress`.
-   Then `git push -u origin devops/phase-0-setup` and open a draft PR to
-   `main` in `tsaha02/showtime`. These actions are proposed, not verified.
-   The PR includes the two inherited planning commits as well as the new
-   Phase 0 progress commit. Keep it draft until Phase 0 checks are complete.
-   Record the actual commit and PR URL when supplied; never assume a
-   successful push or PR from the local branch alone.
-4. Guide the branch/PR workflow, Linux/networking foundations, GCP project,
-   budget alerts, cost estimate, and cleanup plan. Follow Phase 0 checks.
-5. Record actual outcomes and update this checkpoint.
+1. Five setup checklist items are complete. Do not repeat installations,
+   account/project setup, budget wizard, GitHub PR creation or gcloud init.
+2. Initial cost estimate is consolidated in devops/README.md and journal
+   entry dated 8 December. Calculator gross 122.78, separate GKE scenario
+   base 44.96 after eligible management credit and excluding temporary VM.
+   Working budget about USD 60/month includes 15.00 of explicit allowances
+   and contingency. It is a learning estimate, not a production quote or
+   cap; actual runtime, public/private nodes/NAT, transfer, paid services,
+   workload fit and account credit availability require recheck before use.
+3. Cost estimate is recorded; do not reopen calculator forms. Learner
+   confirms no real cloud VMs, SQL instances or clusters were created.
+   Nothing from calculator needs deleting. Do not inspect credentials or
+   ask for private IDs. Keep project, billing alerts, organization and CLI.
+4. Cleanup checklist is now prepared in Phase 0 of devops/README.md and
+   logged on 8 December. Explain the simple essentials: cloud services
+   keep running after laptop closes, retained disks/IPs/LBs can still cost
+   money, preserve needed data/state and Vercel/Render. No deletion or
+   actual cloud inventory was performed. Cleanup PLAN criterion is met;
+   do not treat it as proof that the account has no resources or charges.
+5. Foundation review and local practice are prepared in README.md. Learner
+   explicitly DEFERRED further exercises, explanations and request-flow
+   recap for now. No new exercise outcomes were supplied. Do not request
+   them now, run exercises for the learner or claim completion. Current
+   next action is Git only: learner reviews/stages the six changed files,
+   commits updated Phase 0 notes and pushes the existing branch to PR #1.
+   Saving progress does not require the deferred results. Keep the phase
+   In progress and PR draft. Read-only GitHub inspection on 8 December
+   reconfirmed OPEN/draft, correct branches and three successful Vercel
+   checks for the old pushed revision, not these uncommitted notes.
+   No new commit/push/ready/merge was performed. Verify learner Git results
+   and guide PR review without restarting the deferred lesson or merging
+   automatically. Resume teaching when the learner returns to it.
+6. Disk-type lesson explicitly added to Phase 5 before real VM creation.
+   Simpler teaching and progress updates remain required; honor requests
+   for all form settings in one list. Detailed prior calculator issues,
+   rates and source links are preserved in the master plan/journal.
 
 ## Handoff checklist for every future session
 

@@ -53,7 +53,7 @@ strings with passwords). Write `<redacted>` instead.
 
 | Phase | Topic | Status | Date done | PR |
 |---|---|---|---|---|
-| 0 | Tools, Linux/networking, cost controls, Git workflow | In progress | | |
+| 0 | Tools, Linux/networking, cost controls, Git workflow | In progress | | [#1](https://github.com/tsaha02/showtime/pull/1) (draft) |
 | 1 | Docker | Not started | | |
 | 2 | Docker Compose | Not started | | |
 | 3 | CI + race/auth/booking tests | Not started | | |
@@ -261,3 +261,281 @@ commits, and a draft PR starts review while work is still in progress.
 review staged changes, commit, push the Phase 0 branch, and open a draft PR.
 Keep the PR draft until remaining Phase 0 checks pass. Record actual commit
 and PR URL when verified. No cloud resources created in this step.
+
+
+## 2026-12-04: Phase 0 — first progress commit and draft PR verified
+
+**Evidence:** learner supplied https://github.com/tsaha02/showtime/pull/1.
+Assistant inspected local Git state and used read-only GitHub CLI to
+verify PR state.
+
+- Commit: `1b53614` — `docs: record Phase 0 setup progress`.
+- Branch/upstream: `devops/phase-0-setup` / `origin/devops/phase-0-setup`.
+- Working tree was clean immediately after the learner's commit/push.
+- PR #1: OPEN and draft; head `devops/phase-0-setup`, base `main`.
+- PR title: DevOps Phase 0: learning plan and setup progress.
+
+**Outcome:** local snapshot, branch upload, and draft review workflow are
+verified. The PR remains draft while Phase 0 continues. This journal and
+handoff update are new local edits, not part of the already-pushed commit.
+
+**Next action:** learner checks Google Cloud Console account/trial/billing
+state and whether a project exists. Use the result before choosing trial
+enrollment or project creation. Linux/networking, budget alerts, gcloud
+authentication/configuration, cost estimate and cleanup plan remain.
+No cloud resources were created during this step.
+
+
+## 2026-12-04: Phase 0 — Google Cloud credits reported
+
+**Learner report:** account setup is complete and about 27,000 credits are
+displayed. INR is inferred from context, not explicitly confirmed; exact
+amount/currency, expiry date and Free trial versus Paid account status
+are not verified. Account signup does not need repeating.
+
+**Next action (proposed, not completed):** create or select a dedicated
+`showtime-devops` project and report its project ID; confirm trial/credit
+details. Then set project billing and budget alerts before provisioning
+infrastructure. When configuring budgets, exclude promotional credits
+from cost calculations to avoid credits masking trial usage.
+
+**Status:** Phase 0 remains In progress. Project creation, billing linkage,
+budget alerts, gcloud authentication/configuration, cloud resource costs,
+Linux/networking foundations, and cleanup planning are still unverified.
+The assistant has not created any cloud resources.
+
+
+## 2026-12-04: Phase 0 — project billing and budget setup confirmed
+
+**Learner confirmations:** project exists under the intended organization;
+billing account is linked. Project ID and billing identifiers are kept
+private at the learner's request. Use placeholders and private local
+selection in future instructions; never request raw configuration output.
+
+**Screenshot evidence:** free-of-charge trial expires 5 March 2027. Budget
+wizard shows monthly scope, one selected project, all services, INR
+10,000 target, actual-spend alerts, and billing admins/users email enabled.
+The learner confirmed Done after instructions to set thresholds to
+25/50/75/100 percent and finish the wizard. Budget name supplied in the
+wizard: `showtime-learning-budget`. This is learner-confirmed creation,
+not an independent API inspection or a test of delivered alert emails.
+
+**Important configuration:** learner was instructed to select only the
+ShowTime project and exclude promotional credits so trial credits do not
+mask usage. The expanded credit selections were not supplied; do not claim
+independent verification. Alerts-only budgets notify, rather than cap spend.
+
+**Plan adjustment:** the chosen local-currency budget replaces the earlier
+USD threshold examples: monthly INR 10,000, with alerts at INR 2,500,
+5,000, 7,500 and 10,000 of tracked usage. It is a monitoring threshold, not
+a resource-cost estimate or spending authorization.
+
+**Next action (not run):** `gcloud init`, privately select the existing
+account/project, set region/zone defaults, and inspect configuration
+locally. Report only completion or a redacted error. Phase 0 remains
+In progress; Linux/networking, cost estimate, cleanup plan, configuration
+and phase acceptance checks remain. No infrastructure deployed by assistant.
+
+
+## 2026-12-04: Phase 0 — gcloud configuration values verified
+
+**Evidence:** learner supplied `gcloud config list` output. Active
+configuration is `default`; intended account/project are set (identifiers
+redacted here), compute region is `asia-south1`, zone is `asia-south1-a`,
+and usage reporting is disabled. Exact preceding setup commands were
+not supplied. No live project API permission test has been performed.
+
+**Lesson:** configuration values provide command defaults; setting a
+region/zone does not create infrastructure or locate the project itself
+in a region. Preserve the working default configuration for now.
+
+**Next action (proposed, not executed):** local fundamentals exercises
+covering working directory, permissions, shell process, free disk, DNS
+lookup and HTTPS headers. Learner reports only non-sensitive observations
+and explains the request path. Then complete the initial cloud estimate
+and cleanup checklist, commit/push notes and finish Phase 0 acceptance.
+The assistant has created no infrastructure.
+
+
+## 2026-12-04: Phase 0 — project correction and local fundamentals
+
+**Correction to earlier configuration entry:** learner noticed the initial
+CLI project selection was wrong. Assistant proposed setting the intended
+project locally and checking it with `gcloud config get-value project`;
+learner confirmed Done. Correct selection is learner-confirmed, not an
+independent API test. Keep project/account identifiers redacted.
+
+**Observed/reported local exercise results:**
+- Shell command is `/bin/zsh`, with PID and parent PID present.
+- `curl -I https://example.com` returned HTTP/2 200 and HTML headers;
+  Cloudflare cache header was HIT.
+- Learner explained that dig checks IPs and curl returns response headers;
+  assistant clarified dig queries DNS records and curl's `-I` selects headers.
+- Learner confirmed that `ls -ld .` begins with d and `df -h .` shows
+  available disk space. No private paths/disk details were requested.
+- Full dig and pwd outputs were not shared; do not invent values.
+
+**Learning covered:** directory type, shell process/parent, disk inspection,
+DNS versus HTTP, status 200, and the DNS → connection → TLS → HTTP sequence.
+Permissions interpretation, ports and localhost/container networking still
+need explanation/practice; no permissions were changed.
+
+**Next:** short permissions/networking concept check, initial regional
+cost estimate with explicit assumptions, cleanup checklist, then commit
+and push notes to the existing draft PR. Do not mark Phase 0 complete yet.
+
+
+## 2026-12-08: Phase 0 — initial cost estimate consolidated
+
+**Learner evidence:** calculator experiments and supplied GKE/networking
+screenshots. No compute, database, cluster, load balancer or repository
+was deployed through this exercise.
+
+| Calculator item | Monthly USD reported/observed |
+|---|---:|
+| Temporary practice VM | 4.82 |
+| GKE gross | 83.61 |
+| PostgreSQL including 10 GB backup allowance | 12.20 |
+| Regional Mumbai load-balancer base | 21.90 |
+| Artifact Registry, 3 GiB allowance | 0.25 |
+| Combined calculator total | 122.78 |
+
+**Learning and corrections:**
+- Lower runtime reduced the VM estimate from about 16 to about 5; disk
+  comparisons were whole-VM totals: Standard 4.10, Balanced 4.82, SSD 5.66
+  for the reported 10 GB selection. Disk types will be taught explicitly
+  in Phase 5, before real provisioning.
+- SQL db-f1-micro, one instance, Mumbai, 10 GB SSD, no HA/commitment:
+  180-hour estimate 2.77 versus 730-hour estimate 11.24; adding assumed
+  10 GB backups gave 12.20. These are estimates, not measured production fit.
+- GKE screenshot confirms 73.00 management + 8.81 nodes + 1.80 disks.
+  Monthly eligible management credit is separate from trial credit and
+  is applied by billing; actual account allowance not independently checked.
+- The networking product is under Networking → Cloud Load Balancing.
+  Literal per-second traffic labels conflict with monthly-input guidance.
+  A mistaken zero forwarding-rule count explained the 0.01/0.00 quotes.
+  Latest screenshot shows one rule, zero traffic inputs and base 21.90.
+  Traffic is not included in that base amount.
+
+**Initial GKE learning budget:** base USD 44.96 after conditional 73.00
+management credit and excluding the temporary VM. Add explicit planning
+allowances of 5.00 for traffic, 5.00 for supporting services and 5.00
+contingency: USD 59.96, rounded about 60/month before tax/currency effects.
+These reserves are not Google quotes or guaranteed upper bounds. Without
+management credit, base is 117.96 before allowances. Paid NAT/extra services
+require a separate revision if needed. See the master plan for assumptions,
+sources, runtime/storage caveats, and production limitations.
+
+**Next action:** learner reviews this initial budget summary. Then prepare
+and explain cleanup checklist, short learning recap and final Phase 0
+commit/PR review. Phase 0 remains In progress; no cloud state was inspected.
+
+
+## 2026-12-08: Phase 0 — cleanup plan prepared
+
+**Learner confirmation:** no real cloud VMs, databases or clusters were
+created; only the calculator was used for those resources. This is not an
+independent inventory of the account. Project, billing linkage, organization
+and budget alerts were set up earlier and remain in place.
+
+**Prepared:** cleanup checklist in the master plan covering future VM and
+GKE pauses/removal, load balancers, IPs, disks/Redis volumes/snapshots,
+SQL/backups, old images, secrets/logs and extra services, protected Terraform
+state, and billing review. No deletion commands were executed or requested.
+
+**Teaching point:** a cloud service keeps running independently of the
+laptop. Stopping compute and removing all retained resource charges are
+different actions. Data needed for recovery must survive cleanup. Keep
+Vercel/Render until the final verified cutover.
+
+**Remaining:** short learner recap of browser request flow, then review
+and commit/push the current documentation, finish PR #1 review and merge
+through the learner's Git workflow once Phase 0 acceptance is satisfied.
+Phase 0 remains In progress until the recap and review are complete.
+
+
+## 2026-12-08: Phase 0 - foundation review and two-step finishing request
+
+**Learner feedback:** a short recap was insufficient because foundational
+terms and the reasons for calculator choices remained unclear. The learner
+requested Bengali-English teaching. After an explanation distinguishing
+containers, Compose service names, environment variables and connections,
+the learner reported that distinction clear; this is self-reported
+understanding, not a demonstrated deployment or networking exercise.
+
+**Requested workflow:** provide the remaining Phase 0 explanations and local
+practice in one response now; perform the Git workflow in the next prompt.
+This changes presentation pace, not the required topics or completion checks.
+
+**Prepared:** foundation-review section in the master plan and a consolidated
+teaching response covering browser request flow, TCP/TLS/HTTP, localhost and
+VPC, operating-system/files/permissions, processes/signals, environment
+variables, service logs, disk/RAM, cloud-service purpose and cost/cleanup
+assumptions. Root instructions now preserve the Bengali-English preference.
+
+**Local exercises supplied, not executed by the assistant:** macOS listening
+ports with lsof; command-scoped nonsecret environment variable with Node;
+own disposable sleep process inspection and SIGTERM; macOS memory summary;
+named local hello-world container logs and removal of that exited container.
+Earlier verified setup, disk/shell/curl observations need not be repeated.
+No outcomes for these new exercises or learner request-flow recap are yet
+reported. Linux ss and real deployment details remain for the Linux VM phase.
+
+**State:** Phase 0 In progress. No cloud resources, Git commit, push or PR
+mutation performed. Initial estimate and cleanup plan remain recorded;
+calculator resources were not provisioned. Existing local documentation
+changes remain uncommitted; regenerate and visually review the companion PDF.
+
+**Exact next action:** learner works through the supplied review/practice.
+At the next Git prompt, collect concise success/failure results and a short
+own-words request-flow recap without private outputs, resolve failures,
+then guide review, commit/push and completion of existing draft PR #1.
+Do not mark the phase complete solely because the explanation was supplied.
+
+
+## 2026-12-08: Phase 0 - Git checkpoint prepared for learner execution
+
+**Learner request:** go ahead with the Git step following the consolidated
+foundation lesson. This is not a report that the new local exercises ran.
+Requested concise exercise outcomes and an own-words browser request recap;
+neither has been supplied at this checkpoint.
+
+**Read-only verification:** current branch devops/phase-0-setup; local HEAD
+1b53614 (docs: record Phase 0 setup progress); six changed files:
+AGENTS.md, devops/CONTINUE.md, devops/JOURNAL.md, devops/README.md,
+devops/ShowTime-DevOps-Learning-Plan.pdf and devops/scripts/build-guide.cjs.
+Inspected text changes; git diff --check passed before this entry.
+
+**GitHub verification:** PR #1 remains OPEN/draft, with head
+devops/phase-0-setup and base main. Existing Vercel Preview Comments,
+showtime-admin and showtime-web-frontend checks report success for the
+previously pushed revision. No result is claimed for uncommitted changes.
+
+**Prepared workflow:** explicitly stage those six files; inspect staged
+diff/check/stat; commit as docs: update Phase 0 learning notes; push the
+existing branch; verify working tree and PR. Commands are for the learner
+to execute. No git add, commit, push, PR-ready or merge was executed by
+the assistant. Rebuild the PDF from these notes before staging.
+
+**Status and next action:** saving this progress checkpoint can proceed
+without claiming phase completion. Learner runs the review/commit/push
+commands and reports outcomes. Keep Phase 0 In progress and PR draft until
+remaining learning evidence and final review are satisfied. No cloud
+resources were created, inspected or deleted in this Git preparation step.
+
+
+## 2026-12-08: Phase 0 - learner defers exercises and explanations
+
+**Explicit learner instruction:** skip the exercises and explanations for
+now. Respect this change rather than requiring results or a request-flow
+recap before proceeding with Git. Earlier requests for that evidence are
+superseded for the current step.
+
+**Record:** local practice and recap are deferred, not executed or passed.
+Phase 0 remains In progress with deferred learning recorded. No new cloud
+or Git mutation was performed. Branch remains devops/phase-0-setup at
+1b53614 with the same six documentation-related files modified.
+
+**Next action:** learner stages/reviews, commits and pushes the prepared
+documentation checkpoint using the supplied Git commands. Verify actual
+results and continue PR review without restarting the deferred lesson.

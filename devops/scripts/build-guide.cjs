@@ -62,7 +62,7 @@ function markdown(source) {
   const browser = await chromium.launch({ headless: true, ...(chrome && fs.existsSync(chrome) ? { executablePath: chrome } : {}) });
   try {
     const page = await browser.newPage();
-    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><title>ShowTime DevOps Learning Plan — Revision 1.2</title><style>
+    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><title>ShowTime DevOps Learning Plan — Revision 1.3</title><style>
       @page { size: A4 landscape; margin: 17mm 15mm 18mm; }
       * { box-sizing: border-box; } body { font: 10pt/1.48 Arial, sans-serif; color: #233247; margin: 0; }
       h1,h2,h3,h4 { color: #123e50; line-height: 1.2; break-after: avoid; }
@@ -79,10 +79,10 @@ function markdown(source) {
       .cover { break-after: page; padding: 32mm 18mm; } .cover h1 { font-size: 36pt; max-width: 680px; }
       .cover .eyebrow { letter-spacing: 3px; color: #16867e; font-weight: bold; }
       .cover p { font-size: 15pt; max-width: 640px; } .appendix { break-before: page; }
-    </style></head><body><section class="cover"><div class="eyebrow">SHOWTIME • DEVOPS LEARNING PLAN</div><h1>Moving ShowTime<br>to Google Cloud</h1><p>Learn Docker, CI/CD, Kubernetes, Terraform, and operations by working on a real booking application.</p><p>Revision 1.2 · 4 December 2026</p><p>Complete master plan and working journal.<br>Implementation begins with Phase 0.</p></section>${markdown(plan)}<section class="appendix"><h1>Appendix: working journal</h1>${markdown(journal)}</section><section class="appendix"><h1>Appendix: resume in a new chat</h1>${markdown(handoff)}</section></body></html>`, { waitUntil: 'load' });
+    </style></head><body><section class="cover"><div class="eyebrow">SHOWTIME • DEVOPS LEARNING PLAN</div><h1>Moving ShowTime<br>to Google Cloud</h1><p>Learn Docker, CI/CD, Kubernetes, Terraform, and operations by working on a real booking application.</p><p>Revision 1.3 · 8 December 2026</p><p>Complete master plan and working journal.<br>Implementation begins with Phase 0.</p></section>${markdown(plan)}<section class="appendix"><h1>Appendix: working journal</h1>${markdown(journal)}</section><section class="appendix"><h1>Appendix: resume in a new chat</h1>${markdown(handoff)}</section></body></html>`, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.pdf({ path: path.join(root, 'devops/ShowTime-DevOps-Learning-Plan.pdf'), printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
-      headerTemplate: '<div style="font:8px Arial;color:#58717a;width:100%;padding:0 15mm">ShowTime → Google Cloud | DevOps Learning Plan · Revision 1.2</div>',
+      headerTemplate: '<div style="font:8px Arial;color:#58717a;width:100%;padding:0 15mm">ShowTime → Google Cloud | DevOps Learning Plan · Revision 1.3</div>',
       footerTemplate: '<div style="font:8px Arial;color:#58717a;width:100%;padding:0 15mm;text-align:right">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>' });
     console.log('Generated devops/ShowTime-DevOps-Learning-Plan.pdf');
   } finally { await browser.close(); }

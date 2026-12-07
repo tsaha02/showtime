@@ -4,7 +4,7 @@ This is the master plan for moving ShowTime off Vercel + Render and onto
 Google Cloud (GCP). Each step teaches one DevOps concept and also
 applies it to this real project.
 
-Revision 1.2 — 4 December 2026. The Markdown plan is the source of truth;
+Revision 1.3 — 8 December 2026. The Markdown plan is the source of truth;
 [the PDF guide](ShowTime-DevOps-Learning-Plan.pdf) is generated from it.
 All phases are planned until completion evidence is recorded in the journal.
 
@@ -105,31 +105,85 @@ benefits:
 
 ## 3. Cost control (read this before creating anything)
 
-The original **$70–90/month** estimate is a planning placeholder, not a
-verified quote or spending guarantee. Before creating resources, record a
-current estimate for the selected region and account in the journal.
-Confirm free-trial eligibility, expiry, service restrictions, and quotas.
+### Initial learning estimate — 8 December 2026
 
-Include node compute, cluster fees/credits, persistent disks, Cloud SQL
-compute/storage/backups, load balancers, external IPv4, internet egress,
-Cloud NAT if required, logging, image storage, and the temporary VM.
-Scaling nodes to zero does not remove all these charges.
+Learner-supplied calculator results, with GKE and load-balancer screenshots:
 
-| Resource | Estimate to verify | Money-saving rule |
-|---|---|---|
-| GKE cluster management fee | Free (GKE free tier covers one zonal cluster) | Use a **zonal** cluster, not regional |
-| GKE nodes: 2 × e2-medium **Spot** VMs | ~$15–20/mo | Spot VMs are 60–90% cheaper. Scale to 0 nodes when not practising |
-| Cloud SQL db-f1-micro | ~$9–12/mo | Stop the instance when not using it for days |
-| Load balancer | ~$18/mo | Only one, shared by all three apps via Ingress |
-| Phase 5 VM (e2-small) | ~$13/mo | **Delete** it once Phase 5 is done |
-| Artifact Registry | Pennies | Add a cleanup policy for old images |
+| Component | Configuration assumption | Monthly USD |
+|---|---|---:|
+| GKE | One zonal cluster, two Spot e2-medium nodes, six hours/day each; 30 GiB balanced boot disk per node | 83.61 |
+| GKE management credit | Conditional: sufficient eligible billing-account allowance; offsets the observed management fee, not node costs | -73.00 |
+| Cloud SQL | PostgreSQL Enterprise, db-f1-micro, Mumbai, 730 hours, 10 GB SSD, assumed 10 GB backups, HA off, no commitment | 12.20 |
+| Load balancer | Regional Mumbai, one forwarding rule, zero traffic inputs to isolate fixed charge | 21.90 |
+| Artifact Registry | Initial 3 GiB image-storage allowance; calculator reports applicable storage free tier | 0.25 |
+| **GKE scenario base subtotal** | **With eligible management credit** | **44.96** |
+| Internet/other traffic allowance | Assumed small demo traffic, initially up to 10 GiB/month internet outbound; not measured or entered into unclear calculator traffic fields | 5.00 |
+| Supporting-services allowance | Node public IPv4 if used, Redis persistent volume, Terraform state bucket, secrets, logs/metrics/API operations; unmeasured | 5.00 |
+| Contingency | Additional planning reserve, not a Google price | 5.00 |
+| **Initial planning budget** | **Rounded from USD 59.96, before taxes/currency conversion** | **about 60/month** |
 
-The figures above are historical rough estimates. Recalculate them before
-provisioning; validate the proposed node sizes against actual pod requests
-and cluster overhead. Two small nodes may not fit every add-on and app.
+This is an initial **learning scenario**, not a validated production quote
+or spending cap. Nodes run for 180 hours/month each, so the application
+will not be available around the clock. Spot interruptions, small database
+capacity, no database HA, and untested workload fit are explicit limitations.
+Before each cloud deployment, recalculate using the actual configuration,
+image sizes, traffic and required availability. Paid Cloud NAT, paid image
+scanning, extra clusters/databases, large logs/metrics, and extra services
+are not assumed; price them separately if the design requires them.
 
-**Day-1 safety:** set **budget alerts** at $25, $50, $100, and $200
-(Phase 0). The free trial does not charge your card unless you manually
+The calculator's **USD 122.78** includes the temporary VM (USD 4.82) and
+GKE's gross USD 73 management fee. For the GKE replacement scenario, remove
+the temporary VM and apply only the eligible management credit:
+`122.78 - 4.82 - 73 = 44.96`. Without that credit, the GKE scenario base is
+USD 117.96, before allowances. Never set the real cluster count to zero to
+simulate a billing credit. Allowances are not confirmed service prices.
+
+The earlier **VM-based practice scenario** is separate: VM USD 4.82
+(180 hours/month, balanced 10 GB), SQL USD 12.20, and about USD 3.65 for
+one static VM IPv4 retained for 730 hours = USD 20.67 before registry,
+traffic and other usage. GKE replaces that temporary VM and its address;
+do not include them as permanent additions to GKE. The same calculator VM
+was about USD 16/month at 730 hours. VM retained-disk hours must be checked
+against actual lifecycle before deployment.
+
+### Evidence and open assumptions
+
+- Learner confirmed the calculator total: VM 4.82 + GKE 83.61 + SQL 12.20
+  + load-balancer base 21.90 + registry 0.25 = USD 122.78/month.
+- GKE screenshot: management 73.00, machine cost 8.81, boot disks 1.80;
+  two Spot nodes in Mumbai. Node-time summary says 12 Hours without period;
+  verify per-node/day units again before provisioning. The intended model
+  is two nodes × six hours/day, about 360 aggregate node-hours/month.
+- Networking screenshot labels traffic as per second, while Google's
+  guide describes monthly amounts. Zero inputs isolate the base cost;
+  the USD 5 traffic allowance does not establish real usage or a rate cap.
+- If public Spot node IPv4s are required, USD 0.0025/hour × 360 node-hours
+  is about USD 0.90/month, provisionally within the supporting allowance.
+  Public/private-node design, NAT need and organization policies are
+  unverified. Load-balancer forwarding-rule IP pricing differs; avoid
+  adding a VM-attached-address fee to the load-balancer frontend.
+- Logging has a first 50 GiB/project/month storage allotment; the estimate
+  assumes small demo logs and no extra retention/paid telemetry features.
+  Secret Manager has limited free versions/accesses per billing account;
+  the supporting allowance covers modest excess, not unlimited usage.
+- The USD 10 non-compute/traffic allowances are assumptions, not guarantees.
+  Record actual cost and remaining trial credit privately during use.
+
+Sources checked 8 December 2026:
+[GKE](https://cloud.google.com/kubernetes-engine/pricing),
+[network/IP](https://cloud.google.com/vpc/network-pricing),
+[load balancing](https://cloud.google.com/load-balancing/pricing),
+[Artifact Registry](https://cloud.google.com/artifact-registry/pricing),
+[logging/monitoring](https://cloud.google.com/products/observability/pricing),
+and [Secret Manager](https://cloud.google.com/secret-manager/pricing).
+
+**Day-1 monitoring (chosen during Phase 0):** monthly **INR 10,000**
+alerts-only budget scoped to the ShowTime project and all services, with
+actual-spend thresholds at **25%, 50%, 75%, 100%** (INR 2,500 / 5,000 /
+7,500 / 10,000). Enable billing-admin/user email notifications. Exclude
+promotional credits from the budget calculation to track credit-consuming
+usage. This replaces the original USD alert examples; it is a monitoring
+threshold, not a verified infrastructure estimate or spending permission. The free trial does not charge your card unless you manually
 upgrade to a paid account; verify the current terms for your account.
 Standard budget alerts notify you; they do **not** automatically stop
 spending. Record a cleanup checklist and trial-expiry reminder. Stopped
@@ -223,16 +277,112 @@ workflow in place.
       verified Google Cloud SDK 594.0.1, Helm 4.3.2, and gh 2.106.1.
       The hello-world container test and GitHub login (`tsaha02`) passed. See the
       journal for evidence and the handoff for the next check.
-- [ ] Create the GCP account (free trial) and a project, e.g.
-      `showtime-devops`.
-- [ ] Set **budget alerts** (Billing → Budgets & alerts).
-- [ ] `gcloud init`, `gcloud auth login`, set default project and
-      region.
-- [ ] Commit this `devops/` folder on a branch and open your first PR.
+- [x] Create the GCP account (free trial) and a dedicated project. Learner
+      confirms the intended organization and linked billing; identifiers
+      remain private. Screenshot confirms trial expiry 5 March 2027.
+- [x] Set **budget alerts** (Billing → Budgets & alerts). Learner confirmed
+      saving the monthly INR 10,000 monitoring budget after threshold and
+      email instructions. See journal for observed versus reported evidence.
+- [x] Initialize gcloud and set the intended account/project and compute
+      defaults. Learner output confirms active configuration `default`,
+      region `asia-south1` and zone `asia-south1-a`. `gcloud init` can
+      handle login; a separate login is unnecessary if already authorized.
+- [x] Commit this `devops/` folder on a branch and open your first PR.
+      Progress commit `1b53614`; [PR #1](https://github.com/tsaha02/showtime/pull/1)
+      is open as a draft. Keep it draft until Phase 0 is complete.
 
 **Done when:** `gcloud config list` shows your project and budget
 alerts exist. Explain a browser request from DNS lookup to HTTP response;
 record a tools/version inventory, cost estimate, and cleanup plan.
+
+#### Foundation review before finishing Phase 0
+
+Learner requested a consolidated Bengali-English explanation on 8 December,
+followed by Git work in the next prompt. Explain the following with ShowTime
+examples. Reading an explanation is not evidence that an exercise ran.
+
+**Latest learner decision (8 December):** further exercises, explanations
+and recap are deferred for now. Proceed with the Git progress checkpoint
+without requesting those results. Keep the learning items below available
+for later; they are not completed exercises or current prerequisites to
+committing/pushing documentation.
+
+- **Request journey:** DNS looks up a name's network address; IP and port
+  identify the destination service. In a TCP-based HTTPS example, TCP
+  provides reliable ordered byte delivery, TLS protects the connection and
+  checks the server's certificate, and HTTP defines requests/responses.
+  A response can have status, headers and body. A successful request does
+  not prove the entire application works. TLS does not fix application bugs.
+- **Network boundaries:** localhost refers to the calling program's own
+  network environment. A visitor's browser and separate Docker containers
+  do not share one localhost. Compose service names such as postgres are
+  discoverable on their shared network; variables hold configuration, not
+  the connection itself. A GCP VPC is a logically isolated cloud network;
+  routes, firewall rules and service permissions still control access.
+- **Operating system:** macOS and Linux are different systems with related
+  command-line concepts. A shell interprets commands. Files/directories have
+  owners, groups and permissions. For files r/w/x mean read/change/execute;
+  directory permissions concern listing, entry and entry creation/removal.
+  Least privilege avoids giving everyone write access. Explain symbolic
+  permissions and 755/644/600 without changing project permissions.
+- **Running programs:** a process has a PID; PPID identifies its parent.
+  Ctrl-C normally sends SIGINT to the foreground job; SIGTERM requests
+  termination, while SIGKILL prevents normal shutdown handling. Use only a
+  disposable lesson process to practise stopping one.
+- **Configuration, logs and capacity:** environment variables supply process
+  settings; secrets must not be printed or committed. Logs record events and
+  errors. RAM is working memory, disk retains stored data; disk exhaustion
+  and memory pressure are different problems. An open local port does not
+  prove internet reachability.
+- **Cloud choices:** the temporary VM teaches a single-server deployment;
+  Cloud SQL stores durable relational data; GKE coordinates containers on
+  worker machines; a load balancer receives/distributes traffic; Artifact
+  Registry stores packaged application images. Explain project/IAM,
+  region/zone, CLI defaults, runtime/storage/traffic cost assumptions and
+  cleanup before deployment. Disk-type comparisons remain in Phase 5.
+
+New local practice to be run by the learner, not the assistant:
+
+| Exercise | Expected observation |
+|---|---|
+| `lsof -nP -iTCP -sTCP:LISTEN` on macOS | Local listening programs, PIDs and numeric ports; no rows can be normal. Later use ss on the Linux VM. |
+| `SHOWTIME_LESSON_MESSAGE='hello-showtime' node -e 'console.log(process.env.SHOWTIME_LESSON_MESSAGE)'` | Prints hello-showtime; the setting applies to this command, with no secret values. |
+| In the same terminal: start sleep 300 in background, save its PID, inspect with ps, send SIGTERM only to that PID, then check ps again | Own disposable process is visible before termination and absent afterward. No application or cloud service is targeted. |
+| `top -l 1 -n 0` on macOS | One system summary including physical memory; do not interpret all used RAM as a leak. df disk inspection was already reported earlier. |
+| Run a named local hello-world container, read its docker logs, then remove only that exited demonstration container | Logs remain readable after the program exits; the named demonstration container is removed. This teaches logs/lifecycle rather than repeating the earlier installation check. |
+
+Before final phase acceptance, record simple exercise outcomes and one short
+learner explanation of the request journey. Do not request raw account
+configuration or private identifiers. No new cloud deployment is needed.
+
+#### Cleanup plan for practice sessions
+
+**Current checkpoint (8 December):** learner confirms no real cloud VMs,
+databases or clusters were created; the exercise used the pricing
+calculator. Nothing from the calculator needs deleting. Keep the dedicated
+project, organization, linked billing, budget alerts and CLI setup.
+This is learner confirmation, not an independent resource inventory.
+
+Closing the laptop does not stop cloud services. After future deployments,
+use this checklist and record resources intentionally left running and why.
+
+| Resource | What to check after the exercise |
+|---|---|
+| Temporary VM | Stop it for a short planned pause, or delete it once that exercise is finished and required data is saved. Recheck retained disks and addresses separately. |
+| GKE nodes/cluster | For a planned pause, scale the intended lab node pool down; the app becomes unavailable. For a finished disposable lab, remove its cluster after checking retained resources. A cluster still exists with zero nodes and its management-fee eligibility must be considered. |
+| Load balancer | Keeping it provisioned can retain its fixed charge even with no visitors/nodes. Remove the unused lab Service/load balancer when no longer needed; check forwarding rules and backend resources were cleaned up. |
+| External IP addresses | Keep those required by active deployments; release unneeded reserved addresses after confirming they are not in use by the demo. Detaching an address does not necessarily stop its charge. |
+| Disks, Redis volumes, snapshots | Inspect retained storage separately from VM/cluster status. Preserve required data/backups; remove only the disposable lab copies that are no longer needed. |
+| Cloud SQL and backups | Stop only a lab instance that should be offline, or delete a finished disposable instance after a verified export/backup. Account for retained storage/backups and protect production/staging data. |
+| Artifact Registry | Apply a cleanup policy to unused old image versions; preserve versions needed for rollback. |
+| Secrets, logs and extra services | Remove unused secret versions safely; keep needed audit/debug evidence and set suitable log retention. Check any NAT gateways and other paid services introduced later. |
+| Terraform state | Preserve the state bucket and state needed for managed resources. Review the plan before destroy; never destroy shared or production resources to clean staging. |
+| Billing | Review actual usage/credits privately after reporting catches up; record checks and remaining resources without identifiers or secrets. Alerts notify rather than stop spend. |
+
+Keep Vercel/Render live until Phase 13 cutover has passed its checks.
+Do not delete the entire project, organization or billing account as a
+routine end-of-day cleanup. When a future resource actually exists, review
+its lifecycle and the exact target before supplying deletion commands.
 
 ---
 
@@ -387,6 +537,10 @@ Nginx before Kubernetes hides those details from you.
 
 **Concepts**
 - **Compute Engine VM:** a Linux server you rent by the hour.
+- **Storage lesson before provisioning:** boot disk versus RAM; Standard,
+  Balanced and SSD persistent disks; size versus performance; choosing
+  for ShowTime; what is retained and charged after stopping/deleting a VM.
+  Calculator comparison in Phase 0 does not count as learning these topics.
 - **SSH and firewall rules:** only ports 22, 80, and 443 open.
 - **Static external IP:** an IP address that doesn't change, so your
   nip.io hostname stays valid.
