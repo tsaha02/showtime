@@ -7,6 +7,11 @@ alternative(s) considered, and why the alternative lost.
 
 ---
 
+**DevOps status:** the current deployment is Vercel + Render. The
+[DevOps roadmap](devops/README.md) describes future work; use the
+[journal](devops/JOURNAL.md) and merged PRs as evidence before claiming
+Docker, GKE, Terraform, or CI/CD experience from this project.
+
 ## 1. Project overview (30-second version)
 
 ShowTime is a scoped-down movie ticket booking platform: browse movies and
@@ -590,8 +595,10 @@ possibly-since-changed data.
 - **Horizontal scaling for Socket.io.** The Redis adapter is already in
   place; what's missing for a real multi-instance deployment is sticky
   sessions (or a transport that doesn't need them) at the load balancer,
-  since a client's Socket.io connection needs to consistently reach the
-  same instance during the WebSocket upgrade handshake.
+  because HTTP long-polling sends multiple requests for the same session
+  that must reach its originating instance. With polling enabled, the
+  Redis adapter and sticky sessions are both required. WebSocket-only
+  transport avoids affinity but removes the polling fallback.
 - **Structured logging + request tracing.** Currently just `console.error`
   on unhandled errors; a real deployment wants request IDs threaded
   through logs (especially valuable for debugging a reported
@@ -637,8 +644,9 @@ runs a Vite build and serves static output, Render runs a plain Node
 build/start command against the repo. Docker earns its keep when you need
 byte-identical environment parity across many services, or you're
 targeting infrastructure that specifically wants a container (Kubernetes,
-Fly.io). Neither applies here — adding it would be pure ceremony around
-two platforms that already own the runtime concern.
+Fly.io). The original deployment did not need it. A new, separate
+DevOps learning track now plans Docker, Kubernetes, and Terraform on GCP;
+these remain planned until implemented and validated.
 
 **`apps/api` has to be a persistent process, not serverless.** This is
 the one hard constraint that shapes the whole layout: Socket.io needs a
@@ -1126,3 +1134,14 @@ say — only a genuinely NEW deployment (a fresh commit, or an explicit
 "create deployment from latest commit" action) picks up a settings
 change. Two silent, compounding gotchas that between them produced an
 identical-looking error for two entirely different reasons in sequence.
+
+
+## Planned DevOps interview evidence
+
+After each completed phase, prepare one concrete example and link it in
+the journal: a failing/passing CI test, a two-instance booking test, a
+rolling update and reconnect, a Redis/node failure, a database restore,
+a compatible migration and rollback, a Terraform rebuild, and an alert
+followed by diagnosis. Explain the budget lab's shared failure domains,
+Spot interruptions, and recovery limits; do not claim high availability
+from two API replicas alone.

@@ -1,0 +1,74 @@
+# ShowTime working instructions
+
+## DevOps learning work
+
+When asked to start or continue the DevOps learning/migration track:
+
+1. Read `devops/CONTINUE.md`, `devops/README.md`, and the progress tracker
+   and latest entries in `devops/JOURNAL.md` before proposing the next task.
+2. Inspect the working tree and relevant implementation. The journal is a
+   record of evidence, not proof that live cloud resources still exist.
+   Verify current state without exposing secrets; ask for missing results.
+3. Follow the learner's chosen pace: six hours daily, targeting 14 working
+   days (84 hours), with extra days if completion checks require them.
+   Preserve all phases, exercises, and checks. Do not mark work complete
+   merely to meet the schedule.
+4. Teach before execution. Write requested files and explain each change
+   and command in small steps. The learner runs learning/deployment commands
+   and console actions unless they explicitly delegate them. Read-only repo
+   inspection and documentation maintenance may be done by the assistant.
+5. Resume from the first unverified completion criterion, not from an
+   assumed day number. Do not repeat verified work unnecessarily.
+6. At session end or a pause, update the journal and `devops/CONTINUE.md`
+   with completed work, evidence, blockers, and the exact next action.
+   Record only observed results; distinguish prepared files from commands
+   actually run. Never record credentials, tokens, or connection passwords.
+7. Use one branch/PR per implementation phase. Keep Vercel/Render running
+   until the verified cutover. Follow the plan's data-isolation, migration,
+   cost-control, and recovery requirements.
+8. If the plan or journal changes, regenerate the companion PDF with
+   `node devops/scripts/build-guide.cjs` and visually review its pages.
+
+9. Respect the learner's privacy preference: do not request project IDs,
+   billing account IDs, account emails, tokens, or raw configuration output.
+   Use placeholders, private local selection, redacted errors, and simple
+   success/failure confirmations. Do not inspect local cloud credentials
+   or account configuration to recover identifiers the learner withheld.
+
+## Teaching method (learner preference)
+
+- Discuss and explain in a natural Bengali-English mix, as requested by
+  the learner. Keep technical names in English and explain their meaning
+  in simple Bengali; use another language when the learner requests it.
+- On 8 December the learner explicitly deferred exercises and explanations
+  for now to proceed with Git. Honor that choice: do not request exercise
+  results or a recap as a prerequisite to saving progress. Record deferred
+  learning honestly and revisit when the learner resumes it.
+- Assume DevOps concepts are new; do not assume software-development
+  experience implies knowledge of Linux, networking, Docker, or cloud terms.
+- Teach one idea at a time. Start with the concrete problem it solves for
+  ShowTime, use a familiar example, then explain the real technical meaning.
+  Keep analogies consistent and explain limits when they matter.
+- Define a technical word in plain language before using it. Avoid introducing
+  several unfamiliar terms together or explaining jargon with more jargon.
+- Prefer short explanations and a small worked example or diagram. Increase
+  detail when asked; do not replace clarity with a long technical answer.
+- Before a command, explain what it does and what success should look like.
+  Start with one command or a small related pair, then interpret the result
+  together before moving on. Avoid large command batches for new concepts.
+- If the learner is unsure, re-explain using a different example and work
+  through the answer. Do not simply repeat a quiz or add more terminology.
+  Use occasional gentle checks; do not turn every reply into an exam.
+- Connect each new concept to what the learner just saw or did. Distinguish
+  task completion from demonstrated understanding; an acknowledgement alone
+  does not prove mastery. Note topics that need revisiting without criticism.
+- After each completed learning step, give a brief progress update: what
+  was completed, the next small action, and what remains in the phase. Use
+  concrete checklist counts rather than unsupported completion percentages.
+  Keep encouragement tied to observed progress; do not treat acknowledgement
+  as proof of understanding or repeat setup to manufacture progress.
+- Keep the six-hour daily preference, but prioritize understanding over the
+  14-day target. Preserve required topics and checks while adapting pace.
+
+These instructions apply to the DevOps track; unrelated application tasks
+should follow their own requested scope.

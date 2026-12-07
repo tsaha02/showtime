@@ -4,20 +4,30 @@ This is the master plan for moving ShowTime off Vercel + Render and onto
 Google Cloud (GCP). Each step teaches one DevOps concept and also
 applies it to this real project.
 
+Revision 1.3 — 8 December 2026. The Markdown plan is the source of truth;
+[the PDF guide](ShowTime-DevOps-Learning-Plan.pdf) is generated from it.
+All phases are planned until completion evidence is recorded in the journal.
+
 - **This file** is the plan: what we'll do, in order, and why.
 - **[JOURNAL.md](JOURNAL.md)** is your record: what you actually did,
   the commands you ran, what broke, and how you fixed it. Write in it
   after every working session. It becomes your proof of work for your
   boss and for interviews.
 
+**Continuing in a new chat:** read [CONTINUE.md](CONTINUE.md) for the
+current checkpoint and a ready-to-paste restart prompt. Repository
+instructions live in [AGENTS.md](../AGENTS.md).
+
 Decisions already made:
 
 | Topic | Decision |
 |---|---|
-| GCP account | New account on the **$300 / 90-day free trial** |
+| GCP account | Plan around the advertised **$300 / 90-day free trial**, subject to account eligibility and current terms; confirm before provisioning |
 | Domain | No paid domain. Use free **nip.io** hostnames (e.g. `showtime.34.12.56.78.nip.io`), which still get real HTTPS |
-| Working style | Claude writes the files and explains every line. **You run** the commands and click through the console |
-| Old deployment | Vercel + Render **stay live** until GCP is fully working, then get shut down (Phase 13) |
+| Working style | The assistant writes the files and explains every line. **You run** the commands and click through the console |
+| Old deployment | Vercel + Render **stay live** until GCP is fully working, then get shut down after cutover validation (Phase 13) |
+| Environments | Separate staging/production namespaces, database users/databases, Redis instances, and secrets |
+| Availability | Zonal GKE and Spot nodes are a cost-conscious learning setup; interruption and recovery are part of the exercises |
 
 ---
 
@@ -32,7 +42,8 @@ Decisions already made:
 ```
 
 Everything is click-configured in two dashboards. There are no
-Dockerfiles, no automated tests or checks on pull requests, and no
+Dockerfiles or automatic pull-request checks. A manual API race-test
+script exists, but it is not yet a CI gate. There is no
 infrastructure-as-code. If either account disappeared, rebuilding would
 be a manual job from memory and `DEPLOYMENT.md`.
 
@@ -40,7 +51,7 @@ be a manual job from memory and `DEPLOYMENT.md`.
 
 ```
    Developer ──git push──► GitHub ──► GitHub Actions (CI/CD)
-                                       │ 1. lint, typecheck, build
+                                       │ 1. lint, typecheck, test, build
                                        │ 2. build Docker images, scan them
                                        │ 3. push images ──► Artifact Registry
                                        │ 4. deploy ───────┐
@@ -69,8 +80,8 @@ be a manual job from memory and `DEPLOYMENT.md`.
 |---|---|---|
 | **Frontends** (web, admin) | Docker image: **Nginx** serving the built React files, running in GKE | Same deploy process as the API. You also learn Nginx config by writing a real one |
 | **API** | Docker image running in **GKE** (Kubernetes), 2+ replicas | Socket.io needs long-lived connections. Kubernetes keeps it running, restarts it if it crashes, and scales it |
-| **Database** (Postgres) | **Cloud SQL**, Google's managed Postgres | You don't run databases in containers in production unless you have to. Cloud SQL handles backups, patches, and disk for you. Smallest tier is about $9–10/month |
-| **Redis** | Inside the cluster as a **StatefulSet** | Google's managed Redis (Memorystore) starts at about $35+/month. Here Redis only holds short-lived seat locks and pub/sub messages, so losing it on restart is acceptable. It also teaches StatefulSets and persistent volumes |
+| **Database** (Postgres) | **Cloud SQL**, Google's managed Postgres | You don't run databases in containers in production unless you have to. Configure and verify backups and recovery. Select the instance tier and price for the chosen region; HA requires a supported configuration |
+| **Redis** | Inside the cluster as a **StatefulSet** | A budget learning choice that teaches StatefulSets and persistent volumes. Losing seat locks affects active customers; test recovery and prove durable booking constraints still prevent double booking |
 | **Docker images** | **Artifact Registry** | GCP's private Docker image store |
 | **Routing + HTTPS** | **NGINX Ingress Controller** + **cert-manager** | One public IP serves all three apps by hostname and path, with free auto-renewing certificates |
 | **Secrets** (JWT, Stripe, …) | **Secret Manager** → Kubernetes Secrets | Never in git, never in images |
@@ -94,21 +105,90 @@ benefits:
 
 ## 3. Cost control (read this before creating anything)
 
-The $300 trial lasts 90 days. With the choices below, the running cost
-is about **$70–90/month**, which fits comfortably.
+### Initial learning estimate — 8 December 2026
 
-| Resource | Approx. cost | Money-saving rule |
-|---|---|---|
-| GKE cluster management fee | Free (GKE free tier covers one zonal cluster) | Use a **zonal** cluster, not regional |
-| GKE nodes: 2 × e2-medium **Spot** VMs | ~$15–20/mo | Spot VMs are 60–90% cheaper. Scale to 0 nodes when not practising |
-| Cloud SQL db-f1-micro | ~$9–12/mo | Stop the instance when not using it for days |
-| Load balancer | ~$18/mo | Only one, shared by all three apps via Ingress |
-| Phase 5 VM (e2-small) | ~$13/mo | **Delete** it once Phase 5 is done |
-| Artifact Registry | Pennies | Add a cleanup policy for old images |
+Learner-supplied calculator results, with GKE and load-balancer screenshots:
 
-**Day-1 safety:** set **budget alerts** at $25, $50, $100, and $200
-(Phase 0). The free trial does not charge your card unless you manually
-upgrade to a paid account. Still, treat the credit as real money.
+| Component | Configuration assumption | Monthly USD |
+|---|---|---:|
+| GKE | One zonal cluster, two Spot e2-medium nodes, six hours/day each; 30 GiB balanced boot disk per node | 83.61 |
+| GKE management credit | Conditional: sufficient eligible billing-account allowance; offsets the observed management fee, not node costs | -73.00 |
+| Cloud SQL | PostgreSQL Enterprise, db-f1-micro, Mumbai, 730 hours, 10 GB SSD, assumed 10 GB backups, HA off, no commitment | 12.20 |
+| Load balancer | Regional Mumbai, one forwarding rule, zero traffic inputs to isolate fixed charge | 21.90 |
+| Artifact Registry | Initial 3 GiB image-storage allowance; calculator reports applicable storage free tier | 0.25 |
+| **GKE scenario base subtotal** | **With eligible management credit** | **44.96** |
+| Internet/other traffic allowance | Assumed small demo traffic, initially up to 10 GiB/month internet outbound; not measured or entered into unclear calculator traffic fields | 5.00 |
+| Supporting-services allowance | Node public IPv4 if used, Redis persistent volume, Terraform state bucket, secrets, logs/metrics/API operations; unmeasured | 5.00 |
+| Contingency | Additional planning reserve, not a Google price | 5.00 |
+| **Initial planning budget** | **Rounded from USD 59.96, before taxes/currency conversion** | **about 60/month** |
+
+This is an initial **learning scenario**, not a validated production quote
+or spending cap. Nodes run for 180 hours/month each, so the application
+will not be available around the clock. Spot interruptions, small database
+capacity, no database HA, and untested workload fit are explicit limitations.
+Before each cloud deployment, recalculate using the actual configuration,
+image sizes, traffic and required availability. Paid Cloud NAT, paid image
+scanning, extra clusters/databases, large logs/metrics, and extra services
+are not assumed; price them separately if the design requires them.
+
+The calculator's **USD 122.78** includes the temporary VM (USD 4.82) and
+GKE's gross USD 73 management fee. For the GKE replacement scenario, remove
+the temporary VM and apply only the eligible management credit:
+`122.78 - 4.82 - 73 = 44.96`. Without that credit, the GKE scenario base is
+USD 117.96, before allowances. Never set the real cluster count to zero to
+simulate a billing credit. Allowances are not confirmed service prices.
+
+The earlier **VM-based practice scenario** is separate: VM USD 4.82
+(180 hours/month, balanced 10 GB), SQL USD 12.20, and about USD 3.65 for
+one static VM IPv4 retained for 730 hours = USD 20.67 before registry,
+traffic and other usage. GKE replaces that temporary VM and its address;
+do not include them as permanent additions to GKE. The same calculator VM
+was about USD 16/month at 730 hours. VM retained-disk hours must be checked
+against actual lifecycle before deployment.
+
+### Evidence and open assumptions
+
+- Learner confirmed the calculator total: VM 4.82 + GKE 83.61 + SQL 12.20
+  + load-balancer base 21.90 + registry 0.25 = USD 122.78/month.
+- GKE screenshot: management 73.00, machine cost 8.81, boot disks 1.80;
+  two Spot nodes in Mumbai. Node-time summary says 12 Hours without period;
+  verify per-node/day units again before provisioning. The intended model
+  is two nodes × six hours/day, about 360 aggregate node-hours/month.
+- Networking screenshot labels traffic as per second, while Google's
+  guide describes monthly amounts. Zero inputs isolate the base cost;
+  the USD 5 traffic allowance does not establish real usage or a rate cap.
+- If public Spot node IPv4s are required, USD 0.0025/hour × 360 node-hours
+  is about USD 0.90/month, provisionally within the supporting allowance.
+  Public/private-node design, NAT need and organization policies are
+  unverified. Load-balancer forwarding-rule IP pricing differs; avoid
+  adding a VM-attached-address fee to the load-balancer frontend.
+- Logging has a first 50 GiB/project/month storage allotment; the estimate
+  assumes small demo logs and no extra retention/paid telemetry features.
+  Secret Manager has limited free versions/accesses per billing account;
+  the supporting allowance covers modest excess, not unlimited usage.
+- The USD 10 non-compute/traffic allowances are assumptions, not guarantees.
+  Record actual cost and remaining trial credit privately during use.
+
+Sources checked 8 December 2026:
+[GKE](https://cloud.google.com/kubernetes-engine/pricing),
+[network/IP](https://cloud.google.com/vpc/network-pricing),
+[load balancing](https://cloud.google.com/load-balancing/pricing),
+[Artifact Registry](https://cloud.google.com/artifact-registry/pricing),
+[logging/monitoring](https://cloud.google.com/products/observability/pricing),
+and [Secret Manager](https://cloud.google.com/secret-manager/pricing).
+
+**Day-1 monitoring (chosen during Phase 0):** monthly **INR 10,000**
+alerts-only budget scoped to the ShowTime project and all services, with
+actual-spend thresholds at **25%, 50%, 75%, 100%** (INR 2,500 / 5,000 /
+7,500 / 10,000). Enable billing-admin/user email notifications. Exclude
+promotional credits from the budget calculation to track credit-consuming
+usage. This replaces the original USD alert examples; it is a monitoring
+threshold, not a verified infrastructure estimate or spending permission. The free trial does not charge your card unless you manually
+upgrade to a paid account; verify the current terms for your account.
+Standard budget alerts notify you; they do **not** automatically stop
+spending. Record a cleanup checklist and trial-expiry reminder. Stopped
+services may still incur storage and other charges. Keep a way to rebuild
+the lab after cleanup rather than assuming it will stay online forever.
 
 Region: pick one close to your users and use it everywhere. For
 example, `asia-south1` (Mumbai) for India, or `us-central1` otherwise.
@@ -119,16 +199,49 @@ example, `asia-south1` (Mumbai) for India, or `us-central1` otherwise.
 
 Every phase follows the same loop:
 
-1. **Learn:** read the concept summary (below) and ask Claude anything
+1. **Learn:** read the concept summary (below) and ask the assistant anything
    that's unclear.
-2. **Build:** Claude writes the files and explains them. You read every
+2. **Build:** The assistant writes the files and explains them. You read every
    line before running anything.
 3. **Run:** you execute the commands and check the result.
 4. **Record:** fill in a [JOURNAL.md](JOURNAL.md) entry.
 5. **Ship:** commit on a branch, open a pull request, merge.
 
-Rough pace: 1–3 sessions per phase, about 6–8 weeks total at a few
-hours a day. Don't rush. Understanding beats speed.
+### Agreed schedule: six hours daily
+
+The learner selected **six focused hours per day**, targeting **14 working
+days / 84 hours**. Use two three-hour blocks with a substantial break.
+Learning, debugging, verification, journal writing, and commits all count
+inside those six hours. Allow extra days if required; completion criteria
+remain unchanged. No start date or fixed calendar deadline is set.
+
+| Working day | Focus and expected evidence |
+|---|---|
+| 1 | Phase 0: tools, Linux/networking, Git workflow, GCP project, budget alerts, cost estimate and cleanup plan |
+| 2 | Phase 1: API/web/admin Docker images; explain Dockerfiles and verify each app |
+| 3 | Phase 2: Compose stack; booking and live updates across two browser tabs |
+| 4 | Phase 3: CI, race/auth/booking tests, image scan, branch protection |
+| 5 | Phases 4–5: Artifact Registry, VM, Nginx/HTTPS, logs/troubleshooting and VM cleanup |
+| 6 | Phase 6: Cloud SQL, secrets, staging/production data isolation |
+| 7 | Phase 6 completion: verified restore, compatible migration exercise and catch-up |
+| 8 | Phase 7: local Kubernetes, health probes, shutdown, Redis recovery and rollback |
+| 9 | Phase 8: GKE, controller decision, routing and HTTPS |
+| 10 | Phase 8 completion: two-pod booking/events, live rollout/reconnect and node-failure exercises |
+| 11 | Phase 9: staging automation, production approval, immutable promotion and rollback |
+| 12 | Phase 10: Terraform import, no-change plan and safe staging rebuild |
+| 13 | Phases 11–12: dashboards, alert/diagnosis exercise and security review |
+| 14 | Phase 13: rehearsed/verified cutover, observation, cleanup and final documentation |
+
+This is a target allocation, not evidence of completion. Keep the phases
+in order and carry unfinished checks into the next day. In particular,
+cloud provisioning, DNS/certificates, required observation time, and
+troubleshooting may extend the calendar. Never shorten a recovery or
+cutover check to fit Day 14. Reassess the remaining effort after Days 3
+and 7 using actual progress.
+
+Within each three-hour block, aim for 30 minutes of concepts/review,
+100 minutes of practical work, 30 minutes of verification and explanation,
+and 20 minutes of journal/commit work. Adjust the split to the task.
 
 ---
 
@@ -138,6 +251,13 @@ hours a day. Don't rush. Understanding beats speed.
 workflow in place.
 
 **Concepts**
+- **Linux:** files, permissions, users, processes, signals, environment
+  variables, service logs, and disk/memory inspection.
+- **Networking:** IP addresses, ports, DNS, TCP, HTTP, TLS, and the
+  difference between localhost, a container network, and a VPC.
+- **Troubleshooting tools:** practise `curl`, `dig`, `ss` on the Linux VM
+  (`lsof -i` on macOS), `ps`, `df`, and `docker logs`. Explain what each
+  result tells you rather than memorising commands.
 - **Branching workflow:** `main` always works. Every change happens on
   a branch (`devops/phase-1-docker`), goes through a **pull request**,
   and gets merged. In Phase 3 we lock `main` so nothing reaches it
@@ -150,18 +270,119 @@ workflow in place.
   needs.
 
 **Steps**
-- [ ] Install the **gcloud CLI**, **Helm**, **Terraform**, and **GitHub
-      CLI (`gh`)**. Already installed: Docker 27, kubectl 1.31, Node 22,
-      git.
-- [ ] Create the GCP account (free trial) and a project, e.g.
-      `showtime-devops`.
-- [ ] Set **budget alerts** (Billing → Budgets & alerts).
-- [ ] `gcloud init`, `gcloud auth login`, set default project and
-      region.
-- [ ] Commit this `devops/` folder on a branch and open your first PR.
+- [x] Verify installed tools and install/configure missing tools. The
+      Day 1 inventory found Git 2.54.0, Node 24.15.0, npm 11.12.1, Docker
+      CLI/engine 29.4.1, kubectl 1.34.1, Terraform 1.16.3, and Homebrew
+      7.0.13. The initial Docker engine issue is resolved. Follow-up checks
+      verified Google Cloud SDK 594.0.1, Helm 4.3.2, and gh 2.106.1.
+      The hello-world container test and GitHub login (`tsaha02`) passed. See the
+      journal for evidence and the handoff for the next check.
+- [x] Create the GCP account (free trial) and a dedicated project. Learner
+      confirms the intended organization and linked billing; identifiers
+      remain private. Screenshot confirms trial expiry 5 March 2027.
+- [x] Set **budget alerts** (Billing → Budgets & alerts). Learner confirmed
+      saving the monthly INR 10,000 monitoring budget after threshold and
+      email instructions. See journal for observed versus reported evidence.
+- [x] Initialize gcloud and set the intended account/project and compute
+      defaults. Learner output confirms active configuration `default`,
+      region `asia-south1` and zone `asia-south1-a`. `gcloud init` can
+      handle login; a separate login is unnecessary if already authorized.
+- [x] Commit this `devops/` folder on a branch and open your first PR.
+      Progress commit `1b53614`; [PR #1](https://github.com/tsaha02/showtime/pull/1)
+      is open as a draft. Keep it draft until Phase 0 is complete.
 
 **Done when:** `gcloud config list` shows your project and budget
-alerts exist.
+alerts exist. Explain a browser request from DNS lookup to HTTP response;
+record a tools/version inventory, cost estimate, and cleanup plan.
+
+#### Foundation review before finishing Phase 0
+
+Learner requested a consolidated Bengali-English explanation on 8 December,
+followed by Git work in the next prompt. Explain the following with ShowTime
+examples. Reading an explanation is not evidence that an exercise ran.
+
+**Latest learner decision (8 December):** further exercises, explanations
+and recap are deferred for now. Proceed with the Git progress checkpoint
+without requesting those results. Keep the learning items below available
+for later; they are not completed exercises or current prerequisites to
+committing/pushing documentation.
+
+- **Request journey:** DNS looks up a name's network address; IP and port
+  identify the destination service. In a TCP-based HTTPS example, TCP
+  provides reliable ordered byte delivery, TLS protects the connection and
+  checks the server's certificate, and HTTP defines requests/responses.
+  A response can have status, headers and body. A successful request does
+  not prove the entire application works. TLS does not fix application bugs.
+- **Network boundaries:** localhost refers to the calling program's own
+  network environment. A visitor's browser and separate Docker containers
+  do not share one localhost. Compose service names such as postgres are
+  discoverable on their shared network; variables hold configuration, not
+  the connection itself. A GCP VPC is a logically isolated cloud network;
+  routes, firewall rules and service permissions still control access.
+- **Operating system:** macOS and Linux are different systems with related
+  command-line concepts. A shell interprets commands. Files/directories have
+  owners, groups and permissions. For files r/w/x mean read/change/execute;
+  directory permissions concern listing, entry and entry creation/removal.
+  Least privilege avoids giving everyone write access. Explain symbolic
+  permissions and 755/644/600 without changing project permissions.
+- **Running programs:** a process has a PID; PPID identifies its parent.
+  Ctrl-C normally sends SIGINT to the foreground job; SIGTERM requests
+  termination, while SIGKILL prevents normal shutdown handling. Use only a
+  disposable lesson process to practise stopping one.
+- **Configuration, logs and capacity:** environment variables supply process
+  settings; secrets must not be printed or committed. Logs record events and
+  errors. RAM is working memory, disk retains stored data; disk exhaustion
+  and memory pressure are different problems. An open local port does not
+  prove internet reachability.
+- **Cloud choices:** the temporary VM teaches a single-server deployment;
+  Cloud SQL stores durable relational data; GKE coordinates containers on
+  worker machines; a load balancer receives/distributes traffic; Artifact
+  Registry stores packaged application images. Explain project/IAM,
+  region/zone, CLI defaults, runtime/storage/traffic cost assumptions and
+  cleanup before deployment. Disk-type comparisons remain in Phase 5.
+
+New local practice to be run by the learner, not the assistant:
+
+| Exercise | Expected observation |
+|---|---|
+| `lsof -nP -iTCP -sTCP:LISTEN` on macOS | Local listening programs, PIDs and numeric ports; no rows can be normal. Later use ss on the Linux VM. |
+| `SHOWTIME_LESSON_MESSAGE='hello-showtime' node -e 'console.log(process.env.SHOWTIME_LESSON_MESSAGE)'` | Prints hello-showtime; the setting applies to this command, with no secret values. |
+| In the same terminal: start sleep 300 in background, save its PID, inspect with ps, send SIGTERM only to that PID, then check ps again | Own disposable process is visible before termination and absent afterward. No application or cloud service is targeted. |
+| `top -l 1 -n 0` on macOS | One system summary including physical memory; do not interpret all used RAM as a leak. df disk inspection was already reported earlier. |
+| Run a named local hello-world container, read its docker logs, then remove only that exited demonstration container | Logs remain readable after the program exits; the named demonstration container is removed. This teaches logs/lifecycle rather than repeating the earlier installation check. |
+
+Before final phase acceptance, record simple exercise outcomes and one short
+learner explanation of the request journey. Do not request raw account
+configuration or private identifiers. No new cloud deployment is needed.
+
+#### Cleanup plan for practice sessions
+
+**Current checkpoint (8 December):** learner confirms no real cloud VMs,
+databases or clusters were created; the exercise used the pricing
+calculator. Nothing from the calculator needs deleting. Keep the dedicated
+project, organization, linked billing, budget alerts and CLI setup.
+This is learner confirmation, not an independent resource inventory.
+
+Closing the laptop does not stop cloud services. After future deployments,
+use this checklist and record resources intentionally left running and why.
+
+| Resource | What to check after the exercise |
+|---|---|
+| Temporary VM | Stop it for a short planned pause, or delete it once that exercise is finished and required data is saved. Recheck retained disks and addresses separately. |
+| GKE nodes/cluster | For a planned pause, scale the intended lab node pool down; the app becomes unavailable. For a finished disposable lab, remove its cluster after checking retained resources. A cluster still exists with zero nodes and its management-fee eligibility must be considered. |
+| Load balancer | Keeping it provisioned can retain its fixed charge even with no visitors/nodes. Remove the unused lab Service/load balancer when no longer needed; check forwarding rules and backend resources were cleaned up. |
+| External IP addresses | Keep those required by active deployments; release unneeded reserved addresses after confirming they are not in use by the demo. Detaching an address does not necessarily stop its charge. |
+| Disks, Redis volumes, snapshots | Inspect retained storage separately from VM/cluster status. Preserve required data/backups; remove only the disposable lab copies that are no longer needed. |
+| Cloud SQL and backups | Stop only a lab instance that should be offline, or delete a finished disposable instance after a verified export/backup. Account for retained storage/backups and protect production/staging data. |
+| Artifact Registry | Apply a cleanup policy to unused old image versions; preserve versions needed for rollback. |
+| Secrets, logs and extra services | Remove unused secret versions safely; keep needed audit/debug evidence and set suitable log retention. Check any NAT gateways and other paid services introduced later. |
+| Terraform state | Preserve the state bucket and state needed for managed resources. Review the plan before destroy; never destroy shared or production resources to clean staging. |
+| Billing | Review actual usage/credits privately after reporting catches up; record checks and remaining resources without identifiers or secrets. Alerts notify rather than stop spend. |
+
+Keep Vercel/Render live until Phase 13 cutover has passed its checks.
+Do not delete the entire project, organization or billing account as a
+routine end-of-day cleanup. When a future resource actually exists, review
+its lifecycle and the exact target before supplying deletion commands.
 
 ---
 
@@ -262,11 +483,24 @@ can't be merged.
   passes.
 
 **What we'll build:** `.github/workflows/ci.yml`, which runs install,
-lint, typecheck, build, Docker build of all three images, and a Trivy
+lint, typecheck, behavioural tests, build, Docker build of all three images, and a Trivy
 scan. We'll also add Dependabot for dependency updates.
 
+**Behavioural tests (required, not just successful builds)**
+- Inspect and adapt the existing `apps/api/scripts/race-test.ts`
+  (`npm run test:race --workspace=apps/api`) to run against disposable CI
+  Postgres/Redis and test data; never point CI at the live demo database.
+- Verify conflicting customers cannot book the same seat and assert the
+  expected database result.
+- Add an authentication and basic booking integration test.
+- In Phase 8, extend the checks to two API instances and verify event
+  delivery to clients connected to different instances.
+- Keep Stripe in test mode; stub paid/external services in automated tests.
+  Use `npm ci` with the lockfile for reproducible CI installs.
+
 **Done when:** you open a PR with a deliberate type error, watch it go
-red, fix it, and watch it go green. `main` is protected.
+red, fix it, and watch it go green. A deliberately broken booking
+constraint also makes the behavioural test fail. `main` is protected.
 
 ---
 
@@ -303,6 +537,10 @@ Nginx before Kubernetes hides those details from you.
 
 **Concepts**
 - **Compute Engine VM:** a Linux server you rent by the hour.
+- **Storage lesson before provisioning:** boot disk versus RAM; Standard,
+  Balanced and SSD persistent disks; size versus performance; choosing
+  for ShowTime; what is retained and charged after stopping/deleting a VM.
+  Calculator comparison in Phase 0 does not count as learning these topics.
 - **SSH and firewall rules:** only ports 22, 80, and 443 open.
 - **Static external IP:** an IP address that doesn't change, so your
   nip.io hostname stays valid.
@@ -313,8 +551,14 @@ Nginx before Kubernetes hides those details from you.
 - **Nginx (role #3): TLS termination.** Nginx handles HTTPS and
   passes plain HTTP to your containers.
 
-**Done when:** ShowTime works over `https://` on the VM, and your
-journal records every command. Then **delete the VM** to save credit.
+**Operations practice:** inspect container and proxy logs, trace an HTTP
+request with a request ID, check listening ports, and diagnose one broken
+DNS/proxy/backend configuration. Add a basic uptime check now; Phase 11
+expands observability. Record cleanup for the VM, disks, and reserved IP.
+
+**Done when:** ShowTime works over `https://` on the VM, you can diagnose
+a failed request from logs and network checks, and your journal records
+every command. Then **delete unused VM resources** to save credit.
 
 ---
 
@@ -339,9 +583,24 @@ and store secrets properly.
 - **Secret Manager:** encrypted, versioned, access-logged storage for
   `JWT_SECRET`, `STRIPE_SECRET_KEY`, and the rest.
 
+**Environment isolation:** use separate staging and production database
+names and least-privilege users, Redis instances, and secrets. A single
+Cloud SQL instance may host both databases for the lab to save cost; this
+still shares an instance failure domain. Namespace separation alone does
+not isolate data. Never use production credentials in staging or CI.
+
+**Migration safety:** practise an expand/contract change: add compatible
+schema, deploy code, backfill/verify, then remove old schema in a later
+release. Image rollback does not undo a schema or data change. Record
+what previous application version can still run against the new schema.
+Serialize migrations per environment. Keep staging/production releases
+from overlapping in the deployment workflow.
+
 **Done when:** Cloud SQL holds a copy of your Render data, automatic
-backups are on, and every secret is in Secret Manager. Nothing secret
-is in git.
+backups are configured, a restore to a separate database/instance has
+been verified, environments cannot access each other's data, and every
+secret is in Secret Manager. Nothing secret is in git. Record recovery
+time and possible data loss (RTO/RPO), including lab limitations.
 
 ---
 
@@ -359,7 +618,7 @@ Desktop's built-in Kubernetes) before spending money on GKE.
 | **Deployment** | "Keep N copies of this pod running; replace them gradually on update" |
 | **Service** | A stable internal name and IP for a set of pods (pods come and go; the Service doesn't) |
 | **ConfigMap / Secret** | Configuration and sensitive values injected as env vars |
-| **Probes** | *Readiness*: "send me traffic yet?" *Liveness*: "am I stuck? restart me" |
+| **Probes** | *Readiness*: "send me traffic yet?" *Liveness*: "am I stuck? restart me"; startup probes protect slow starts |
 | **Job** | Run to completion once (our database migration) |
 | **StatefulSet + PersistentVolume** | For apps with data that must survive restarts (our Redis) |
 | **Namespace** | A folder inside the cluster (`staging`, `production`) |
@@ -369,9 +628,19 @@ Desktop's built-in Kubernetes) before spending money on GKE.
 **What we'll build:** `k8s/base/` (deployments, services, configmap,
 redis statefulset, migration job) and `k8s/overlays/local`.
 
+**Health and shutdown contract:** today `/health` only returns `{ ok: true }`.
+Keep a lightweight liveness check and add a bounded readiness check for
+critical dependencies (Postgres/Redis). A dependency outage should remove
+an unready API from traffic, rather than trigger a liveness restart loop.
+Use a startup probe where needed. Review the existing SIGTERM handler:
+wait for in-flight HTTP work, drain sockets within a deadline, then close
+database/Redis clients and exit within the pod termination grace period.
+
 **Done when:** the app runs in kind. You've deleted a pod and watched
 Kubernetes recreate it, and you've done a rolling update and a rollback
-(`kubectl rollout undo`).
+(`kubectl rollout undo`). Restart Redis during active holds, reconcile
+the seat map after reconnect, and prove confirmed bookings remain
+protected by PostgreSQL constraints even when temporary locks disappear.
 
 ---
 
@@ -392,7 +661,11 @@ reachable over HTTPS.
   > maintained **NGINX Ingress Controller from F5/NGINX** (installed with
   > Helm). We'll confirm the current recommendation when we install
   > it. The newer **Gateway API** is the long-term successor and is
-  > worth reading about.
+  > part of this phase: compare `Gateway`/`HTTPRoute` with Ingress and
+  record the controller decision. Keep the F5 controller as the planned
+  option until maintenance status, WebSocket/affinity support, TLS setup,
+  and resource needs are verified. Do not reuse annotations from the
+  retired community controller without checking compatibility.
 - **Helm:** a package manager for Kubernetes. We use it to install
   *third-party* software (the ingress controller, cert-manager). Our
   own app uses Kustomize.
@@ -400,8 +673,11 @@ reachable over HTTPS.
   certificates inside the cluster.
 - **WebSockets through Ingress:** Socket.io needs special settings
   (timeouts, upgrade headers). Because we run 2+ API pods, Socket.io
-  also needs either sticky sessions or the Redis adapter, which your
-  code already has.
+  also needs the Redis adapter (already present) **and sticky sessions if HTTP
+  long-polling is enabled**. Redis distributes events; it does not share
+  the polling session between API processes. WebSocket-only transport
+  avoids the affinity requirement but removes the polling fallback.
+  Choose deliberately and test the actual transport through the controller.
 - **HPA (Horizontal Pod Autoscaler):** add API pods automatically when
   CPU is high.
 - **Workload Identity:** pods get GCP permissions without key files.
@@ -412,7 +688,13 @@ HPA, and Cloud SQL connection config.
 
 **Done when:** `https://showtime.<IP>.nip.io` and
 `https://admin.<IP>.nip.io` work with a valid certificate, and live seat
-updates work across two browsers while 2 API pods are running.
+updates work across clients verified to be connected to different API
+pods. Run a conflicting-booking test against the two-pod deployment.
+Perform a rolling update with live sockets: clients reconnect and reload
+authoritative seat state without losing confirmed bookings. Drain a node
+and record the impact, recovery time, and limitations of Spot nodes and
+the single Redis instance. Add disruption budgets and pod spreading where
+useful, recognising these cannot guarantee protection from Spot eviction.
 
 ---
 
@@ -433,7 +715,8 @@ Production is one approval click away.
 - **Immutable tags + rollback:** every deploy uses the commit-SHA image
   tag. Rolling back means redeploying the previous SHA.
 - **Deployment strategy:** Kubernetes rolling updates, with readiness
-  probes giving zero downtime.
+  probes controlling traffic. Verify HTTP availability and socket
+  reconnect behaviour instead of assuming zero downtime.
 
 **What we'll build:** `.github/workflows/deploy.yml`, which runs build,
 push, migrate (Job), deploy, wait for rollout, and a smoke test against
@@ -441,7 +724,11 @@ push, migrate (Job), deploy, wait for rollout, and a smoke test against
 
 **Done when:** you change a line of text, merge the PR, and watch it
 appear in staging with no manual steps. You approve it to production,
-then practise a rollback.
+then practise a rollback. Use the exact same image digests for promotion,
+keep environment data/secrets separate, serialize releases per environment,
+and block promotion if migrations or smoke tests fail. Verify login and
+a booking in staging; `/health` alone is not release acceptance. Record
+which schema changes permit image rollback and which need a forward fix.
 
 ---
 
@@ -465,7 +752,11 @@ command.
 
 **What we'll build:** `infra/terraform/` for VPC, Cloud SQL, GKE,
 Artifact Registry, service accounts, WIF, and Secret Manager entries
-(not the values).
+(not the values). Import manually created resources before expecting a
+no-change plan. Use protected remote state and document which resources
+are shared. Destroy/recreate only staging-owned resources: a shared Cloud
+SQL instance, production database, or remote-state bucket must survive.
+Use deletion protection and review the plan before any destructive lab.
 
 **Done when:** `terraform plan` shows no changes against the live setup.
 You've destroyed and recreated staging successfully.
@@ -474,7 +765,9 @@ You've destroyed and recreated staging successfully.
 
 ### Phase 11: Monitoring, logging, and alerts
 
-**Goal:** know something is broken *before* a user tells you.
+**Goal:** expand the logs, request IDs, health checks, and basic uptime
+monitoring introduced in earlier phases into operational dashboards and
+actionable alerts.
 
 **Concepts**
 - **The three pillars:** *logs* (what happened), *metrics* (numbers
@@ -518,12 +811,25 @@ find the cause in the logs, and fix it.
 **Goal:** GCP becomes the real home of ShowTime.
 
 **Steps**
-- [ ] Final data sync from Render → Cloud SQL (`pg_dump` / `pg_restore`).
+- [ ] Rehearse the cutover and restore first. Record the maintenance
+      window, checks, rollback boundary, and acceptable downtime.
+- [ ] Freeze booking/admin writes on the old deployment, let in-flight
+      work finish, then take the final Render snapshot/export. Keep the
+      old database read-only while verifying the import.
+- [ ] Final data sync from Render → Cloud SQL (`pg_dump` / `pg_restore`);
+      compare row counts and key booking/payment relationships. Do not
+      use the destructive demo seed as a migration mechanism.
+- [ ] Switch traffic/frontend URLs, run acceptance checks, then enable
+      writes only on GCP. Once new writes exist, reverting traffic alone
+      would lose/diverge data: reconcile data or forward-fix explicitly.
 - [ ] Full end-to-end test on production: register, login, book with
       a Stripe test card, admin panel, and live seat updates.
-- [ ] Shut down the Render service + database and both Vercel projects.
-- [ ] Rewrite `DEPLOYMENT.md` (its "Why no Docker" section will be
-      outdated) and update the live URLs in `README.md`.
+- [ ] Retain a verified backup and a defined observation window. Shut
+      down Render + Vercel only after acceptance and recovery checks pass.
+      Remove unused Render Redis as well; confirm data retention before
+      deleting the old database.
+- [ ] Rewrite `DEPLOYMENT.md` with verified GCP operational instructions
+      and update the live URLs in `README.md`.
 - [ ] Remove `render.yaml`.
 - [ ] Cost review: delete anything unused (old images, test VMs, disks).
 - [ ] Write a one-page summary for your boss: architecture diagram,
@@ -566,7 +872,10 @@ showtime/
 4. **Write the journal entry the same day.** You'll forget the details
    by tomorrow, and the details are the valuable part.
 5. **Turn off what you aren't using.** Check the billing page weekly.
-6. **When something breaks, that's the lesson.** Write down the error
+6. **Prove each phase.** Save test results, a PR link, relevant logs or
+   redacted screenshots, costs, and a short explanation in your own words.
+   Planned work is not completed experience.
+7. **When something breaks, that's the lesson.** Write down the error
    message, the cause, and the fix. Debugging is most of the job.
 
 ## 7. Glossary (quick reference)
@@ -583,5 +892,33 @@ showtime/
 | TLS / HTTPS | Encryption between browser and server |
 | IaC | Infrastructure described as code (Terraform) |
 | Idempotent | Running it twice gives the same result as running it once (`terraform apply`, `prisma migrate deploy`) |
-| Rolling update | Replace old pods with new ones gradually, so there's no downtime |
+| Rolling update | Replace pods gradually; verify readiness, capacity, request draining, and socket reconnection |
 | Immutable infrastructure | Never patch a running server or container; build a new one and replace it |
+
+
+## 8. References and maintenance
+
+Check versions and current service terms before each cloud phase. The
+repo uses Prisma 5; follow documentation for the installed version rather
+than copying commands from a newer major release.
+
+- [Google Cloud free trial](https://docs.cloud.google.com/free/docs/free-cloud-features)
+- [Cloud Billing and budget alerts](https://docs.cloud.google.com/docs/get-started/learn-about-billing)
+- [GKE Spot VMs and interruptions](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/spot-vms)
+- [Ingress NGINX retirement](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/)
+- [Socket.IO adapters and polling affinity](https://socket.io/docs/v4/adapter)
+- [Prisma expand/contract migration concepts](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/customizing-migrations)
+
+### Regenerating the PDF
+
+From the repository root, after installing the existing npm dependencies:
+
+```sh
+node devops/scripts/build-guide.cjs
+```
+
+The generator uses the repository's Playwright dependency and a locally
+installed Google Chrome, or Playwright Chromium if available. To choose
+a different Chrome executable, set `SHOWTIME_CHROME_PATH`. The PDF contains
+the complete master plan, journal template/tracker, and restart handoff. Visually inspect
+all pages after regeneration.
