@@ -60,7 +60,8 @@ export type SeatMapResponse = SeatMapResponseDTO;
 // invalidates "MyBookings" so the my-bookings list refetches, instead of us
 // having to manually patch the cache after every mutation.
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_API_URL ?? "http://localhost:4000/api",
+  // Use this website's /api unless an existing deployment sets an explicit URL.
+  baseUrl: import.meta.env.VITE_API_URL || "/api",
   credentials: "include",
   prepareHeaders: (headers) => {
     headers.set("x-session-id", getSessionId());

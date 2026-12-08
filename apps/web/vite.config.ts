@@ -8,6 +8,12 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // Keep relative API/socket URLs working when using npm run dev as well.
+    proxy: {
+      "/api": { target: "http://localhost:4000" },
+      "/health": { target: "http://localhost:4000" },
+      "/socket.io": { target: "http://localhost:4000", ws: true },
+    },
   },
   build: {
     rollupOptions: {

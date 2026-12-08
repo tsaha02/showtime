@@ -1,0 +1,32 @@
+# Build images from the repository root so all workspaces are available.
+# Keep local dependencies out; install dependencies inside the image.
+**/node_modules
+
+# Rebuild generated output inside the image instead of copying local builds.
+**/dist
+**/*.tsbuildinfo
+# TypeScript-generated Vite configs must not shadow the source .ts configs.
+apps/*/vite.config.js
+apps/*/vite.config.d.ts
+**/.turbo
+**/coverage
+**/playwright-report
+**/test-results
+
+# Local configuration and local database files are not build inputs.
+**/.env
+**/.env.*
+devops/local/
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+
+# Repository history, local tooling, and generated logs are not app inputs.
+.git
+.codex
+.agents
+.aws
+**/.DS_Store
+**/*.log
+
+# Keep the generated learning guide out of the build context.
+devops/*.pdf
