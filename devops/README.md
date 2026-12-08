@@ -288,12 +288,20 @@ workflow in place.
       region `asia-south1` and zone `asia-south1-a`. `gcloud init` can
       handle login; a separate login is unnecessary if already authorized.
 - [x] Commit this `devops/` folder on a branch and open your first PR.
-      Progress commit `1b53614`; [PR #1](https://github.com/tsaha02/showtime/pull/1)
-      is open as a draft. Keep it draft until Phase 0 is complete.
+      Progress commits `1b53614` and `8f61aef`;
+      [PR #1](https://github.com/tsaha02/showtime/pull/1) merged into main
+      as `1039200`, verified 8 December. All three Vercel checks passed
+      on the final PR head. Local main was updated and clean.
 
 **Done when:** `gcloud config list` shows your project and budget
 alerts exist. Explain a browser request from DNS lookup to HTTP response;
 record a tools/version inventory, cost estimate, and cleanup plan.
+
+**Current status (8 December):** setup and Git workflow are complete.
+Further foundation exercises/explanations and learner recap are explicitly
+deferred, not passed; full Phase 0 learning acceptance is not claimed.
+PR #1 is merged. Next implementation phase is Phase 1 when the learner
+starts it; preserve the deferred items for a later learning session.
 
 #### Foundation review before finishing Phase 0
 
@@ -426,6 +434,11 @@ laptop, in CI, and in the cloud.
 
 **Done when:** `docker run` starts each image, the API answers
 `/health`, and you can explain every line of each Dockerfile.
+
+**Checkpoint, 9 December:** implementation and local runtime checks are
+learner-reported; phase commit/PR is next. The learner explicitly deferred
+remaining Dockerfile explanations to proceed with Git. Keep full learning
+acceptance open and revisit those lessons later, without blocking this PR.
 
 **Interview check:** Why multi-stage? Why not run as root? What's the
 difference between `CMD` and `ENTRYPOINT`? Why do layer order and

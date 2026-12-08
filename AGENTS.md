@@ -44,6 +44,10 @@ When asked to start or continue the DevOps learning/migration track:
   for now to proceed with Git. Honor that choice: do not request exercise
   results or a recap as a prerequisite to saving progress. Record deferred
   learning honestly and revisit when the learner resumes it.
+- On 9 December the learner also deferred the remaining Phase 1 Dockerfile
+  explanations to proceed directly to PR work. Preserve those lessons for
+  later; do not require them before committing/pushing or opening the PR,
+  and do not mark the full Phase 1 learning acceptance complete.
 - Assume DevOps concepts are new; do not assume software-development
   experience implies knowledge of Linux, networking, Docker, or cloud terms.
 - Teach one idea at a time. Start with the concrete problem it solves for

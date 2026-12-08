@@ -53,8 +53,8 @@ strings with passwords). Write `<redacted>` instead.
 
 | Phase | Topic | Status | Date done | PR |
 |---|---|---|---|---|
-| 0 | Tools, Linux/networking, cost controls, Git workflow | In progress | | [#1](https://github.com/tsaha02/showtime/pull/1) (draft) |
-| 1 | Docker | Not started | | |
+| 0 | Tools, Linux/networking, cost controls, Git workflow | Setup/Git done; learning deferred | | [#1](https://github.com/tsaha02/showtime/pull/1) (merged) |
+| 1 | Docker | PR pending; learning deferred | | |
 | 2 | Docker Compose | Not started | | |
 | 3 | CI + race/auth/booking tests | Not started | | |
 | 4 | GCP foundations + Artifact Registry | Not started | | |
@@ -539,3 +539,352 @@ or Git mutation was performed. Branch remains devops/phase-0-setup at
 **Next action:** learner stages/reviews, commits and pushes the prepared
 documentation checkpoint using the supplied Git commands. Verify actual
 results and continue PR review without restarting the deferred lesson.
+
+
+## 2026-12-08: Phase 0 - setup/Git checkpoint merged and main verified
+
+**Learner evidence:** terminal output confirms commit 8f61aef, docs: update
+Phase 0 learning notes, containing the six staged documentation-related
+files. Push advanced origin/devops/phase-0-setup from 1b53614 to 8f61aef;
+subsequent status showed a clean, synchronized branch. Learner later
+reported Done after the PR/main commands were supplied.
+
+**Independent read-only verification:** GitHub PR #1 head was exactly
+8f61aef72974e71e41a513580f9acac93b636eac. Vercel Preview Comments,
+showtime-admin and showtime-web-frontend all passed; GitHub reported the
+head mergeable before merge. PR is now MERGED, with merge commit
+103920070a1eb9b4ad1b4507321a1f19cf1f8185. GitHub mergedAt is
+2026-12-07T19:33:49Z, corresponding to 8 December in Asia/Kolkata.
+Local main and its upstream reference match 1039200; working tree was
+clean before this documentation update. Exact learner merge commands
+were not reported; no particular merge method is claimed.
+
+**Outcome:** Phase 0 setup and Git workflow are complete. Foundation
+practice and learner recap remain explicitly deferred; they were not
+executed or passed merely because the PR merged. Tracker and handoff now
+distinguish completed setup from deferred learning. Phases 1-13 remain
+Not started. Existing Vercel/Render services are retained; no new cloud
+inventory, deployment or cleanup was performed.
+
+**Prepared after merge:** this journal, continuation checkpoint, plan status
+and regenerated PDF are new local uncommitted edits, not part of 8f61aef
+or the merge commit. Carry them into the next phase branch rather than
+repeating the Phase 0 commit loop solely for this verification note.
+
+**Exact next action:** when the learner starts Phase 1, guide
+git switch -c devops/phase-1-docker from current main, then inspect app
+scripts/dependencies/config and prepare the Docker implementation in
+that phase. Learner runs the branch and learning/deployment commands.
+Do not repeat PR #1 work or resume deferred exercises without a request.
+
+
+## 2026-12-08: Phase 1 - branch verified and Docker build context prepared
+
+**Learner request:** start Phase 1 and state how many phases remain.
+Thirteen implementation phases remain, including current Phase 1; the
+deferred Phase 0 learning items are tracked separately.
+
+**Observed:** current branch is devops/phase-1-docker, already created
+before inspection. Do not request branch creation again. The four local
+post-merge handoff/plan/journal/PDF edits are carried into this branch.
+Inspected workspace package scripts, Turbo config, TypeScript/Vite config
+and gitignore. API builds with tsc and starts dist/index.js; frontends
+build with tsc and Vite. Shared package produces CommonJS and ESM outputs
+and is a dependency of the three apps. API /health route exists; it was
+not invoked and does not prove live database connectivity.
+
+**Prepared:** repository-root .dockerignore for later root-context builds.
+It excludes local node_modules, generated output/caches/test reports,
+dotenv files, local SQLite files, Git/local tooling, logs and guide PDFs.
+Source, workspace manifests, lockfile and Prisma schema/migrations remain
+available to future Dockerfiles. No credential file contents were read.
+
+**Not executed:** no Docker build/run, dependency installation, application
+test, cloud operation, commit or push. No Dockerfiles are prepared yet.
+Phase 1 is In progress, not complete.
+
+**Next action:** briefly explain build context and .dockerignore, inspect
+API runtime config/startup and Prisma needs, then prepare and teach its
+Dockerfile. Learner runs build/start commands. Do not restart deferred
+Phase 0 exercises or recreate the branch.
+
+
+## 2026-12-08: Phase 1 - API Dockerfile prepared; build awaits learner
+
+**Inspection:** API starts node dist/index.js, requires DATABASE_URL and
+JWT_SECRET, and creates Redis clients at module load; REDIS_URL otherwise
+defaults to localhost. No private dotenv or cloud account files were read.
+Lockfile pins Prisma/client 5.22.0 and bcrypt 5.1.1. Shared package builds
+both CommonJS/ESM outputs before API compilation. Prisma schema has the
+default prisma-client-js generator and PostgreSQL datasource.
+
+**Prepared:** apps/api/Dockerfile with Node 24 Bookworm slim, OpenSSL/CA
+certificates and repository-pinned npm 11.12.1. Named stages separate the
+base, API/shared dependency install, code build, production pruning and
+non-root runtime. Python/make/g++ permit bcrypt compilation in the build
+environment only. Manifests precede source for dependency-layer reuse.
+Prisma's automatic postinstall generation is skipped until schema copy;
+explicit generation then shared and API builds run in order. Runtime
+copies production dependencies with workspace layout/nested dependencies,
+generated Prisma Linux client and compiled outputs, and launches Node
+directly as node user. A build-time import check verifies shared, bcrypt
+and generated client availability without starting the app/database.
+
+**Version-aware references checked:** official Node image variants support
+Node 24 Bookworm slim on amd64 and arm64; Prisma 5.22.0 source confirms
+OpenSSL detection, postinstall skip flag and generation's ignored missing
+datasource environment values. Current Prisma 8 guidance is not applied
+to this Prisma 5 repository. npm workspace/prune and Docker multi-stage
+semantics were checked against primary documentation.
+
+Sources: https://github.com/nodejs/docker-node/blob/main/versions.json
+and https://github.com/nodejs/docker-node/blob/main/24/bookworm-slim/Dockerfile;
+https://raw.githubusercontent.com/prisma/prisma/5.22.0/packages/get-platform/src/getPlatform.ts;
+https://raw.githubusercontent.com/prisma/prisma/5.22.0/packages/client/scripts/postinstall.js;
+https://raw.githubusercontent.com/prisma/prisma/5.22.0/packages/internals/src/get-generators/getGenerators.ts;
+https://docs.npmjs.com/cli/npm-ci/;
+https://docs.npmjs.com/cli/v11/commands/npm-prune/;
+https://docs.docker.com/build/building/multi-stage/.
+
+**Prepared versus verified:** source/lockfile review performed; Docker
+build/run, dependency installation, runtime health, database connectivity,
+migrations, seeds, cross-platform builds and cloud operations were NOT
+executed. Final base-image tag/digest and runtime compatibility remain
+to be observed from the learner build; native local ARM64 output is not
+assumed deployable on amd64 GKE. No commit or push performed.
+
+**Next action:** learner runs docker build -f apps/api/Dockerfile -t
+showtime-api:phase1 . from repository root and reports success or a
+redacted relevant error. Then verify isolated local API runtime/health;
+web/admin Dockerfiles, NGINX and relative API/socket configuration remain.
+Phase 1 stays In progress. Do not repeat deferred Phase 0 exercises.
+
+
+## 2026-12-08: Phase 1 - local API image presence confirmed
+
+**Learner evidence:** learner reported already building the image, then
+shared a screenshot of docker image ls showtime-api:phase1. The listing
+shows showtime-api:phase1 present with 381 MB disk usage. Exact build
+command/log was not supplied. Image presence is confirmed; runtime
+configuration, architecture, successful container start, database/Redis
+connectivity and /health response are not yet verified. Do not rebuild
+merely to repeat the completed image-creation step.
+
+**Teaching support:** learner requested the complete flow with real
+ShowTime examples after explanations remained unclear. Prepared
+devops/visualizations/showtime-docker-flow.html, a ten-step educational
+walkthrough using source-to-dist paths, the actual shared seat-hold
+constant (300 seconds), generated Prisma client and /health route.
+Interaction/desktop/mobile layout were checked in a local browser.
+The walkthrough is a simulation, not Docker execution or proof of learner
+mastery. No Docker learning commands were run by the assistant.
+
+**Next action:** learner uses a narrowly formatted image inspect command
+to show user, working directory, command and platform only. Do not request
+environment values or full inspect output. Then prepare disposable local
+runtime dependencies/settings and verify API container health. Existing
+private/cloud databases are not targets for this check. Phase 1 remains
+In progress; frontend images, NGINX and other phase checks remain.
+
+
+## 2026-12-09: Phase 1 - image settings/network confirmed; local database prepared
+
+**Learner confirmations:** targeted image settings match the expected
+node user, working directory /app/apps/api and command node dist/index.js.
+Platform was checked but no architecture value was reported; do not infer
+ARM64/amd64. Learner then reported Done after docker network create
+showtime-phase1-net. Network creation is learner-confirmed, not an
+independent Docker inspection.
+
+**Prepared, not executed:** devops/scripts/prepare-phase1-env.cjs generates
+separate random local bootstrap-admin and application credentials and a
+JWT secret into private files under devops/local/phase1. It never prints
+secret values, reads existing secrets or overwrites existing files; a
+partial existing set stops without changes. Settings files are owner-only.
+Git and Docker ignore the whole devops/local directory. The private SQL
+creates a non-superuser, non-createdb/non-createrole application role and
+assigns only the dedicated lesson database to it. That SQL is not applied
+automatically. Do not record actual generated values in any notes.
+
+**Proposed learner commands:**
+
+```sh
+node devops/scripts/prepare-phase1-env.cjs
+docker run -d --name showtime-phase1-postgres --network showtime-phase1-net --network-alias postgres --env-file devops/local/phase1/postgres/.env --mount type=volume,source=showtime-phase1-postgres-data,target=/var/lib/postgresql/data postgres:16-bookworm
+```
+
+These prepare local files and start a dedicated PostgreSQL 16 container
+with persistent named storage and no published database port. No existing
+cloud/Render database settings are used. The application role, Redis,
+API container and readiness/health checks remain for subsequent steps.
+If preparation/start fails or a container name already exists, inspect
+that specific condition rather than deleting data or recreating settings.
+
+**References checked 9 December:** official PostgreSQL image documents
+POSTGRES_USER/PASSWORD/DB initialization on empty data directories and
+/var/lib/postgresql/data for versions 17 and below. PostgreSQL 16 is still
+supported. Sources: https://hub.docker.com/_/postgres and
+https://www.postgresql.org/support/versioning/.
+
+**Verification limits:** assistant performed repository/source review and
+prepared files only. Helper, PostgreSQL start, named volume creation,
+role SQL, Redis, API runtime, migrations and seeds were NOT run by the
+assistant. No actual new local database is claimed until learner results.
+Phase 1 remains In progress.
+
+
+## 2026-12-09: Phase 1 - PostgreSQL ready; application role is next
+
+**Observed local file metadata:** expected postgres/.env, api/.env and
+postgres/create-app-role.sql under devops/local/phase1 all exist, each
+with permissions 600. Their contents were not read. Exact helper terminal
+output was not supplied; preserve the existing generated settings rather
+than rerunning or rotating credentials.
+
+**Learner result:** after the targeted Docker exec pg_isready command,
+learner supplied /var/run/postgresql:5432 - accepting connections. This
+confirms server readiness in the requested local container context.
+It does not validate the app password, confirm database name/ownership,
+create tables or prove a working booking flow. Docker resource creation
+and mount details are learner-action context, not independent inspection.
+
+**Prepared next command, not executed by assistant:**
+
+```sh
+docker exec -i showtime-phase1-postgres psql -U postgres -d postgres -v ON_ERROR_STOP=1 < devops/local/phase1/postgres/create-app-role.sql
+```
+
+The private transaction creates showtime_phase1_app with LOGIN but no
+superuser, createdb, createrole, replication or bypassrls attribute, and
+assigns ownership of only showtime_phase1. A database owner can manage its
+own database; this is a lab owner role, not a minimal production DML-only
+role or PostgreSQL administrator. No migration, seed, password printing
+or private SQL read is performed by the assistant. Existing role/name
+errors should be diagnosed, not fixed by dropping users/data or blindly
+recreating private settings. Expected status lines are BEGIN, CREATE ROLE,
+ALTER DATABASE, COMMIT. No role SQL success is yet claimed.
+
+**Primary references checked:** PostgreSQL 16 CREATE ROLE and ALTER DATABASE
+semantics, and pg_isready's explicit distinction between server status and
+valid user/password/database values:
+https://www.postgresql.org/docs/16/sql-createrole.html,
+https://www.postgresql.org/docs/16/sql-alterdatabase.html,
+https://www.postgresql.org/docs/16/app-pg-isready.html.
+
+**Next action:** learner applies the private role SQL, then verify role
+attributes/ownership before starting Redis and API. Phase 1 remains In
+progress; API health, frontend images and remaining phase checks await.
+
+## 2026-12-09: Phase 1 - API connections and initial frontends; relative routing prepared
+
+**Learner confirmations:** role SQL reported done, followed by "expected
+result" for the role/ownership query: LOGIN true, superuser/createdb/createrole
+false and showtime_phase1 owned by showtime_phase1_app. API container startup
+and /health were confirmed "working". Prisma SELECT 1 from the API container
+was confirmed "connection ok". Redis start/PING and the API-to-Redis PING
+were reported done; exact terminal output was not supplied. These are
+learner reports, not assistant inspection of live containers.
+
+**Initial frontend work:** assistant prepared apps/web/Dockerfile,
+apps/admin/Dockerfile and devops/nginx/spa.conf. Each frontend installs its
+own/shared workspace dependencies, builds shared before the app with Node
+24/npm 11.12.1, and copies only dist into Nginx Alpine. The initial images
+used absolute localhost API URLs. Generated Vite JS/declaration config
+artifacts are excluded from the Docker context to avoid shadowing TS source.
+Learner reported both image builds, container starts/browser opening and
+direct /login refresh checks done. No build logs or browser screenshots
+were supplied; app login and booking are not claimed functional.
+
+**New changes prepared, not yet built or run:** frontend API defaults now
+use /api and /api/admin; sockets default to the website origin. Explicit
+VITE deployment overrides remain supported. Vite dev proxies preserve
+local npm dev behavior. Frontend Docker build arguments default to relative
+URLs. Shared Nginx template forwards /api/, /socket.io/ and /health to a
+runtime API_UPSTREAM without stripping paths/query strings, supports
+WebSocket upgrades, and retains SPA fallback, asset caching and gzip.
+The official image substitutes only API_UPSTREAM and NGINX_RESOLVER;
+Nginx variables stay intact. Defaults api:4000 and Docker DNS 127.0.0.11
+must be overridden for different service names or DNS environments.
+
+**Assistant checks:** git diff --check passed; TypeScript transpilation
+syntax checks passed for five changed TS files (not full typecheck/build).
+envsubst validation confirmed the template fills its two settings while
+preserving Nginx variables. No local nginx binary is installed; nginx -t
+and real HTTP/WebSocket behavior await the learner's revised containers.
+No learning/Docker commands, migrations, seeds or secret reads were run
+by the assistant. Tables/data and browser authentication remain unverified.
+
+**Next action:** learner rebuilds web and admin images, then replaces only
+the two stateless frontend containers, joining showtime-phase1-net and
+setting API_UPSTREAM=showtime-phase1-api:4000, keeping loopback ports
+5173/5174. Preserve API/PostgreSQL/Redis, private settings and database
+volume. Check Nginx syntax, same-origin health/API JSON and Socket.IO,
+SPA refresh, cache/gzip and Dockerfile understanding before phase Git/PR.
+Phase 1 remains In progress. Existing Vercel/Render deployments are unchanged.
+
+**Primary references checked:**
+https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass,
+https://nginx.org/en/docs/http/websocket.html,
+https://raw.githubusercontent.com/nginx/docker-nginx/master/entrypoint/20-envsubst-on-templates.sh.
+
+
+## 2026-12-09: Phase 1 - revised proxy checks reported; frontend serving checks next
+
+**Learner reports:** replied done to revised web/admin image builds, replacement
+of both stateless frontend containers on showtime-phase1-net with
+API_UPSTREAM=showtime-phase1-api:4000, and /health through both frontend
+ports. Subsequently replied done to the two unauthenticated /api/auth/me
+and /api/admin/auth/me checks (expected JSON UNAUTHORIZED, HTTP 401),
+Socket.IO polling through customer Nginx (expected Engine.IO opening
+packet), and native WebSocket check from the API container through customer
+Nginx, completing the default Socket.IO namespace handshake. Exact outputs
+were not supplied; record these as learner-reported steps, not independently
+observed live results. No booking, seat update delivery or authentication
+success is inferred from these transport checks.
+
+**Prepared:** devops/scripts/check-phase1-frontends.cjs uses built-in Node
+fetch for read-only HTTP requests to local ports 5173 and 5174. It checks
+HTML no-cache, direct /login fallback to entry HTML, real JavaScript asset
+content type, immutable one-year asset caching, gzip and Vary, plus 404 for
+a missing asset. Requests have eight-second timeouts. The script reads no
+private settings, prints no response bodies and changes no application data.
+Assistant ran node --check and git diff --check successfully, not the live
+HTTP checks. Learner runs the checker next; expected final output is
+All frontend serving checks passed. Diagnose any failure before proceeding.
+
+**Remaining:** nginx -t in both frontends, browser verification of relative
+API/socket addresses, Dockerfile understanding/review and phase Git/PR.
+No migrations/seeds have been instructed; login/booking remain unverified.
+Phase 1 remains In progress. Preserve the running API/PostgreSQL/Redis,
+private settings and database volume. No cloud deployment changes were made.
+
+
+## 2026-12-09: Phase 1 - remaining explanation deferred; proceed to commit and PR
+
+**Learner confirmations:** frontend serving checker, both nginx -t commands
+and browser relative API URL verification were each reported done. Exact
+outputs were not supplied. Record the steps as learner-reported, not
+independent live inspection or proof of complete application functionality.
+
+**Learning checkpoint:** explained build-time/runtime, multi-stage builds,
+Prisma client generation versus database schema creation, and RUN versus
+CMD. Learner answered that containers need rebuilding after code changes;
+clarified image rebuild followed by container recreation. No line-by-line
+Dockerfile mastery is claimed. Learner explicitly asked to defer remaining
+explanations and proceed directly to PR. Updated AGENTS.md, README and
+handoff to preserve that preference. COPY/caching, permissions/settings
+and remaining Dockerfile explanations remain due later. Full Phase 1
+learning acceptance stays open; this does not block Git/PR.
+
+**Read-only Git checks:** branch devops/phase-1-docker, latest commit 1039200,
+no upstream shown. Phase implementation/docs remain uncommitted. Diff
+whitespace check passed. All three generated private paths under devops/local
+are ignored; git ls-files devops/local returned no tracked files. No private
+contents were read. No cloud resources or existing Vercel/Render deployments
+were changed. No migrations/seeds or successful booking/login checks claimed.
+
+**Next, learner runs:** explicit staging, staged diff check/stat, commit,
+push with upstream and one PR to main. Body: /private/tmp/showtime-phase1-pr.md.
+None executed yet. Verify results and required checks before any later merge.
+Status: PR pending; learning deferred. Preserve containers, private settings
+and DB volume. Resume lessons when requested.

@@ -7,3 +7,6 @@ build
 *.log
 .DS_Store
 apps/api/prisma/dev.db
+
+# Private settings and disposable data for local DevOps lessons.
+devops/local/

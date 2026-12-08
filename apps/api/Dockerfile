@@ -1,0 +1,71 @@
+# Run docker build from the repository root, not from apps/api.
+FROM node:24-bookworm-slim AS base
+WORKDIR /app
+
+# Prisma 5's Linux engine needs OpenSSL; HTTPS clients need CA certificates.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Match the package manager declared by the repository.
+RUN npm install --global npm@11.12.1 \
+    && npm cache clean --force
+
+FROM base AS dependencies
+# bcrypt can compile from source if its prebuilt binary is unavailable.
+# These tools stay out of the final runtime image.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy manifests first so source edits can reuse the dependency-install layer.
+COPY package.json package-lock.json ./
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+COPY apps/admin/package.json ./apps/admin/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install only the API/shared workspaces. Generate Prisma after copying its schema.
+RUN PRISMA_SKIP_POSTINSTALL_GENERATE=true npm ci --include=dev \
+    --workspace=@showtime/api --workspace=@showtime/shared
+
+FROM dependencies AS build
+COPY packages/shared/ ./packages/shared/
+COPY apps/api/ ./apps/api/
+
+# Generation uses the schema, not a live database. No migrations or seeds run here.
+RUN npm run db:generate --workspace=@showtime/api
+RUN npm run build --workspace=@showtime/shared
+RUN npm run build --workspace=@showtime/api
+
+FROM dependencies AS production-dependencies
+# Already-built native modules are retained; install hooks need not run again.
+RUN npm prune --omit=dev --ignore-scripts \
+    --workspace=@showtime/api --workspace=@showtime/shared
+
+FROM base AS runtime
+ENV NODE_ENV=production
+ENV PORT=4000
+
+# Preserve workspace links and any workspace-local production dependencies.
+# This stage contains manifests/dependencies, not the application source code.
+COPY --from=production-dependencies --chown=node:node /app/package.json ./package.json
+COPY --from=production-dependencies --chown=node:node /app/node_modules ./node_modules
+COPY --from=production-dependencies --chown=node:node /app/apps ./apps
+COPY --from=production-dependencies --chown=node:node /app/packages ./packages
+
+# Add only the generated Prisma client and compiled application/shared output.
+COPY --from=build --chown=node:node /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=build --chown=node:node /app/packages/shared/dist ./packages/shared/dist
+COPY --from=build --chown=node:node /app/apps/api/dist ./apps/api/dist
+
+WORKDIR /app/apps/api
+USER node
+
+# Fail the build if required runtime artifacts cannot be loaded as this user.
+# This does not start the API or connect to a database.
+RUN node -e "require('@showtime/shared'); require('bcrypt'); const { Prisma } = require('@prisma/client'); if (!Prisma.prismaVersion?.client) throw new Error('Missing generated Prisma client');"
+
+# Documents the container port; publishing a host port is a separate run option.
+EXPOSE 4000
+CMD ["node", "dist/index.js"]

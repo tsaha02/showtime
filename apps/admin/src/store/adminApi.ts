@@ -19,9 +19,9 @@ import type {
 } from "@showtime/shared";
 import { setUnauthenticated } from "./authSlice";
 
-// VITE_API_URL already includes the /admin prefix (see .env) — every
-// endpoint path below is relative to http://localhost:4000/api/admin.
-const baseUrl = import.meta.env.VITE_API_URL ?? "http://localhost:4000/api/admin";
+// An explicit deployment URL must include /api/admin. Otherwise use this
+// website's /api/admin; Nginx (or the Vite dev proxy) forwards it to the API.
+const baseUrl = import.meta.env.VITE_API_URL || "/api/admin";
 
 export interface TheatreWithScreens extends TheatreDTO {
   screens: ScreenDTO[];

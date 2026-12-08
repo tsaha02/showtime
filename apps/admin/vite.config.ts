@@ -9,6 +9,10 @@ export default defineConfig({
   server: {
     port: 5174,
     strictPort: true,
+    proxy: {
+      "/api": { target: "http://localhost:4000" },
+      "/health": { target: "http://localhost:4000" },
+    },
   },
   build: {
     rollupOptions: {
