@@ -14,23 +14,40 @@ private settings, tokens or credentials in a new chat.
 > Keep deferred lessons deferred unless I resume them. I run learning and
 > deployment commands unless I explicitly delegate them. Keep my secrets private.
 
-## Current checkpoint: 9 December 2026, Asia/Kolkata
+## Current checkpoint: 10 December 2026, Asia/Kolkata
 
 - Phase 0: setup/Git done, PR #1 merged; deeper learning deferred.
 - Phase 1: implementation merged in PR #2 (d4a456b); Dockerfile lessons deferred.
 - Phase 2: implementation/runtime checked, PR #3 merged (392b536). Main sync
   was verified before the Phase 3 branch. Preserve the existing local fixture.
-- Phase 3: all four implementation acceptance milestones verified on
-  devops/phase-3-ci. [PR #4](https://github.com/tsaha02/showtime/pull/4) is OPEN
-  and ready for review, not merged. Implementation head e8883db is fully green
-  in [run 48304688293](https://github.com/tsaha02/showtime/actions/runs/48304688293).
-  Quality, auth/booking/concurrency and runtime security passed, plus three
-  Vercel/preview checks; mergeStateStatus was CLEAN at this head.
-- Final guide/progress/PDF changes are prepared on this same branch.
-  They need learner review, commit/push and checks on that final head before
-  learner merge. Do not recreate PR #4 or repeat the demonstrations.
-- Phases 4–13: ten future phases, not started. Do not begin provisioning merely
-  because CI is green. Phase 3 PR close/main sync comes first.
+- Phase 3: all four implementation acceptance milestones verified and
+  [PR #4](https://github.com/tsaha02/showtime/pull/4) MERGED on 9 December.
+  Final documentation head 0958a8e passed all six PR checks in
+  [run 48318004139](https://github.com/tsaha02/showtime/actions/runs/48318004139).
+  Merge commit: 45c11fc58cb8e9fe911e64a74c24acc6f4f4af00.
+- Local main/origin main were verified synced at 45c11fc before learner
+  created devops/phase-4-gcp. Current branch is that phase branch; all Phase 4
+  files remain uncommitted, with no Phase 4 PR yet. Assistant performs no
+  learning/deployment/Git mutations without delegation; learner runs them.
+- Main CI 48340216609 passed all three jobs. No repeat of Phase 3 checks,
+  demonstrations, branch creation or main sync needed.
+- Phase 4 technical publication checks are verified: three linux/amd64
+  candidates built/scanned (0 HIGH/CRITICAL each), uploaded and registry/pull
+  identities matched. Reviewed actual safe receipts and their input hashes.
+  Public historical identity evidence: devops/phase4-images.json and
+  devops/phase4-verification.json; source revision remains 45c11fc because
+  runtime inputs did not change in this phase. No new cloud app runtime.
+- Repository setup/settings/helper/selected project/account were learner-
+  confirmed; Permissions screenshot showed inherited Owner and service agent,
+  no public principal visible. No complete IAM/account/billing audit claimed.
+  Private IDs, URLs, credentials/config have not been inspected/recovered.
+- Billing Reports was checked: learner supplied a screenshot with no service
+  rows and a zero displayed total. Report filters/project are outside the crop;
+  no current usage-free/balance claim. Recheck after reporting catches up.
+- Remaining Phase 4 wrap-up: billing follow-up, foundations/manager recap reference, learner guide review and
+  one phase commit/PR with final-head CI. Practical image checks passed;
+  do not mark all learning/phase acceptance complete from acknowledgements.
+- Phases 5–13 remain unstarted. Vercel/Render and local fixtures stay intact.
 
 ## Verified Phase 3 evidence
 
@@ -56,8 +73,8 @@ private settings, tokens or credentials in a new chat.
 The workflow's temporary break setting is gone. Guarded negative-test support
 remains default-off and checks target identity before any disposable index
 change. No real migration/schema, Phase 2 data or cloud resource was changed.
-Dependabot weekly npm/Actions/Docker config takes effect after merge to main;
-no auto-merge. Generated Vite outputs are ignored/untracked; .ts source remains.
+Dependabot weekly npm/Actions/Docker config is now merged on main;
+no update PR or scheduled execution has been verified and no auto-merge is configured. Generated Vite outputs are ignored/untracked; .ts source remains.
 
 ## Existing local stack and evidence limits
 
@@ -78,30 +95,49 @@ no auto-merge. Generated Vite outputs are ignored/untracked; .ts source remains.
 - Private devops/local settings remain ignored; never read them or cloud
   credentials. Only known non-secret CI result reports may be inspected.
 - Offline guide devops/visualizations/showtime-devops-map.html now includes
-  actual Phase 0–3 flows, clickable CI stages, both failure scenarios, related
-  files and manager summaries. Phase 4–13 remains roadmap. Animations explain
+  actual Phase 0–4 flows, clickable CI/registry stages, URL parts, cloud
+  basics, related files and manager summaries. Phase 5–13 remains roadmap. Animations explain
   recorded work; they do not execute commands or inspect live infrastructure.
   The rejected showtime-docker-flow.html stays deleted.
 
 ## Exact next action
 
-1. Review the Phase 3 map, concise Markdown handoff and regenerated PDF
-   on this branch. Learner stages reviewed files, commits and pushes. The
-   implementation correction is already pushed; do not repeat that commit.
-2. Update the existing PR #4 description to the final scope/evidence. A prepared
-   body is available during this session at /private/tmp/showtime-phase3-pr.md;
-   if that temporary file is gone, reconstruct it from PHASE-3.md. The learner
-   runs Git/PR mutation commands; no assistant merge/settings change.
-3. Inspect PR head and all six checks on the final documentation commit. Require
-   the three exact CI jobs green and strict/admin protection still active.
-   A prior green implementation head is not proof the new final head passed.
-4. Learner reviews and merges PR #4 using GitHub UI only after final green.
-   Verify actual merge, then learner syncs main. Create a separate Phase 4
-   branch only then. Record merge SHA/main sync; do not assume either happened.
-5. Next phase brief: local images currently stay on this computer; Phase 4
-   introduces GCP foundations and Artifact Registry to store private images.
-   Recheck cost/design/current requirements before cloud commands. No cloud
-   deployment, image publication or Phase 4 acceptance is claimed here.
+1. Phase 4 image work is verified; do not repeat builds, scans, tags or pushes.
+   Actual scan: phase4-image-scans/2026-12-09T18-22-55-787Z-e3850eea (0/0 each,
+   identities/tools/manifest/source match, cleanup 0, no interruption).
+   Actual pull receipt: phase4-pull-checks/2026-12-09T18-49-21-622Z-8dfe860f
+   (3/3 remote manifest/config matches and digest-pinned linux/amd64 pulls,
+   IDs/labels/source/hash match, no interruption). No forced fresh-byte claim.
+2. Initial Billing -> Reports review was performed. Supplied crop shows no
+   service rows and a zero total; filters/project are not visible. No unexpected
+   cost entry is visible in that view, but this is not proof of no usage.
+   Learner should confirm intended project/date privately and revisit after
+   reporting catches up (typically within a day, sometimes longer). No IDs,
+   emails, amounts or raw configuration needed. Continue saving the phase.
+3. Review the phase-level flow in PHASE-4.md and the offline map. Project is
+   a resource workspace; region/zone are locations; service API enables use;
+   IAM governs access; human upload uses learner login, future program identity
+   is a service account; VPC is cloud networking, not created here. Keep
+   runtime/automation permissions narrow and keyless setup in the right phase.
+   Do not require a quiz before saving; understanding is not established by done.
+4. HTML/PDF/progress preparation and assistant review are complete; PDF revision
+   1.4 has 67 visually reviewed pages. Draft PR body is prepared at
+   /private/tmp/showtime-phase4-pr.md (temporary; recreate from current evidence
+   if missing). Learner
+   stages all intended new and modified files, commits/pushes branch, then
+   creates the phase PR. No Phase 4 Git mutation/PR exists yet. Prepare a final
+   PR description from current scope/evidence; do not reuse the Phase 3 body.
+5. Verify final branch head CI including eight tool-guard tests, existing
+   quality/behaviour/image security gates and previews before learner merge.
+   Cost check/remaining acceptance must be truthful. After actual merge/main
+   sync, Phase 5 starts with VM/storage/network/cost brief before provisioning.
+
+Privacy: destination aliases/RepoTags and raw Docker output can contain the
+withheld project ID. Do not inspect them, cloud credentials/config, private
+variables or shell history to recover it. Verification helper receives the
+private base only when learner executes it and suppresses raw output. Read
+only known non-identifying receipts/projections. Use existing scan/pull hashes,
+not direct comparison of registry manifest digest with image configuration ID.
 
 ## Teaching, privacy and resource continuity
 

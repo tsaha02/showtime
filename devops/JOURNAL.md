@@ -56,8 +56,8 @@ strings with passwords). Write `<redacted>` instead.
 | 0 | Tools, Linux/networking, cost controls, Git workflow | Setup/Git done; learning deferred | | [#1](https://github.com/tsaha02/showtime/pull/1) (merged) |
 | 1 | Docker | Implementation merged; learning deferred | | [#2](https://github.com/tsaha02/showtime/pull/2) (merged) |
 | 2 | Docker Compose | Implementation merged; runtime checked | 2026-12-09 | [#3](https://github.com/tsaha02/showtime/pull/3) (merged) |
-| 3 | CI + race/auth/booking tests | All four acceptance milestones verified; final docs/PR review pending | | [#4](https://github.com/tsaha02/showtime/pull/4) (open, ready) |
-| 4 | GCP foundations + Artifact Registry | Not started | | |
+| 3 | CI + race/auth/booking tests | Implementation accepted and merged; four milestones verified | 2026-12-09 | [#4](https://github.com/tsaha02/showtime/pull/4) (merged) |
+| 4 | GCP foundations + Artifact Registry | Technical registry/pull checks verified; initial billing view empty; follow-up/recap/PR pending | | |
 | 5 | VM + Nginx + HTTPS | Not started | | |
 | 6 | Isolated data, Cloud SQL, secrets, restore + migration safety | Not started | | |
 | 7 | Kubernetes locally | Not started | | |
@@ -1593,3 +1593,225 @@ Companion PDF regenerated and all rendered pages visually reviewed. Corrected
 a sparse handoff spill onto the last page by shortening repeated instructions;
 kept the underlying privacy/resource/next-action requirements. Final rendered
 checkpoint reviewed before delivery. No implementation changes in this docs batch.
+
+
+## 2026-12-09: Phase 3 merged; main synchronized and green
+
+Learner merged PR #4. Read-only GitHub inspection confirmed MERGED at
+15:44:48 UTC (21:14:48 IST), merge 45c11fc58cb8e9fe911e64a74c24acc6f4f4af00.
+Final docs head 0958a8e passed all six PR checks in run 48318004139; no new
+final-head artifacts were inspected. Earlier detailed reports remain scoped
+to their recorded runs. Learner ran git switch main / git pull --ff-only;
+inspection verified main and origin/main at 45c11fc, initially clean.
+Post-merge run 48340216609 subsequently completed SUCCESS for all three CI
+jobs. Phase 3's four implementation milestones and merge are complete.
+
+## 2026-12-09: Phase 4 registry setup and private target checks
+
+Learner created devops/phase-4-gcp; branch independently verified at 45c11fc.
+Learner reported completing account-verification/API Enable instructions,
+then repository creation. No independent account/billing status is claimed.
+After the settings explanation was unclear, used smaller groups and a
+local package -> private image store -> later cloud runtime example; this is
+teaching delivered, not demonstrated mastery. Preserve deferred Phase 0/1.
+
+Learner confirmed the projected repository description matched DOCKER,
+STANDARD_REPOSITORY, immutableTags true, cleanupPolicyDryRun true and scanning
+enablementConfig DISABLED. Google-managed encryption was instructed, not
+independently read. Clarified required Cleanup mode: Dry run evaluates rules
+without deletion; adding a policy is separate and none was requested.
+Repository/settings are learner-confirmed read-back, not assistant inventory.
+
+Learner confirmed Docker configuration updated/already configured after
+gcloud auth configure-docker asia-south1-docker.pkg.dev. The components update
+notice was optional; no CLI update requested/performed. Learner ran private
+project/account checks and reported matched; no output/identifiers read.
+Permissions screenshot shows inherited Owner (legacy) and Artifact Registry
+Service Agent; no allUsers/allAuthenticatedUsers visible in the supplied
+table. This is scoped screenshot evidence, not a complete IAM audit. No
+email copied, grant/revocation or downloaded service-account key. Existing
+Owner includes upload permissions; actual Docker upload still untested.
+
+Sources reviewed: official Artifact Registry create-repos, cleanup-policy,
+docker/authentication, access-control and pricing documentation; SDK config
+get and components references. IDs/emails/config/credentials remain private.
+
+## 2026-12-09: Three cloud-target builds inspected; exact-image scan next
+
+Learner ran the API, then web/admin buildx commands in PHASE-4.md: linux/amd64,
+runtime target, --pull/--load, separate phase4-amd64 tags and full 45c11fc source
+label. Intended later E2 runtime is x86-64; Mac is Apple ARM, so emulation may
+be slower. Read-only Docker inspection independently verified all three
+platforms/labels and these IDs (full values in devops/phase4-images.json):
+
+| Image | ID prefix |
+|---|---|
+| API | 7b1631b90ede |
+| Web | a71da36d0dcf |
+| Admin | fc85ac6211b5 |
+
+API ID remained unchanged on later inspection. Runtime source inputs are
+unchanged from 45c11fc; new docs/tools/CI guard step are not runtime inputs.
+This is 3/3 local build/platform/label checks, not a security/deployment pass.
+No app/DB container was started by assistant; existing fixture stays intact.
+
+Prepared public image manifest and scan-phase4-images.cjs: export recorded
+immutable IDs, pinned Trivy archive scans, source/tag/ID/revision/platform
+checks, report identity checks, final tag/manifest/tool hashes and cleanup
+result. Existing evaluateReport gate keeps HIGH/CRITICAL including unfixed,
+EOL/missing coverage/scanner error failures. Scanner mounts contain only
+archive/reports/cache; no Docker socket, source or private settings. Only
+scanner tool is built; app images are not rebuilt. Reports use separate
+ignored devops/local/ci/phase4-image-scans/<run-id>/ directories. Existing
+Phase 3 image-scan defaults unchanged; its rebuilds aren't these candidates.
+
+Five guard tests passed with fake Docker/Git tools in a temporary fixture:
+success, source/tag/report drift, missing report, HIGH despite scanner exit 0,
+scanner error and cleanup error covered. Synthetic reports never enter the
+real report folder and fixture was removed. Added the guard-test command to
+CI quality; YAML/required check names, syntax and diff checks passed locally.
+No new GitHub run yet. No actual publication scan, upload or deployment run.
+
+Exact next learner command: node devops/scripts/scan-phase4-images.cjs.
+Inspect its real summary/reports/current identities before preparing any
+registry tags/push. Keep HIGH/CRITICAL failures blocking, no blanket ignore.
+Remaining: real scans, source-tagged upload/pull identity checks, GCP
+foundations/cost/recovery recap, phase map/PDF and one Phase 4 PR. No commits/
+push/PR by assistant. Keep Vercel/Render and local fixtures; batch guide/PDF
+at phase completion. The prior Phase 3 map/PDF was verified before merge;
+merge-badge refresh can accompany the next batched update.
+
+
+## 2026-12-09: Actual publication scans verified; registry naming prepared
+
+Learner reported scan command done. Read non-secret real run
+phase4-image-scans/2026-12-09T18-22-55-787Z-e3850eea: passed true, three images
+0 HIGH/0 CRITICAL, source 45c11fc, linux/amd64, not interrupted, cleanup 0.
+Re-evaluated the actual API/web/admin reports with evaluatePinnedReport;
+all match recorded IDs/platform. Manifest hash and three scan-tool hashes
+match current files. Read-only local Docker inspection confirms candidate
+IDs/revisions/platform remain unchanged. These are dated known-runtime-
+package results, not a full audit or proof of cloud execution.
+
+Prepared PHASE-4.md's shell block: local repository-base variable computed
+from learner's privately selected project, source-revision variable, then
+three local docker tag calls using scanned immutable IDs. Explained registry
+host/project/repository/image/version naming. zsh -n syntax check passed;
+block was not executed by assistant. No actual tag, push or registry mutation
+is claimed. Images still identify runtime source 45c11fc; new tooling/docs
+are outside runtime inputs. Existing app containers/data were not touched.
+
+Next learner runs the naming block; afterwards prepare manual docker push
+and verify pulled identities. Do not inspect all RepoTags/full image URLs
+after naming: they contain the withheld project ID. Ask simple success or
+redacted error, not private values. Current branch stays devops/phase-4-gcp;
+no commit/push/PR. Map/PDF stays batched at completion.
+
+
+## 2026-12-10: Registry naming reported; manual upload prepared
+
+Learner reports previous naming block done. Record aliases as learner-
+confirmed; assistant did not inspect private destination URLs/RepoTags.
+Read-only checks confirmed the three local candidate IDs, linux/amd64 and
+45c11fc source labels unchanged. Revalidated real scan reports from
+2026-12-09T18-22-55-787Z-e3850eea: zero HIGH/CRITICAL each, manifest/tool hashes
+and identities still match; cleanup 0 and no interruption. No scan repeated.
+
+Prepared/syntax-checked three docker push commands joined by &&, using the
+same terminal's private repository-base and source-version variables. This
+uploads the three source-tagged images; no push executed by assistant and
+no successful upload is claimed. Learner runs the block in PHASE-4.md next,
+then reports simple success or redacted error, not full private URLs/logs.
+
+Next after actual upload: verify stored/pulled platform and configuration
+image IDs, plus registry manifest digests (not the same digest type). Keep
+verification output/receipts limited to non-identifying fields. Pull can
+reuse cache; do not claim a fresh byte download or delete local data/images.
+No phase completion/PR/deployment yet; preserve all remaining foundations,
+cost/recovery checks and batch guide/PDF at phase completion.
+
+
+## 2026-12-10: Upload reported; private registry/pull verifier prepared
+
+Learner reports all three docker pushes done. Record uploads as learner-
+confirmed, not an independently inspected cloud inventory. No raw URLs,
+project IDs, accounts or push logs requested/read. Existing scan/source
+records remain the publication baseline. Assistant did not push or deploy.
+
+Prepared verify-phase4-images.cjs. Learner passes the existing private
+registry-base variable as one local argument. It validates the latest actual
+scan, resolves remote manifest/AMD64 configuration identity, pulls by exact
+platform-manifest digest, verifies local image ID/platform/source revision
+and checks tag stability. It distinguishes manifest from configuration
+hashes, permits cached layers and starts no app/data containers. Raw command
+output is suppressed; receipts contain only safe hashes/status/source fields.
+No cloud account/config/credential files are read by the helper.
+
+Eight combined local guard tests passed. Verifier fake-tool fixture covers
+ten modes: index/single success, wrong config, missing platform, wrong pulled
+platform/revision, moving tag, invalid JSON, private-auth-error output and
+latest failed scan blocking. Markers absent from stdout/receipts. Synthetic
+results stay in a deleted temporary fixture, not real report directories.
+CI guard step includes both files; YAML/syntax/diff checks passed. No actual
+registry query/pull by assistant or new GitHub execution is claimed.
+
+Exact next learner command: node devops/scripts/verify-phase4-images.cjs
+"$SHOWTIME_REGISTRY_BASE" in the same terminal. Read real receipt under
+phase4-pull-checks after completion; do not confuse guard-test passes with
+cloud identity proof. Remaining foundations/cost/recovery recap, map/PDF and
+one Phase 4 PR stay open. No image/data deletion or phase completion claimed.
+
+
+## 2026-12-10: Actual registry/pull identity proof reviewed; wrap-up pending
+
+Learner reported verifier done. Read safe real receipt
+phase4-pull-checks/2026-12-09T18-49-21-622Z-8dfe860f (10 December IST): passed,
+not interrupted, all 3 source/pulled image IDs, linux/amd64 and 45c11fc labels
+match. Source/manifest/verifier hash match current files, scan-run reference
+matches the reviewed actual zero-HIGH/CRITICAL baseline. Actual registry
+manifest prefixes: API 2c0884cf8374; web 14314428c141; admin 3554e50e93f8.
+These are distinct from configuration IDs; full safe mapping recorded in
+phase4-verification.json. This is receipt-based evidence, not direct account
+inventory or a guarantee resources persist. Pull may reuse cached layers;
+no forced-download/app-runtime/restore claim. No private URLs/IDs read.
+
+Learner answered "not checked yet" to a private selected-project Billing
+Reports review. Cost check remains pending; no current billed amount/credit
+claim. Prepared phase-boundary map extension and foundations/cost/recovery
+recap references, keeping actual vs future work separate. Phase 3 statuses
+refreshed to verified merge. Phase 4 has no commit/PR or new GitHub run yet;
+technical image checks pass, full wrap-up/learning acceptance isn't inferred.
+
+Next: finish/review map/PDF and private cost check, then learner commits/pushes
+all intended phase files and creates one Phase 4 PR. Keep existing deployments/
+fixtures and deferred learning. Verify final-head CI before any learner merge.
+
+Offline map validation passed: Phase 0–13 navigation, prior scenarios and new
+Phase 4 five-stage flow, three app selectors, five URL parts (including colon
+before version), six cloud-basics cards, boundaries/play/pause, keyboard,
+reduced motion and five widths. No JavaScript errors or external requests.
+Desktop/mobile visually reviewed; tightened mobile URL-part button layout
+for legibility. PDF revision 1.4 was generated and all 67 pages visually
+reviewed, including the actual-proof and resume pages; no clipping or overlap
+observed. Cost/recap/PR acceptance stays pending. Prepared a temporary Phase 4
+PR description at /private/tmp/showtime-phase4-pr.md for learner review/use;
+no commit, push, PR creation or cloud deployment was performed by assistant.
+
+## 2026-12-10: Initial Billing Reports view checked; data follow-up retained
+
+Learner now reports zero and supplied a Billing Reports crop showing "No
+results to display", no service rows and a zero displayed total. No unexpected
+cost entry is visible in that view. Project/date filters are outside the crop;
+they have not been independently verified. Do not interpret the empty report
+as proof of no usage, no later charge or any remaining credit balance.
+
+Official Billing Reports documentation says cost reporting typically takes
+up to a day and can take longer. Learner should privately confirm intended
+project/date filters and revisit after data arrives. Initial review performed;
+billing follow-up remains. This does not block saving progress or preparing
+the phase PR. Technical image evidence is unchanged; recap/learner guide
+review and phase Git/PR/final-head CI remain open.
+
+Updated concise Markdown checkpoint and PR draft only; PDF/map remain the
+reviewed phase-boundary snapshot until the next batch update. No cloud/Git
+mutation or repeat image work performed.

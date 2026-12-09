@@ -47,6 +47,9 @@ jobs:
       - name: Generate Prisma client
         run: npm run db:generate --workspace=@showtime/api
 
+      - name: Check registry publication tool guards
+        run: node --test devops/scripts/scan-phase4-images.test.cjs devops/scripts/verify-phase4-images.test.cjs
+
       # Turbo builds the shared package before dependent checks/builds.
       - name: Check code rules
         run: npm run lint
