@@ -56,7 +56,7 @@ strings with passwords). Write `<redacted>` instead.
 | 0 | Tools, Linux/networking, cost controls, Git workflow | Setup/Git done; learning deferred | | [#1](https://github.com/tsaha02/showtime/pull/1) (merged) |
 | 1 | Docker | Implementation merged; learning deferred | | [#2](https://github.com/tsaha02/showtime/pull/2) (merged) |
 | 2 | Docker Compose | Implementation merged; runtime checked | 2026-12-09 | [#3](https://github.com/tsaha02/showtime/pull/3) (merged) |
-| 3 | CI + race/auth/booking tests | Fresh local checks/scans pass; GitHub demos pending | | |
+| 3 | CI + race/auth/booking tests | All four acceptance milestones verified; final docs/PR review pending | | [#4](https://github.com/tsaha02/showtime/pull/4) (open, ready) |
 | 4 | GCP foundations + Artifact Registry | Not started | | |
 | 5 | VM + Nginx + HTTPS | Not started | | |
 | 6 | Isolated data, Cloud SQL, secrets, restore + migration safety | Not started | | |
@@ -1550,3 +1550,46 @@ Exact next learner commands: git add -u; commit correction/notes; git push.
 Verify all three CI jobs on new head with normal-mode behaviour result and
 scan reports. Then finish phase HTML/PDF/PR documentation and final head
 checks before learner merge. Keep the single PR #4; no repeat probes/setup.
+
+
+## 2026-12-09: Constraint correction fully green; Phase 3 guide boundary
+
+Learner reported push complete. Read-only PR/run inspection confirms e8883db,
+PR #4 OPEN/ready, all three CI jobs and three Vercel/preview checks SUCCESS,
+mergeStateStatus CLEAN. Run: https://github.com/tsaha02/showtime/actions/runs/48304688293
+Downloaded behaviour artifact: tests 0, cleanup 0, demo false, not interrupted;
+all seven public input hashes match. Runtime reports: API/web/admin each
+0 HIGH/0 CRITICAL and passed. The temporary workflow flag is gone; guarded
+negative support remains default-off. No real data/schema or cloud change.
+
+All four Phase 3 implementation milestones now have evidence: quality/build,
+isolated behaviour/races, runtime security/remediation plus update config,
+and both deliberate failures/fixes with actual ready-state merge blocking.
+Dependabot activation awaits main merge. Zero findings describes these dated
+runtime package scans; bundled frontend dependencies/full app security are
+not exhaustively audited. Phase 0/1 deferred learning remains open.
+
+Prepared the phase-boundary offline map with five clickable CI stages,
+normal/type-error/broken-constraint cases, finite play, related files and a
+manager summary. Earlier Phase 0–2 snapshots and future Phase 4–13 roadmap
+remain. Updated README, PHASE-3.md, handoff and tracker; PDF regeneration and
+visual review accompany the phase boundary. Guide validation evidence is
+recorded below after checks. These documentation changes are not pushed yet.
+
+Next learner action: review/stage/commit/push final documentation and update
+existing PR #4 description. Inspect checks on that final head before learner
+review/merge. Assistant has not committed, pushed, merged or changed protection.
+Keep Phase 2 fixture, Phase 1 resources and existing Vercel/Render deployments.
+After verified merge/main sync, give the Phase 4 overview and use its own branch.
+
+Offline browser validation passed: Phase 0–13 navigation, earlier Phase 0–2
+scenarios, Phase 3 evidence selection/all five stage details, next/previous
+boundaries, play/pause, keyboard activation and reduced motion. Desktop/mobile
+screenshots reviewed; no horizontal overflow at 1440/1024/768/390/320 pixels,
+JavaScript errors or external requests. PR description prepared in the session's
+temporary file for the learner to apply; not yet changed on GitHub.
+
+Companion PDF regenerated and all rendered pages visually reviewed. Corrected
+a sparse handoff spill onto the last page by shortening repeated instructions;
+kept the underlying privacy/resource/next-action requirements. Final rendered
+checkpoint reviewed before delivery. No implementation changes in this docs batch.

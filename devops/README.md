@@ -10,10 +10,11 @@ All phases are planned until completion evidence is recorded in the journal.
 
 **Interactive overview:** open
 [the offline DevOps map](visualizations/showtime-devops-map.html) in a browser.
-It connects Phase 0–2 work to concrete examples, explains image/container/
+It connects Phase 0–3 work to concrete examples, explains image/container/
 Compose, lists changed files and provides short manager-ready summaries.
 Phase 2 includes the actual gateway/startup flow and checked guest booking.
-Phases 3–13 remain a planned roadmap until implemented and checked.
+Phase 3 adds actual CI stages, failure/fix examples and the verified merge gate.
+Phases 4–13 remain a planned roadmap until implemented and checked.
 Update this map at phase completion, not after individual commands.
 Use an overall phase brief and GUI actions where helpful; defer command
 internals unless needed. Keep concise Markdown notes during work and batch
@@ -508,19 +509,19 @@ with live seat updates working across two browser tabs.
 **Goal:** every pull request is automatically checked. Broken code
 can't be merged.
 
-**Preparation checkpoint, 9 December:** devops/phase-3-ci branch verified
-at merged main 392b536. First CI workflow is prepared for install, Prisma
-generation, lint, typecheck and build. Learner reported all three local checks
-passed. Supplied logs verify the isolated auth/booking/race suite passed with
-tests exit 0 and cleanup. Initial image scan failed on OS/app/installer-package
-findings; the new baseline now passes behaviour/cleanup and all three runtime
-scans with 0 HIGH/0 CRITICAL. Dependabot is prepared. Draft PR #4's first CI
-run caught the intended type error (TS2322); correction 82f39a6 passed all
-three CI jobs on GitHub. Main protection is now verified with strict required
-checks/admin enforcement. Constraint demo 114d16a produced the intended failed
-booking race, and ready PR merge blocking is verified. Demo flag removal is
-prepared; corrected full green and final guide/PR update remain pending.
-See [PHASE-3.md](PHASE-3.md) for the exact install/validation next action.
+**Verified checkpoint, 9 December:** all four implementation milestones passed
+on devops/phase-3-ci. [PR #4](https://github.com/tsaha02/showtime/pull/4)
+is open and ready for review; it is not merged. Type-error red/green,
+broken-constraint failure and ready-state merge blocking were observed.
+Main protection requires the three GitHub Actions jobs, up-to-date branches
+and admin enforcement. Corrected head e8883db passed all six checks in
+[run 48304688293](https://github.com/tsaha02/showtime/actions/runs/48304688293).
+Downloaded behaviour report confirms normal mode, test/cleanup exit 0 and
+seven matching input hashes; API/web/admin scans each show 0 HIGH/0 CRITICAL.
+Dependabot config activates on main after merge. Final map/PDF/progress files
+need review, commit/push and checks on the final head before learner merge.
+See [PHASE-3.md](PHASE-3.md). Phases 4–13 are the ten remaining future phases;
+Phase 0/1 deferred lessons stay open independently.
 
 **Concepts**
 - **CI (Continuous Integration):** every change is automatically
@@ -530,8 +531,9 @@ See [PHASE-3.md](PHASE-3.md) for the exact install/validation next action.
   `.github/workflows/`) contains *jobs*, which contain *steps*, which
   run on a *runner* (a temporary VM GitHub gives you).
 - **Triggers:** `on: pull_request`, `on: push`.
-- **Caching:** reuse `node_modules` and Docker layers between runs to
-  keep CI fast.
+- **Caching:** reuse npm download cache to reduce repeated downloads;
+  `npm ci` still installs locked dependencies. Docker cache use is a separate
+  optimization, not a completion requirement.
 - **Image scanning:** **Trivy** checks images for known
   vulnerabilities (CVEs).
 - **Branch protection:** GitHub refuses to merge into `main` unless CI

@@ -5,13 +5,17 @@ offline document: no server, npm install, external fonts or live app access.
 
 ## What it shows
 
-- Phases 0–2: actual setup/implementation, with evidence limits visible.
+- Phases 0–3: actual setup/implementation, with evidence limits visible.
 - Clickable connection diagrams, next/previous steps and finite animated play.
 - Website load, health, unauthenticated API and historical seat-hold examples.
 - Phase 2 gateway, migration/startup order, checked guest booking/live update
   and learner-confirmed restart persistence, with their evidence limits.
+- Phase 3 quality → isolated behaviour → runtime image scans → protected main.
+  Select the recorded green run, type-error failure or constraint failure;
+  click five stages, inspect files, or play the explanation. PR #4 review/merge
+  remains pending; final documentation head must pass checks too.
 - Customer/admin variants, image/container/Compose comparison and file changes.
-- Short manager-facing summaries and the remaining phase 3–13 roadmap.
+- Short manager-facing summaries and the remaining phase 4–13 roadmap.
 
 The animation is an explanation, not a live infrastructure test. A local guest
 mock booking and cross-session booked-seat update were directly observed;
