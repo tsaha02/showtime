@@ -4,17 +4,18 @@ This is the master plan for moving ShowTime off Vercel + Render and onto
 Google Cloud (GCP). Each step teaches one DevOps concept and also
 applies it to this real project.
 
-Revision 1.3 — 8 December 2026. The Markdown plan is the source of truth;
+Revision 1.4 — 10 December 2026. The Markdown plan is the source of truth;
 [the PDF guide](ShowTime-DevOps-Learning-Plan.pdf) is generated from it.
 All phases are planned until completion evidence is recorded in the journal.
 
 **Interactive overview:** open
 [the offline DevOps map](visualizations/showtime-devops-map.html) in a browser.
-It connects Phase 0–3 work to concrete examples, explains image/container/
+It connects Phase 0–4 work to concrete examples, explains image/container/
 Compose, lists changed files and provides short manager-ready summaries.
 Phase 2 includes the actual gateway/startup flow and checked guest booking.
 Phase 3 adds actual CI stages, failure/fix examples and the verified merge gate.
-Phases 4–13 remain a planned roadmap until implemented and checked.
+Phase 4 adds verified image scans/publication/pulls, clickable address parts
+and cloud basics. Phases 5–13 remain a planned roadmap.
 Update this map at phase completion, not after individual commands.
 Use an overall phase brief and GUI actions where helpful; defer command
 internals unless needed. Keep concise Markdown notes during work and batch
@@ -509,19 +510,14 @@ with live seat updates working across two browser tabs.
 **Goal:** every pull request is automatically checked. Broken code
 can't be merged.
 
-**Verified checkpoint, 9 December:** all four implementation milestones passed
-on devops/phase-3-ci. [PR #4](https://github.com/tsaha02/showtime/pull/4)
-is open and ready for review; it is not merged. Type-error red/green,
-broken-constraint failure and ready-state merge blocking were observed.
-Main protection requires the three GitHub Actions jobs, up-to-date branches
-and admin enforcement. Corrected head e8883db passed all six checks in
-[run 48304688293](https://github.com/tsaha02/showtime/actions/runs/48304688293).
-Downloaded behaviour report confirms normal mode, test/cleanup exit 0 and
-seven matching input hashes; API/web/admin scans each show 0 HIGH/0 CRITICAL.
-Dependabot config activates on main after merge. Final map/PDF/progress files
-need review, commit/push and checks on the final head before learner merge.
-See [PHASE-3.md](PHASE-3.md). Phases 4–13 are the ten remaining future phases;
-Phase 0/1 deferred lessons stay open independently.
+**Verified checkpoint:** all four implementation milestones passed.
+[PR #4](https://github.com/tsaha02/showtime/pull/4) merged as 45c11fc on
+9 December. Final docs head 0958a8e passed all six checks in run 48318004139;
+merged main passed the three CI jobs in run 48340216609. Both deliberate
+failure/fix demos and ready-state merge blocking were observed. Earlier
+implementation report evidence confirms normal test/cleanup 0 and runtime
+scans 0 HIGH/0 CRITICAL, scoped to those runs. See [PHASE-3.md](PHASE-3.md).
+Phase 0/1 deferred learning stays open; no need to repeat closed Phase 3 work.
 
 **Concepts**
 - **CI (Continuous Integration):** every change is automatically
@@ -566,6 +562,18 @@ constraint also makes the behavioural test fail. `main` is protected.
 **Goal:** understand the GCP basics and push your images to Google's
 registry by hand. (Automation comes in Phase 9. Do it manually once
 first so you know what the automation does.)
+
+**Checkpoint, 10 December:** technical publication checks verified on
+devops/phase-4-gcp, committed/pushed as 857de8f in
+[PR #14](https://github.com/tsaha02/showtime/pull/14) (open). Three linux/amd64 images carry source 45c11fc,
+actual exact-image scans show 0 HIGH/0 CRITICAL, and real remote-manifest/
+digest-pinned pull receipts match each configuration ID/platform/revision.
+See [PHASE-4.md](PHASE-4.md) and [safe identity evidence](phase4-verification.json).
+Initial billing view is checked (empty service table; reporting follow-up remains).
+CI run 48383227000 passed all three jobs on 857de8f; both frontend previews
+passed. Final progress checkpoint push, its CI and PR merge remain, along
+with learner recap/guide review. No new cloud app runtime claimed. Phases 5–13 are the
+nine future phases after this phase closes; deferred lessons remain separate.
 
 **Concepts**
 - **Regions and zones:** a region is a city (`asia-south1`). Zones are

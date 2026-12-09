@@ -1,10 +1,10 @@
 # Phase 3: automatic PR checks
 
-Status, 9 December 2026: all four implementation acceptance milestones verified.
-[PR #4](https://github.com/tsaha02/showtime/pull/4) is OPEN and ready, not merged,
-on devops/phase-3-ci (created from merged Phase 2 main 392b536). Corrected
-implementation e8883db passed all six checks. Final guide/docs need learner
-commit/push, final-head checks and review before learner merge.
+Status: implementation accepted and PR #4 merged on 9 December 2026 as
+45c11fc. Final docs head 0958a8e passed all six PR checks (run 48318004139);
+merged main passed all three CI jobs (48340216609), and local main sync was
+verified. No Phase 3 merge/main action remains. Phase 4 is now separate on
+devops/phase-4-gcp; see PHASE-4.md and CONTINUE.md for current work.
 
 ## Overall flow
 
@@ -147,11 +147,10 @@ and both failure scenarios, related files and a short manager summary. Future
 Phase 4–13 remains roadmap. Animations run no commands or live infrastructure
 checks. Phase 0/1 deferred lessons remain open independently.
 
-Next: learner reviews/commits/pushes final guide/PDF/notes and updates existing
-PR #4 description. Inspect all checks on that final head, then learner reviews
-and merges using GitHub UI. Verify merge/main sync before a separate Phase 4
-branch. Do not recreate PR, demos, Phase 2 data or cloud resources. Existing
-Vercel/Render deployments stay until the verified cutover phase.
+Phase 3 final guide/docs were committed and merged with PR #4. Current
+Phase 4 tools/docs have their own uncommitted branch work and must receive
+that phase's checks/PR. Do not repeat either failure demonstration or merge
+Phase 3 again. Existing Vercel/Render deployments and local fixtures stay.
 
 References used during implementation: [GitHub protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule),
 [checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node),

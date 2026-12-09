@@ -5,22 +5,27 @@ offline document: no server, npm install, external fonts or live app access.
 
 ## What it shows
 
-- Phases 0–3: actual setup/implementation, with evidence limits visible.
+- Phases 0–4: actual setup/implementation, with evidence limits visible.
 - Clickable connection diagrams, next/previous steps and finite animated play.
 - Website load, health, unauthenticated API and historical seat-hold examples.
 - Phase 2 gateway, migration/startup order, checked guest booking/live update
   and learner-confirmed restart persistence, with their evidence limits.
 - Phase 3 quality → isolated behaviour → runtime image scans → protected main.
   Select the recorded green run, type-error failure or constraint failure;
-  click five stages, inspect files, or play the explanation. PR #4 review/merge
-  remains pending; final documentation head must pass checks too.
+  click five stages, inspect files, or play the explanation. PR #4 is merged;
+  final PR/main CI evidence is recorded separately from new Phase 4 checks.
+- Phase 4 connected build/scan/tag/push/pull flow, API/web/admin selector,
+  clickable URL parts, project/location/IAM/service-account/VPC/cost basics,
+  related files and actual safe identity evidence. Cost review/PR still pending.
 - Customer/admin variants, image/container/Compose comparison and file changes.
-- Short manager-facing summaries and the remaining phase 4–13 roadmap.
+- Short manager-facing summaries and the remaining phase 5–13 roadmap.
 
 The animation is an explanation, not a live infrastructure test. A local guest
 mock booking and cross-session booked-seat update were directly observed;
 login, Find Booking and restart persistence were confirmed by the learner.
-No real payment/cloud deployment is implied. Acknowledgements do not establish mastery.
+No real payment or cloud app runtime deployment is implied. Phase 4 images
+were actually stored remotely and pulled/identity-verified; that is separate
+from running the application on a cloud computer. Acknowledgements do not establish mastery.
 Only view preferences are stored in browser localStorage; no secrets/data.
 
 ## Update at phase completion

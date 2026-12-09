@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-12-09T18:49:45.195Z",
+  "sourceRevision": "45c11fc58cb8e9fe911e64a74c24acc6f4f4af00",
+  "platform": "linux/amd64",
+  "manifestSha256": "682624894bd1690464d76e24f335dc0a1fa9c071f2f0ed7914a51a82af972b03",
+  "scanRun": "2026-12-09T18-22-55-787Z-e3850eea",
+  "pullRun": "2026-12-09T18-49-21-622Z-8dfe860f",
+  "scope": "Reviewed real scan and remote-manifest/digest-pull receipts; layers may reuse local cache. Historical evidence, not ongoing cloud inventory.",
+  "images": [
+    {
+      "app": "api",
+      "sourceImageId": "sha256:7b1631b90ede77ffff558d95623810b1a32625628be89ded223baaf97684310c",
+      "pulledImageId": "sha256:7b1631b90ede77ffff558d95623810b1a32625628be89ded223baaf97684310c",
+      "registryDigest": "sha256:2c0884cf83742ffc9df059d425ac38f4755f843719f64a2ae81c55d0cdf4b233",
+      "platformManifestDigest": "sha256:2c0884cf83742ffc9df059d425ac38f4755f843719f64a2ae81c55d0cdf4b233",
+      "passed": true,
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "app": "web",
+      "sourceImageId": "sha256:a71da36d0dcfbf73de130ca55740f23343c10a4ca3cd659a9ec53672598449c0",
+      "pulledImageId": "sha256:a71da36d0dcfbf73de130ca55740f23343c10a4ca3cd659a9ec53672598449c0",
+      "registryDigest": "sha256:14314428c141b8e48eab5254e2e587be8e89dd48dcf2dc0737eac95ed0a63c4d",
+      "platformManifestDigest": "sha256:14314428c141b8e48eab5254e2e587be8e89dd48dcf2dc0737eac95ed0a63c4d",
+      "passed": true,
+      "high": 0,
+      "critical": 0
+    },
+    {
+      "app": "admin",
+      "sourceImageId": "sha256:fc85ac6211b5671e2470b2ee65c98bee879ebdc7403f99f82ebacce755a9ec97",
+      "pulledImageId": "sha256:fc85ac6211b5671e2470b2ee65c98bee879ebdc7403f99f82ebacce755a9ec97",
+      "registryDigest": "sha256:3554e50e93f81f71de8070522790cb5875e80c3f56199c289c7a926431ae8f8e",
+      "platformManifestDigest": "sha256:3554e50e93f81f71de8070522790cb5875e80c3f56199c289c7a926431ae8f8e",
+      "passed": true,
+      "high": 0,
+      "critical": 0
+    }
+  ]
+}

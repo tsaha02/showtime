@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "45c11fc58cb8e9fe911e64a74c24acc6f4f4af00",
+  "platform": "linux/amd64",
+  "images": [
+    {
+      "app": "api",
+      "tag": "showtime-api:phase4-amd64",
+      "imageId": "sha256:7b1631b90ede77ffff558d95623810b1a32625628be89ded223baaf97684310c"
+    },
+    {
+      "app": "web",
+      "tag": "showtime-web:phase4-amd64",
+      "imageId": "sha256:a71da36d0dcfbf73de130ca55740f23343c10a4ca3cd659a9ec53672598449c0"
+    },
+    {
+      "app": "admin",
+      "tag": "showtime-admin:phase4-amd64",
+      "imageId": "sha256:fc85ac6211b5671e2470b2ee65c98bee879ebdc7403f99f82ebacce755a9ec97"
+    }
+  ]
+}
