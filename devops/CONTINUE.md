@@ -19,13 +19,27 @@ private settings, tokens or credentials in a new chat.
 - Phase 0: setup/Git done, PR #1 merged; deeper learning deferred.
 - Phase 1: implementation merged in PR #2, base main d4a456b; remaining
   Dockerfile explanations deferred. Do not repeat branch creation or PR #2.
-- Phase 2: local runtime acceptance checked; PR review/merge pending.
-  Branch devops/phase-2-compose, initial implementation commit 2153ca2,
-  [PR #3](https://github.com/tsaha02/showtime/pull/3), base main.
-  Guide/checkpoint/PDF changes travel on the same phase branch. Read current
-  GitHub draft/check/merge state; do not assume the PR has been merged.
-- Phases 3–13: not started. Eleven implementation phases remain after the
-  Phase 2 PR closes, plus explicitly deferred learning. No mastery claim.
+- Phase 2: local runtime acceptance checked; implementation merged in
+  [PR #3](https://github.com/tsaha02/showtime/pull/3), independently verified.
+  Head 6dec199 passed all three Vercel/preview checks; merge 392b536.
+  Local main and origin/main were independently verified synced and clean.
+- Phase 3: in progress on verified branch devops/phase-3-ci at base 392b536.
+  .github/workflows/ci.yml prepared: quality/build plus isolated auth/booking/
+  concurrency job. Learner supplied passing local lint 5/5, typecheck 5/5,
+  build 4/4. Supplied full behaviour log verifies all PASS, tests exit 0 and
+  scoped cleanup. Initial image scan ran and failed: API 81 HIGH/4 CRITICAL,
+  web/admin each 13 HIGH/0 CRITICAL. Saved reports reviewed. Security fixes
+  prepared. Bcrypt 6.0.0/compression 1.8.2/body-parser 1.20.9/proxy-addr 2.0.8/
+  engine.io 6.6.13/adapter 2.5.9 resolved; read-only API-scoped npm ls verifies
+  both engine/adapter paths now use ws 8.23.1. No further install/update needed.
+  Fresh grouped local validation completed: saved behaviour run/cleanup both
+  exit 0, all seven input hashes matched; fresh three-image scan reports all
+  0 HIGH/0 CRITICAL. These are the green baseline before deliberate demos.
+  Temporary API type-error probe is now present for the first draft PR;
+  local check:ci is expected to fail until it is removed after CI proof.
+  No GitHub run/Phase 3 PR.
+  See PHASE-3.md. Do not repeat branch creation, merge or main sync.
+- Phases 4–13: not started; Phase 3 still open, plus deferred learning.
 - Learner explicitly delegated guide update and PR work to the assistant
   on 9 December. This does not authorize merging or cloud deployment.
 
@@ -75,16 +89,60 @@ private settings, tokens or credentials in a new chat.
 
 ## Exact next action
 
-1. Read current git status and PR #3 details/checks. Finish any outstanding
-   documentation/PR readiness work only if the current state requires it.
-   No repeat setup, SQL recovery, seed, booking or persistence test is needed
-   without a new failure. Do not infer demonstrated understanding from done.
-2. Learner reviews/merges PR #3 in GitHub after checks pass; assistant does
-   not merge without delegation. Verify merge, sync main, then create one
-   Phase 3 branch. Do not start Phase 3 implementation on the Phase 2 branch.
-3. Give a short Phase 3 brief: current local stack works; next add automatic
-   PR build/tests so changes are checked before merge. Inspect existing tests
-   before proposing CI. Preserve booking/auth/concurrency/security checks.
+1. Learner prepares the first Phase 3 draft PR. Do not rerun passing baseline
+   checks or remove apps/api/src/ci-typecheck-probe.ts yet: it deliberately
+   assigns text to a number, with isolated static TS2322 confirmed. Observe
+   GitHub's actual Code quality and build failure before removing the probe.
+   Six generated files are now staged for removal from tracking; local
+   copies remain. Staged review confirms 29 intended phase paths, no private
+   devops/local entries, no whitespace errors and no unstaged implementation
+   changes. Source .ts configs stay. Do not repeat git rm --cached or setup.
+   Next: stage this updated handoff/journal, commit/push devops/phase-3-ci,
+   then create a draft PR into main. No commit/push/Phase 3 PR exists yet.
+   Learner runs these Git commands by default.
+2. After commit/push, learner creates a draft PR into main in GitHub. First
+   observe type failure, remove probe and push fix. For constraint proof,
+   set SHOWTIME_CI_BREAK_CONSTRAINT=1 only on the behaviour run step, push and
+   observe DB race failure; remove that temporary workflow setting and push
+   to full green. The default is off. Guarded DB race drops only its named
+   unique index after disposable-target identity verification. No real
+   migration/schema or Phase 2 data changes. Negative runs not performed yet.
+3. Verify all three CI job checks and configure required checks on main;
+   enforce for admins and verify a red check cannot merge. Repo read confirms
+   public/ADMIN; no active rulesets and main unprotected (404). No protection
+   changes made by assistant. Preserve one Phase 3 PR; do not merge demos.
+4. Green baseline evidence: behaviour-runs/2026-12-09T10-45-19-107Z-a0bb0f72
+   and image-scans/2026-12-09T10-49-46-056Z-487b41b6 under devops/local/ci/.
+   Tests/cleanup exit 0, all inputs matched when reviewed; API/web/admin
+   scans 0 HIGH/0 CRITICAL. After adding demo hooks/probe, current files
+   differ intentionally; GitHub green validation is still required.
+   API now builds/runs on Node 24 Alpine 3.24 with OpenSSL 3, OS upgrades
+   and no npm/Yarn/Corepack in runtime. Tooling retains installers. Frontend
+   runtime apk upgrades prepared. New synthetic bcrypt 5 -> 6 comparison
+   test protects legacy hash compatibility; no real passwords/DB read.
+   These fixes are prepared, not evidence that scan is green. Then rerun
+   npm run scan:images and read saved reports; no blanket ignore/bypass.
+   Never repeat Phase 2 setup, reset or touch its data for these checks.
+5. Finish four Phase 3 milestones in PHASE-3.md: code checks/build, isolated
+   auth/booking/race tests, image builds/scans + Dependabot, deliberate
+   failures/fixes + required checks. First two local check milestones passed;
+   first three local validations passed; GitHub demos/enforcement pending.
+6. race-test.ts is now guarded/assertion-based, uses new UUID-scoped fixtures
+   and exercises actual Redis hold service plus concurrent DB transactions.
+   suite.cjs adds HTTP auth/admin/booking/guest/payment-failure assertions.
+   Learner's pasted output confirms 12 migrations, all six PASS lines,
+   tests exit 0 and cleanup; duplicate-key error is the expected loser.
+   Never target Phase 2, Render or cloud data. No commit/push/GitHub run yet.
+   Generated Vite diffs reviewed: match existing source .ts proxy settings;
+   tsbuildinfo is build cache. Remove only Git tracking as noted above.
+   Weekly Dependabot config and image security workflow job are prepared,
+   not activated on main yet. No automatic merge or protection change.
+7. Original failed scan: devops/local/ci/image-scans/2026-12-09T10-13-49-398Z-ccdd0472/.
+   Review only known report JSON, never private settings nearby. They show
+   old Debian OS, app packages and npm's bundled tools in the runtime.
+   Parser/gate still blocks HIGH/CRITICAL including unfixed and failures.
+8. Keep map/PDF updates batched at the Phase 3 boundary. Markdown records
+   this preparation milestone; current PDF remains the Phase 2 PR checkpoint.
 
 ## Teaching, privacy and resource continuity
 

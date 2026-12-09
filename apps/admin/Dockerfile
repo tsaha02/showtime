@@ -28,7 +28,8 @@ FROM nginx:alpine AS runtime
 ENV API_UPSTREAM=api:4000
 ENV NGINX_RESOLVER=127.0.0.11
 ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM|NGINX_RESOLVER)$"
-RUN rm -rf /usr/share/nginx/html/*
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/share/nginx/html/*
 COPY devops/nginx/spa.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/apps/admin/dist/ /usr/share/nginx/html/
 EXPOSE 80

@@ -1,11 +1,11 @@
 # Run docker build from the repository root, not from apps/api.
-FROM node:24-bookworm-slim AS base
+FROM node:24-alpine3.24 AS base
 WORKDIR /app
 
-# Prisma 5's Linux engine needs OpenSSL; HTTPS clients need CA certificates.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends openssl ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+# Prisma 5 generates its musl/OpenSSL 3 engine inside this Alpine build.
+# Keep OS fixes current; do not add glibc compatibility packages over musl.
+RUN apk upgrade --no-cache \
+    && apk add --no-cache openssl ca-certificates
 
 # Match the package manager declared by the repository.
 RUN npm install --global npm@11.12.1 \
@@ -14,9 +14,7 @@ RUN npm install --global npm@11.12.1 \
 FROM base AS dependencies
 # bcrypt can compile from source if its prebuilt binary is unavailable.
 # These tools stay out of the final runtime image.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends python3 make g++ \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache python3 make g++
 
 # Copy manifests first so source edits can reuse the dependency-install layer.
 COPY package.json package-lock.json ./
@@ -50,6 +48,11 @@ RUN npm prune --omit=dev --ignore-scripts \
 FROM base AS runtime
 ENV NODE_ENV=production
 ENV PORT=4000
+
+# Runtime executes Node directly. npm/Yarn/Corepack are build tools, not app dependencies.
+# Removing unused installers also removes their bundled vulnerable packages.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn* \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
 # Preserve workspace links and any workspace-local production dependencies.
 # This stage contains manifests/dependencies, not the application source code.

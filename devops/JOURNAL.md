@@ -55,8 +55,8 @@ strings with passwords). Write `<redacted>` instead.
 |---|---|---|---|---|
 | 0 | Tools, Linux/networking, cost controls, Git workflow | Setup/Git done; learning deferred | | [#1](https://github.com/tsaha02/showtime/pull/1) (merged) |
 | 1 | Docker | Implementation merged; learning deferred | | [#2](https://github.com/tsaha02/showtime/pull/2) (merged) |
-| 2 | Docker Compose | Local runtime checked; PR review pending | 2026-12-09 (runtime) | [#3](https://github.com/tsaha02/showtime/pull/3) (open) |
-| 3 | CI + race/auth/booking tests | Not started | | |
+| 2 | Docker Compose | Implementation merged; runtime checked | 2026-12-09 | [#3](https://github.com/tsaha02/showtime/pull/3) (merged) |
+| 3 | CI + race/auth/booking tests | Fresh local checks/scans pass; GitHub demos pending | | |
 | 4 | GCP foundations + Artifact Registry | Not started | | |
 | 5 | VM + Nginx + HTTPS | Not started | | |
 | 6 | Isolated data, Cloud SQL, secrets, restore + migration safety | Not started | | |
@@ -1154,3 +1154,285 @@ booking or persistence merely to manufacture progress. Keep local test data
 and Vercel/Render running; do not delete Phase 1 resources. No live cloud
 inventory or cost check was performed in this session. Time spent was not
 measured; do not infer an elapsed day number from the six-hour schedule.
+
+## 2026-12-09: Phase 2 merge verified; Phase 3 first CI workflow prepared
+
+Learner reported merging PR #3. GitHub independently confirmed MERGED on
+9 December at 10:44 IST, head 6dec199, merge 392b536; all three Vercel/preview
+checks passed. Subsequent local inspection confirmed clean main and origin/main
+both at 392b536. After the learner's branch action, devops/phase-3-ci was
+independently verified at that base, initially clean. Do not repeat these steps.
+
+Inspected workspace scripts, Turbo dependency order, ESLint/TypeScript configs
+and existing race-test.ts. No .github workflow previously existed. The race
+script prints outcomes/counts without asserting expected results, selects
+existing app records and broadly deletes race-labelled records. It must be
+adapted for isolated disposable CI data before running; no race script was run.
+A globbed read failed in zsh because a root ESLint file was absent; read the
+three actual workspace configs directly. No source change was needed for that.
+
+Prepared .github/workflows/ci.yml with main PR/push/manual triggers, read-only
+contents permission, no persisted checkout credentials, per-ref cancellation,
+Node 24/npm 11.12.1, lockfile npm caching/install, explicit Prisma generation,
+lint/typecheck/build and a 20-minute limit. Official checkout/setup-node v6
+refs were resolved through GitHub to immutable commits. Read their official
+input docs; no private cloud settings or credentials were inspected. This job
+needs no running DB and does not deploy anything. Required merge enforcement
+is not configured yet; a workflow file alone does not block merges.
+
+Workflow YAML parsed with existing js-yaml; checked triggers/read permission,
+pinned action references and final build command. git diff --check passed.
+These are static checks only: no npm install/lint/typecheck/build, Docker
+operation or GitHub CI run was performed by the assistant. No commit, push,
+Phase 3 PR or branch-protection change. Added PHASE-3.md with four milestones
+and updated tracker, plan and handoff. HTML/PDF regeneration remains batched
+at the Phase 3 boundary; the existing PDF is the Phase 2 checkpoint.
+
+Next learner action: npm run lint from the repository root, then interpret
+errors/warnings before typecheck/build. Remaining Phase 3 work: validate code
+checks, add guarded auth/booking/race tests against disposable Postgres/Redis,
+all-image build/scan + Dependabot, deliberate type/constraint failures and
+fixes, then required-check enforcement and PR. Preserve Phase 2 fixture and
+Vercel/Render; deferred Phase 0/1 learning remains open. No cleanup/cloud work.
+
+## 2026-12-09: Local quality/build pass; isolated behaviour suite prepared
+
+Learner supplied successful summaries after the requested commands: lint
+5/5 (2 cached, 1.586s), typecheck 5/5 (2 cached, 4.435s), build 4/4 (1 cached,
+10.637s). These are learner-observed local results, not GitHub CI runs.
+The first milestone's three local checks are complete. Inspection showed
+tracked generated web/admin Vite JS and tsbuildinfo modified by the build;
+left them untouched for explicit diff review before staging.
+
+Prepared devops/compose/ci.yml: separate fixed showtime-ci project, temporary
+RAM-backed PostgreSQL/Redis storage, internal network, no published ports or
+private env_file references, a non-superuser app role and database comment
+marker. Public throwaway credentials are confined to this test stack. Added
+init-ci-postgres.sql and run-ci.cjs; root npm run test:ci orchestrates only
+that explicit Compose file/project, with dotenv disabled, propagates test
+failure and always attempts scoped cleanup. No root/Phase 2 Compose operation.
+
+Prepared apps/api/scripts/ci/support.cjs target/container/marker guards and
+unique fixtures, and suite.cjs that verifies DB identity before migrating,
+starts a private compiled API, asserts HTTP login/password/cookie/admin-role
+checks, competing-customer booking ownership, durable records, My Bookings,
+unauthorized cancellation, failed mock payment, hold preservation, guest retry
+and lookup. External provider keys are disabled and runtime internet blocked.
+Adapted race-test.ts: actual compiled Redis hold-service assertions and an
+independent database race require exactly one commit/rejection/booking row,
+including loser rollback. Cleanup only this run's UUID graph/keys, no existing
+record selection or broad RACE deletion. Added the same suite to the GitHub
+workflow after quality. No application runtime code was changed.
+
+Assistant validation: CJS syntax and race TS transpilation passed; YAML and
+isolation/job dependency checks passed; guard-only VM check accepted dedicated
+settings and rejected seven unsafe variants plus non-container execution.
+No database/client/container or actual npm test suite was run by assistant.
+The behaviour files are prepared, not passing runtime evidence. No commit,
+push, PR or branch protection change. Plan/handoff/PHASE-3.md updated; no PDF
+or HTML update at this intermediate milestone. Next learner command:
+npm run test:ci. Inspect its real result before image/scan/Dependabot work.
+
+## 2026-12-09: Behaviour run evidence reviewed; image scan milestone prepared
+
+Learner initially replied done. Read-only Docker inspection found the test
+image built and no remaining showtime-ci containers; this proved build/cleanup,
+not the test outcome. A mistaken answer to the follow-up question was corrected
+by the learner, who then pasted the actual log. Do not retain the mistaken
+FAIL answer as test evidence. No test rerun was performed by the assistant.
+
+Reviewed supplied output: dedicated role/DB marker init committed, Postgres/
+Redis healthy, all 12 migrations successfully applied, PASS for auth/admin,
+competing-customer booking/ownership, failed payment/guest lookup, actual Redis
+hold race, independent PostgreSQL booking race and full-suite summary. Tests
+container exited 0; all three disposable containers and their network removed.
+The BookingSeat_showId_seatId_key duplicate is the expected losing transaction;
+one winner and one persistent booking were asserted. Normal fast shutdown and
+Aborting on container exit are orchestration cleanup, not a failed suite.
+First two local Phase 3 milestones now have actual result evidence. No GitHub
+CI run, branch protection, full phase completion or cloud deployment claimed.
+
+Prepared scan-images.cjs and npm run scan:images: build three runtime images
+under ci-scan tags, export archives for Trivy without mounting the Docker socket,
+keep uniquely named per-run reports and image IDs, remove temporary archives.
+Scanner only mounts archive/report/cache; no source tree, private env files or
+app containers. HIGH/CRITICAL (including unfixed) and EOL/scanner/report errors
+block success. No ignore list, auto-waiver or continue-on-error. Both Debian/
+Alpine OS analysis and API dependency analysis must be present in the report.
+Final frontend bundles lack full npm inventory; this is a runtime image scan,
+not a full security audit. Scan has not been executed yet.
+
+Official release API returned Trivy v0.77.0 (1 December). Registry manifest
+confirmed multi-platform digest, pinned in devops/scanner/Dockerfile; metadata
+inspection ran no scanner/app container. Added dependent Runtime image security
+GitHub job and pinned upload-artifact v6 to retain reports seven days even on
+failure. Added weekly npm/GitHub Actions/Docker Dependabot configuration for
+reviewable updates after merge, not auto-merge. Official Trivy archive/CLI and
+Dependabot option docs consulted. No external account/settings changed.
+
+Static validation: JS syntax, image report gate tests (findings even on exit 0,
+scanner failure, missing/incomplete analysis and EOL), workflow dependencies/
+immutable action refs, Dependabot config, runtime targets and ignored report/
+cache paths passed. These are script checks, not real image scan evidence.
+Updated plan, handoff and PHASE-3.md. Existing generated Vite changes remain
+untouched. No commit/push/PR; HTML/PDF update remains at the Phase 3 boundary.
+Next learner action: npm run scan:images; read saved reports before proceeding
+to deliberate failures/fixes and required-check enforcement.
+
+## 2026-12-09: First image scan failed; targeted remediation prepared
+
+Read only known scan summary/report JSON from ignored run
+2026-12-09T10-13-49-398Z-ccdd0472. Run finished 10:24:30 UTC after all three
+images: API 81 HIGH/4 CRITICAL; web/admin each 13 HIGH/0 CRITICAL. Overall
+passed false, not a scanner crash. Preserve baseline reports. Entries count
+package/CVE occurrences, not distinct exploitable bugs. No runtime scan was
+rerun by the assistant and no scanner gate/ignore rule was relaxed.
+
+Mapped findings to actual report paths: Debian 12 packages, app body-parser/
+proxy-addr/compression/engine.io/ws, bcrypt 5's node-pre-gyp/tar chain, and
+npm's own bundled dependencies under usr/local/lib/node_modules/npm. Frontend
+findings were Alpine runtime packages with reported fixed versions. Debian
+tracker says CVE-2023-45853 concerns optional MiniZip code not built into those
+Bookworm binaries; other stable-distribution issues remain deferred. Did not
+turn that into a blanket exception. Trixie metadata was checked read-only,
+but several stable-release findings also persist there; no Trixie edit made.
+
+Prepared API base Node 24 Alpine 3.24, apk upgrades/OpenSSL/CA packages and
+Alpine-only native build tools. Native modules/Prisma engines stay generated
+in the matching build base. Remove unused npm/Yarn/Corepack only in the final
+runtime; tooling retains them. Added apk upgrade to both frontend runtimes.
+Verified official Node Alpine tag exists; Prisma's official 4.10 release
+introduced Alpine ARM support, so no Prisma major upgrade was introduced.
+Alpine/musl compatibility still requires actual fresh build/behaviour checks.
+
+Verified exact patched versions and dependency metadata in the public npm
+registry. Prepared API bcrypt ^6.0.0, compression ^1.8.2; root Express overrides
+body-parser ^1.20.9/proxy-addr ^2.0.8 and Socket.IO engine.io ^6.6.13. The latter
+uses ws ^8.23.0. Bcrypt 6 official release removes node-pre-gyp; its Node >=18
+requirement matches this setup. Generated a synthetic public legacy hash using
+installed bcrypt 5.1.1, never an account/DB hash, and added compare/wrong-password
+regressions to the disposable suite. Do not reset real passwords or data.
+
+Static syntax, manifest/fixture/runtime-stage and whitespace checks passed.
+No npm install/update, lockfile rewrite, app build, runtime test or scan was
+executed by assistant. package-lock intentionally still reflects old versions
+until learner installation; do not commit/build that mismatch. Existing Vite
+outputs untouched, Vercel/Render unchanged. Plan/handoff/PHASE-3.md updated;
+HTML/PDF remains batched at the phase boundary.
+
+Exact next learner command:
+PRISMA_SKIP_POSTINSTALL_GENERATE=true npm install --include=dev
+Then inspect resolved versions and rerun local quality, isolated behaviour
+(including new legacy hash check), and fresh image scans because native/base/
+dependency code changed. Prior passing baseline is historical evidence, not
+proof of these new changes. Security milestone and Phase 3 remain incomplete.
+Sources: https://github.com/kelektiv/node.bcrypt.js/releases/tag/v6.0.0,
+https://github.com/nodejs/docker-node, https://github.com/prisma/prisma/releases/tag/4.10.0,
+https://security-tracker.debian.org/tracker/CVE-2023-45853 and individual
+Debian tracker entries consulted for deferred OS findings.
+
+## 2026-12-09: Dependency installation partly updated the locked tree
+
+Learner reported install done. Inspected manifests/lock and ran read-only
+npm ls for four nested packages. Bcrypt is now 6.0.0 and compression 1.8.2,
+with matching app manifest/lock entries. Body-parser remained 1.20.6,
+proxy-addr 2.0.7, engine.io 6.6.10 and ws 8.21.3. Socket.io-adapter also uses
+that ws version independently. No patched transitive resolution or new
+passing test/scan is claimed. The exact npm resolver cause is not established.
+
+Simplified root overrides to bounded same-major package-name rules for all
+four, including ws for adapter coverage. No package removal, lock deletion,
+forced major upgrade or ignore/bypass. Prepared targeted learner update:
+PRISMA_SKIP_POSTINSTALL_GENERATE=true npm update body-parser proxy-addr engine.io ws --include=dev
+npm update semantics checked against official npm v11 docs. Assistant did
+not install/update packages or run tests. Handoff/PHASE-3.md reflect actual
+state; after the update verify versions before rebuild/regression/rescan.
+
+## 2026-12-09: Patched transitives resolved; old ws traced to a second parent
+
+After learner's targeted update, lock verifies bcrypt 6.0.0, compression 1.8.2,
+body-parser 1.20.9, proxy-addr 2.0.8 and engine.io 6.6.13. Engine.io now has
+ws 8.23.1. Read-only npm ls shows API's separate socket.io-adapter 2.5.8 still
+uses root ws 8.21.3. Installed npm version is 11.12.1. Do not claim all ws
+copies patched or assume this is a failed learner command.
+
+Public registry confirms socket.io-adapter 2.5.9 depends on ws ^8.23.0, within
+both current parents' compatible adapter ranges. Engine.io-client latest 6.6.8
+still uses ~8.21.0; no speculative client upgrade. Reviewed npm workspace/
+override bug reports #9659/#8258 as related evidence, not a proven diagnosis.
+Prepared same-major adapter minimum override and direct parent refresh:
+PRISMA_SKIP_POSTINSTALL_GENERATE=true npm update socket.io-adapter --include=dev
+No package mutation/test/scan by assistant. Next inspect API-scoped reachability
+and resulting image; do not equate unrelated monorepo lock entries with shipped
+runtime dependencies. New regression/build/scan results still pending.
+
+## 2026-12-09: API patched graph verified; grouped regression check ready
+
+Learner completed adapter update. Read-only npm ls confirms both API paths
+now resolve socket.io-adapter 2.5.9/ws 8.23.1; engine.io 6.6.13/ws 8.23.1,
+body-parser 1.20.9 and proxy-addr 2.0.8. Bcrypt 6.0.0/compression 1.8.2 match
+the manifest and lock. No further install is requested. This proves targeted
+resolution, not that the new Alpine images or vulnerability scans pass.
+
+Added root check:ci helper to run familiar lint/typecheck/build/test:ci/
+scan:images in order and stop on first failure. Behaviour runner now saves
+per-run start/end, test/cleanup codes and hashes of seven public inputs under
+ignored devops/local/ci/behaviour-runs; no secrets or raw app responses. Added
+seven-day GitHub artifact retention. Isolated runner mocks verified success,
+test failure and cleanup failure remain distinct and failure stays nonzero;
+no actual Docker/test run by assistant. Syntax/diff checks passed.
+
+Exact next learner command: npm run check:ci with Docker running. Review
+fresh persisted results after it; original baseline reports are insufficient
+for changed native/dependency/base code. Phase 3 scan, GitHub runs, deliberate
+failures and required checks still pending. Generated Vite outputs untouched;
+no commit/push, app data changes, cloud activity or PDF/HTML update here.
+
+## 2026-12-09: Fresh regression and zero-finding scans; CI demo preparation
+
+Learner reported check:ci done. Independently read fresh behaviour summary
+2026-12-09T10-45-19-107Z-a0bb0f72: passed true, test exit 0, cleanup exit 0,
+not interrupted; all seven recorded public input hashes match reviewed files.
+This run includes the new synthetic legacy bcrypt test and Alpine base.
+Quality checks are learner-reported through the sequential grouped command;
+no invented raw task counts. Assistant did not rerun the suite.
+
+Fresh scan 2026-12-09T10-49-46-056Z-487b41b6: API, web, admin all passed with
+0 HIGH/0 CRITICAL, compared with original API 81/4 and each frontend 13/0.
+Actual report/image IDs are retained locally. No ignore list/policy relaxation.
+This proves the dated runtime scan scope, not absence of all security risks.
+First three milestones now have local baseline evidence; GitHub proof remains.
+
+Read-only GitHub confirms public repo, ADMIN permission, no rulesets and main
+not protected (404). No setting changed. Reviewed generated Vite JS differences:
+they mirror existing .ts proxy settings; tsbuildinfo is generated cache. Added
+ignore patterns for the six generated files; learner will git rm --cached to
+keep local files and stop tracking them, rather than discard source work.
+
+Prepared temporary ci-typecheck-probe.ts assigning string to number for the
+first draft PR. Isolated compiler check confirms expected TS2322; no GitHub
+run yet. Prepared default-off constraint demo flag in disposable Compose and
+guarded race helper: after DB target/marker verification, remove only the named
+unique index in that ephemeral database. Migration history/schema unchanged.
+Summary records demo mode. Static syntax/config/guard ordering checks passed;
+negative DB execution and actual red CI proof have not occurred. These demo
+edits intentionally follow the green baseline and still require GitHub runs.
+
+Next learner action: untrack generated files, stage explicit phase files and
+review cached diff; then commit/push/create one draft PR. Observe first type
+failure before removing probe; later enable constraint demo only for the CI
+behaviour step, observe failure, remove setting and reach full green. Configure
+and verify required checks/admin enforcement, then final map/PDF boundary update.
+No commit/push/Phase 3 PR/protection change by assistant, no merge/deploy/data
+reset. Local check:ci is now expected red while the type probe remains present.
+
+## 2026-12-09: Initial Phase 3 staging reviewed
+
+Learner staged the requested changes. Independently reviewed cached status/
+stat/check: 29 intended phase paths, six generated files removed from Git
+tracking with local copies retained, intentional type probe present, no
+private devops/local paths staged and no whitespace issues. No unstaged
+implementation edits. No commit/push/PR yet. Updated this checkpoint after
+review, so stage CONTINUE.md/JOURNAL.md once more before commit. Next learner
+step: commit/push the phase branch and create a draft PR into main, share its
+link, then inspect actual CI failure. Do not merge or remove probe prematurely.

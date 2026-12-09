@@ -487,7 +487,8 @@ front of them, mirroring the production layout.
 `devops/nginx/gateway.conf`.
 
 **Runtime checkpoint, 9 December:** local runtime acceptance checked;
-[PR #3](https://github.com/tsaha02/showtime/pull/3) is open for review.
+[PR #3](https://github.com/tsaha02/showtime/pull/3) is merged (392b536).
+All three Vercel/preview checks passed on head 6dec199; local main was synced.
 Assistant checked gateway/API/Postgres/Redis health, migration exit 0 and all
 three Nginx configurations, directly observed a guest mock booking and live
 booked-seat update in another session, and repeated the seed without changing
@@ -506,6 +507,17 @@ with live seat updates working across two browser tabs.
 
 **Goal:** every pull request is automatically checked. Broken code
 can't be merged.
+
+**Preparation checkpoint, 9 December:** devops/phase-3-ci branch verified
+at merged main 392b536. First CI workflow is prepared for install, Prisma
+generation, lint, typecheck and build. Learner reported all three local checks
+passed. Supplied logs verify the isolated auth/booking/race suite passed with
+tests exit 0 and cleanup. Initial image scan failed on OS/app/installer-package
+findings; the new baseline now passes behaviour/cleanup and all three runtime
+scans with 0 HIGH/0 CRITICAL. Dependabot is prepared. An intentional type-error
+probe is now ready for the first draft PR; actual GitHub red/green proof and
+required-check enforcement remain pending. Do not merge the demo probe.
+See [PHASE-3.md](PHASE-3.md) for the exact install/validation next action.
 
 **Concepts**
 - **CI (Continuous Integration):** every change is automatically

@@ -1,0 +1,77 @@
+# Disposable test project only. Public throwaway passwords are not app secrets.
+name: showtime-ci
+
+services:
+  postgres-ci:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ci-bootstrap-only
+      POSTGRES_DB: showtime_ci
+    command: [postgres, -c, statement_timeout=10000]
+    tmpfs: [/var/lib/postgresql/data]
+    volumes:
+      - type: bind
+        source: ../scripts/init-ci-postgres.sql
+        target: /docker-entrypoint-initdb.d/01-ci-role.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d showtime_ci']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [test]
+
+  redis-ci:
+    image: redis:7-alpine
+    command: [redis-server, --save, '', --appendonly, 'no']
+    tmpfs: [/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    networks: [test]
+
+  tests:
+    image: showtime-api-tests:phase3
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+      target: tooling
+    init: true
+    user: node
+    working_dir: /app/apps/api
+    environment:
+      SHOWTIME_TEST_ONLY: phase3
+      # Only the explicitly guarded disposable DB race reads this demo flag.
+      SHOWTIME_CI_BREAK_CONSTRAINT: ${SHOWTIME_CI_BREAK_CONSTRAINT:-0}
+      NODE_ENV: test
+      DOTENV_CONFIG_PATH: /dev/null
+      DATABASE_URL: postgresql://showtime_ci_app:ci-app-only@postgres-ci:5432/showtime_ci?schema=public&connection_limit=10&connect_timeout=5&pool_timeout=5
+      REDIS_URL: redis://redis-ci:6379/15
+      JWT_SECRET: disposable-ci-signing-key-never-use-for-deployment
+      PORT: '4000'
+      WEB_ORIGIN: http://localhost
+      ADMIN_ORIGIN: http://admin.localhost
+      STRIPE_SECRET_KEY: ''
+      RESEND_API_KEY: ''
+      OMDB_API_KEY: ''
+      GROQ_API_KEY: ''
+      VAPID_PUBLIC_KEY: ''
+      VAPID_PRIVATE_KEY: ''
+    command: [node, scripts/ci/suite.cjs]
+    depends_on:
+      postgres-ci:
+        condition: service_healthy
+      redis-ci:
+        condition: service_healthy
+    restart: 'no'
+    networks: [test]
+
+networks:
+  test:
+    # Runtime tests cannot contact Stripe, email providers or the internet.
+    internal: true

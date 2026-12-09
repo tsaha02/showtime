@@ -1,114 +1,96 @@
 /**
- * Standalone demonstration of the two concurrency-safety layers described
- * in bookingService.ts. Not part of the app's request path — this is a
- * script you run manually to prove, in an interview, exactly what each
- * layer does and doesn't do.
- *
- * Usage (after `npm run db:seed`, which creates a demo show with seats):
- *   npx tsx scripts/race-test.ts redis   # proves the Redis hold layer
- *   npx tsx scripts/race-test.ts db      # proves the Postgres constraint layer
- *
- * "redis" scenario: two "sessions" both try to acquire a hold on the SAME
- * seat via acquireHold() at (as close as Node's event loop allows) the
- * same instant. `SET NX` guarantees exactly one succeeds.
- *
- * "db" scenario: this is the important one. It calls Prisma directly and
- * DELIBERATELY SKIPS the Redis hold check that confirmBooking() normally
- * does first — simulating the scenario the write-up calls out explicitly:
- * "what if Redis is unavailable, restarted, or a hold's TTL races with a
- * confirm". Two transactions both try to insert a BookingSeat row for the
- * identical (showId, seatId). Only one commits; the other fails on the
- * unique constraint and is caught, proving the database — not Redis — is
- * the actual guarantee against double-booking.
+ * Assertion-based CI races. Run only through the disposable test stack:
+ * npm run test:ci (repo root). Direct live/demo database use is refused.
+ * Redis tests the actual hold service; DB deliberately bypasses holds to
+ * prove the PostgreSQL constraint independently. Cleanup is scoped by UUID.
  */
+import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { PrismaClient, Prisma } from "@prisma/client";
-import Redis from "ioredis";
 
-const prisma = new PrismaClient();
+const { guard, verifyDatabase, createFixture, removeFixture } = require("./ci/support.cjs");
+guard(); // No dotenv loading or client construction before target checks.
 
 async function runDbRaceScenario() {
-  const seat = await prisma.seat.findFirst({
-    include: { layout: { include: { screen: { include: { shows: true } } } } },
-  });
-  const show =
-    seat?.layout.screen.shows[0] ?? (await prisma.show.findFirst({ include: { prices: true } }));
-  if (!seat || !show) throw new Error("Seed data not found — run `npm run db:seed` first");
-
-  const price = (await prisma.showSeatPrice.findFirst({ where: { showId: show.id, category: seat.category } }))
-    ?.price ?? 500;
-
-  console.log(`Racing two concurrent bookings for seat ${seat.label} on show ${show.id}...`);
-
-  const attempt = async (label: string) => {
-    try {
-      await prisma.$transaction(async (tx) => {
-        const booking = await tx.booking.create({
-          data: {
-            reference: `RACE-${label}-${Date.now()}`,
-            status: "CONFIRMED",
-            showId: show.id,
-            totalAmount: price,
-            guestName: `Racer ${label}`,
-            guestEmail: `racer-${label}@example.com`,
-            seatsSnapshot: [{ seatId: seat.id, label: seat.label, category: seat.category, price }],
-          },
-        });
-        // Tiny artificial delay widens the race window so both
-        // transactions are genuinely in flight at once, rather than
-        // one finishing before the other even starts.
-        await new Promise((r) => setTimeout(r, 100));
-        await tx.bookingSeat.createMany({
-          data: [{ bookingId: booking.id, showId: show.id, seatId: seat.id, category: seat.category, price }],
-        });
-      });
-      console.log(`  [${label}] SUCCEEDED — booked the seat`);
-    } catch (err) {
-      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-        console.log(`  [${label}] REJECTED — unique constraint violation (seat already booked)`);
-      } else {
-        throw err;
-      }
+  const prisma = new PrismaClient({ log: [] });
+  let fixture;
+  try {
+    await verifyDatabase(prisma);
+    if (process.env.SHOWTIME_CI_BREAK_CONSTRAINT === "1") {
+      // Negative proof only after container/URL/database-marker guards passed.
+      // Never modify schema.prisma or real migration history for this demo.
+      await prisma.$executeRawUnsafe('DROP INDEX "BookingSeat_showId_seatId_key"');
+      console.log("DEMO: removed the unique seat index only in the disposable CI database; this race must fail.");
     }
-  };
-
-  await Promise.all([attempt("A"), attempt("B")]);
-
-  const count = await prisma.bookingSeat.count({ where: { showId: show.id, seatId: seat.id } });
-  console.log(`\nFinal BookingSeat rows for this seat: ${count} (must be exactly 1)`);
-
-  // Cleanup so the script is repeatable.
-  await prisma.bookingSeat.deleteMany({ where: { showId: show.id, seatId: seat.id } });
-  await prisma.booking.deleteMany({ where: { reference: { startsWith: "RACE-" } } });
+    fixture = await createFixture(prisma);
+    const showId = fixture.show.id;
+    const seatId = fixture.seats[0].id;
+    const attempt = async (label: string) => {
+      try {
+        await prisma.$transaction(async tx => {
+          const booking = await tx.booking.create({ data: {
+            reference: `CI-RACE-${randomUUID()}`,
+            status: "CONFIRMED", showId, totalAmount: 150,
+            guestName: `CI racer ${label}`, guestEmail: `racer-${label}@example.com`,
+            seatsSnapshot: [{ seatId, label: "A1", category: "SILVER", price: 150 }],
+          } });
+          // Let both transactions reach the same seat concurrently.
+          await new Promise(resolve => setTimeout(resolve, 100));
+          await tx.bookingSeat.createMany({ data: [{
+            bookingId: booking.id, showId, seatId, category: "SILVER", price: 150,
+          }] });
+        });
+        return "committed";
+      } catch (error) {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+          return "rejected";
+        }
+        throw error;
+      }
+    };
+    const results = await Promise.all([attempt("A"), attempt("B")]);
+    assert.deepEqual(results.sort(), ["committed", "rejected"], "One DB race winner and one unique-constraint rejection required.");
+    assert.equal(await prisma.bookingSeat.count({ where: { showId, seatId } }), 1, "Seat must have exactly one booking row.");
+    assert.equal(await prisma.booking.count({ where: { showId } }), 1, "Losing transaction must roll back its booking.");
+    console.log("PASS: PostgreSQL race has one winner, one rejection and one persisted booking.");
+  } finally {
+    try { if (fixture) await removeFixture(prisma, fixture); }
+    finally { await prisma.$disconnect(); }
+  }
 }
 
 async function runRedisRaceScenario() {
-  const redis = new Redis(process.env.REDIS_URL ?? "redis://localhost:6379");
-  const showId = "race-test-show";
-  const seatId = "race-test-seat";
-  await redis.del(`seat:${showId}:${seatId}`);
-
-  const acquire = async (sessionId: string) => {
-    const result = await redis.set(`seat:${showId}:${seatId}`, sessionId, "EX", 300, "NX");
-    console.log(`  [${sessionId}] ${result === "OK" ? "ACQUIRED the hold" : "REJECTED — already held"}`);
-  };
-
-  console.log("Racing two concurrent hold attempts on the same seat...");
-  await Promise.all([acquire("session-A"), acquire("session-B")]);
-
-  await redis.del(`seat:${showId}:${seatId}`);
-  await redis.quit();
+  // Exercise the compiled production hold service, not a copy of SET NX.
+  const { acquireHold, releaseHold, holdKey } = require("../dist/services/seatHoldService");
+  const { redis, pubClient, subClient } = require("../dist/lib/redis");
+  const showId = randomUUID();
+  const seatId = randomUUID();
+  const sessions = [randomUUID(), randomUUID()];
+  const key = holdKey(showId, seatId);
+  try {
+    const results = await Promise.all(sessions.map(session => acquireHold(showId, seatId, session)));
+    assert.equal(results.filter(result => result.ok).length, 1, "Exactly one session may acquire the hold.");
+    const winner = results.findIndex(result => result.ok);
+    const loser = 1 - winner;
+    assert.equal(await redis.get(key), sessions[winner], "Stored hold must belong to the winner.");
+    const ttl = await redis.ttl(key);
+    assert.ok(ttl > 0 && ttl <= 300, "Hold must expire within the configured window.");
+    assert.equal(await releaseHold(showId, seatId, sessions[loser]), false, "Loser cannot release the hold.");
+    assert.equal(await redis.get(key), sessions[winner]);
+    assert.equal(await releaseHold(showId, seatId, sessions[winner]), true);
+    assert.equal(await redis.get(key), null);
+    console.log("PASS: Redis race permits one holder and enforces release ownership/expiry.");
+  } finally {
+    try { await redis.del(key); }
+    finally { await Promise.allSettled([redis.quit(), pubClient.quit(), subClient.quit()]); }
+  }
 }
 
-const scenario = process.argv[2];
 (async () => {
-  if (scenario === "redis") await runRedisRaceScenario();
-  else if (scenario === "db") await runDbRaceScenario();
-  else {
-    console.error("Usage: tsx scripts/race-test.ts <redis|db>");
-    process.exit(1);
-  }
-  await prisma.$disconnect();
-})().catch((err) => {
-  console.error(err);
-  process.exit(1);
+  if (process.argv[2] === "redis") await runRedisRaceScenario();
+  else if (process.argv[2] === "db") await runDbRaceScenario();
+  else throw new Error("Expected redis or db scenario inside the disposable CI stack.");
+})().catch(error => {
+  console.error("FAIL:", error.message);
+  process.exitCode = 1;
 });

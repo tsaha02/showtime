@@ -1,0 +1,195 @@
+# Phase 3: automatic PR checks
+
+Status, 9 December 2026: workflow and isolated behaviour tests prepared on
+devops/phase-3-ci. Learner reported local lint/typecheck/build successful;
+the full disposable behaviour suite passed in the learner's supplied log.
+Initial image scans failed; fresh local remediation/regression/image checks
+now pass. A temporary type-error probe is present for the first draft PR.
+GitHub workflow has not run. PR #3 is merged;
+main was synced at 392b536 before creating this branch. No Phase 3 PR yet.
+
+## The change in one picture
+
+```text
+Developer changes code -> Pull request -> GitHub checks -> Result
+                                            |
+                          install -> lint -> typecheck -> build
+
+Next: build and scan API/web/admin runtime images
+Final milestone: prove failing checks, fix them, require checks on main
+```
+
+CI means GitHub automatically checks a proposed code change. The quality
+job uses a temporary GitHub computer to install the locked dependencies,
+generate Prisma's client code, check existing code rules/types and build the
+shared package plus API/customer/admin apps. It does not need a database,
+private local settings or cloud credentials, and does not deploy anything.
+
+The workflow runs for PRs into main and pushes to main. It will not run merely
+because its file exists locally. The code-check name is Code quality and build.
+Until branch protection is actually configured and verified, a red check is
+feedback; it is not proof GitHub blocks merging.
+
+## Four milestones
+
+1. Code checks/build: local lint 5/5, typecheck 5/5 and build 4/4 successful
+   (learner-supplied summaries). GitHub run pending.
+2. Auth/booking/race tests: local runtime passed; supplied log reviewed.
+   Separate disposable Postgres/Redis, limited DB role and database marker,
+   no published ports/private env files, internal network blocks external calls.
+   Guard rejects developer/deployed targets before clients/migrations start.
+   race-test.ts now asserts real hold-service outcomes and a DB transaction
+   race, and scopes fixture cleanup to this run's UUIDs.
+3. Build/scan all three images and add Dependabot: fresh local scan passed,
+   API/web/admin each 0 HIGH/0 CRITICAL after remediation. Dependabot prepared.
+4. Demonstrate red -> green for a type error and a broken booking constraint;
+   configure/verify required checks on main: not performed.
+
+## Verified local behaviour tests
+
+The completed npm run test:ci command builds
+the API tooling image and starts only the fixed showtime-ci Compose project.
+Postgres/Redis store test data in memory-backed temporary storage. The runner
+disables automatic dotenv loading, checks the dedicated DB identity before
+migrations, creates unique fixtures, starts a private API and runs assertions:
+
+- Login, wrong password, invalid cookie, customer/admin role boundaries.
+- Two competing customer holds, only owner can confirm, one persisted booking.
+- My Bookings ownership and rejection of another customer's cancellation.
+- Failed mock payment writes no booking and preserves the hold for retry.
+- Guest retry/booking, lookup by correct email, rejection of wrong email.
+- Actual Redis hold-service race/release ownership/expiry and independent
+  concurrent DB transactions: one commits, one is rejected, loser rolls back.
+
+No real payment/email/provider keys are used. The runner removes only the
+disposable showtime-ci project after the result; it never runs root Compose
+or touches the Phase 2 named volumes. A nonzero test/cleanup result stays
+nonzero. On success expect PASS lines and a zero exit result. Do not infer
+passing tests merely from prepared files or successful image builds.
+
+GitHub's Auth booking and concurrency job runs this same runner after the
+quality job. It has not executed yet. Assistant checks so far are syntax,
+YAML/target review and an isolated guard test (no DB access), not the actual
+container suite. The learner then supplied the complete output: 12 migrations
+applied, all six PASS lines, tests container exit 0 and four cleanup removals.
+The duplicate BookingSeat key error is the expected losing transaction;
+PostgreSQL shutdown messages and Aborting on container exit follow the
+intentional one-off test exit. No test failure is inferred from those lines.
+No repeat suite run is needed without new test/app changes or a failure.
+
+## Runtime image scans and current remediation
+
+npm run scan:images builds the pinned Trivy
+scanner and fresh API/web/admin runtime images, exports one temporary image
+archive at a time, scans it and removes that archive. App/DB containers are
+not started; Phase 2 tags/data are not targets. The scanner has only archive,
+report and scanner-cache mounts; no Docker socket, source tree or private env.
+
+The rule is HIGH/CRITICAL vulnerabilities fail, including unfixed findings;
+end-of-life OS or incomplete/failed scans also fail. No ignore list or
+continue-on-error bypass is configured. A red result requires report review
+and a fix or an explicit reviewed decision; it is not automatically a script
+bug. Reports include image IDs and timestamps under ignored
+devops/local/ci/image-scans/<run-id>/. All three must pass for the command
+to return zero. This detects known runtime-package issues, not full app
+security; frontend bundles do not retain the full npm package inventory.
+
+The Runtime image security GitHub job runs the same script after behaviour
+tests and retains reports for seven days even on failure. Trivy 0.77.0 is
+pinned by its verified multi-platform digest in devops/scanner/Dockerfile.
+Dependabot config prepares weekly npm, GitHub Actions and Docker updates,
+including the scanner Dockerfile. It creates reviewable PRs after config
+reaches main; no automatic merge is enabled. No GitHub run or scan pass yet.
+
+The first saved run (9 December, 10:13–10:24 UTC) completed all three images
+but failed the policy: API 81 HIGH/4 CRITICAL; each frontend 13 HIGH. Counts
+are package/CVE entries, not distinct remotely exploitable app bugs. Report
+paths show Debian OS packages, application dependencies and npm's bundled
+installer dependencies. Some Debian findings lack stable-release fixes or
+affect optional components; no blanket waiver was added.
+
+Prepared changes:
+
+- API Node 24 Alpine 3.24 with OpenSSL 3 and OS upgrades; Prisma client/native
+  modules are generated/built in that same base. Existing Prisma 5 supports
+  Alpine ARM engines; actual app/native compatibility still needs rechecking.
+- Remove npm/Yarn/Corepack only from runtime; tooling still supports jobs.
+- Upgrade frontend Alpine runtime packages during build.
+- bcrypt ^6.0.0 removes the old node-pre-gyp/tar dependency chain; compression
+  ^1.8.2 and root transitive overrides select patched body-parser ^1.20.9,
+  proxy-addr ^2.0.8, engine.io ^6.6.13 and ws ^8.23.0. The direct ws override
+  covers the separate socket.io-adapter dependency too, within the same major.
+- Add a public synthetic bcrypt 5.1.1 hash fixture and comparison assertions
+  to verify the new version reads legacy hashes without password resets.
+  No real account hashes, settings or database records were read.
+
+The learner completed npm run check:ci after the dependency updates.
+
+Initial install updated bcrypt to 6.0.0/compression to 1.8.2 and matched their
+manifest/lock entries. Read-only lock/npm ls inspection still showed the four
+nested packages at old versions; the original parent-specific overrides did
+not refresh that existing tree. Root overrides were simplified to package
+names and the command above explicitly refreshes them. Verify the resulting
+lock; do not assume the update or earlier install made scans green.
+That targeted run resolved body-parser 1.20.9/proxy-addr 2.0.8/engine.io 6.6.13;
+engine.io uses ws 8.23.1. A subsequent parent update resolved adapter 2.5.9,
+and read-only API-scoped npm ls now verifies its ws is also 8.23.1. All
+targeted API dependency paths are patched; do not repeat the installation.
+A ws
+entry elsewhere in the monorepo lock is not by itself proof it ships in the
+API; the fresh runtime scan is still required. The current check:ci helper
+groups lint/typecheck/build, disposable behaviour tests and image scans in
+that order, stopping at the first nonzero result. This repeat is required
+because the Linux base and native/runtime dependencies changed.
+Behaviour run/cleanup outcome now saves a summary under ignored
+devops/local/ci/behaviour-runs/<run-id>/ with input file hashes; no passwords,
+connection settings or API responses. CI retains it seven days. This makes
+the learner's result reviewable even after test containers are removed.
+Fresh saved behaviour run 2026-12-09T10-45-19-107Z-a0bb0f72 has test/cleanup
+exit 0 and all seven input hashes matched when inspected. Fresh scan run
+2026-12-09T10-49-46-056Z-487b41b6 reports every image passed, 0 HIGH/0 CRITICAL.
+Quality checks are learner-reported from the grouped command; saved behaviour/
+scan results were independently read. No live deployment/credential rotation.
+Original failed reports are preserved; zero findings is this dated scan scope.
+
+## Current next action: draft PR and real CI failure proof
+
+The local green baseline is established. apps/api/src/ci-typecheck-probe.ts
+now intentionally assigns text to a number; static TS2322 confirmed. Do not
+run check:ci expecting green with it present, and do not remove it before the
+learner observes the first draft PR's actual GitHub failure.
+
+1. Stop tracking the six generated Vite JS/d.ts/tsbuildinfo files with
+   git rm --cached; keep local copies and tracked .ts source configs. Their
+   diff matches the already-existing source proxy configuration, not new
+   hand-written changes. .gitignore now prevents future generated-file noise.
+2. Stage/review explicit phase files, then commit/push and create one draft
+   Phase 3 PR into main using GitHub. Do not merge it yet. No Phase 3 PR exists.
+3. Observe Code quality and build fail on TS2322, then remove the probe and
+   push the correction. Keep this single PR for all phase work.
+4. Temporarily add SHOWTIME_CI_BREAK_CONSTRAINT: '1' to the behaviour run step
+   environment and push. The DB-race helper, only after container/URL/DB-marker
+   checks, drops the disposable unique seat index. Two commits must make its
+   assertion fail. No production schema/migration/Phase 2 data changes. Remove
+   the temporary workflow setting and push again to prove full green.
+5. Require Code quality and build, Auth booking and concurrency and Runtime
+   image security on main, with admin enforcement/no bypass; verify blocking.
+   Repo metadata says public/ADMIN, rulesets empty and main unprotected. No
+   protection was changed. Configure and verify after checks are registered.
+
+The constraint demo is default-off in devops/compose/ci.yml. Behaviour summaries
+record whether it was enabled. Only static guard/order/syntax checks have run
+for these newly prepared demo hooks; the green baseline predates them. Actual
+GitHub red/green demonstrations and required-check enforcement remain open.
+
+Keep deferred Phase 0/1 lessons open, Phase 2 fixture intact and Vercel/Render
+running. The interactive map remains the completed Phase 0–2 overview until
+the Phase 3 boundary. PDF regeneration is batched, not per command.
+
+Action inputs were checked against the official documentation:
+[checkout](https://github.com/actions/checkout) and
+[setup-node](https://github.com/actions/setup-node). Both references are pinned
+to resolved v6 commits. Node 24/npm 11.12.1 match the current Docker setup.
+Scanner usage and update configuration follow
+[Trivy image docs](https://trivy.dev/docs/latest/target/container_image/) and
+[Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).

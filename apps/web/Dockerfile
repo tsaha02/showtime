@@ -29,7 +29,8 @@ ENV API_UPSTREAM=api:4000
 ENV NGINX_RESOLVER=127.0.0.11
 ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM|NGINX_RESOLVER)$"
 # Remove Nginx's example site before adding the built website.
-RUN rm -rf /usr/share/nginx/html/*
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/share/nginx/html/*
 # The official image fills these two runtime settings when the container starts.
 COPY devops/nginx/spa.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/apps/web/dist/ /usr/share/nginx/html/
