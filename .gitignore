@@ -10,3 +10,8 @@ apps/api/prisma/dev.db
 
 # Private settings and disposable data for local DevOps lessons.
 devops/local/
+
+# TypeScript/Vite regenerates these from the tracked .ts configuration.
+apps/*/vite.config.js
+apps/*/vite.config.d.ts
+apps/*/tsconfig.node.tsbuildinfo

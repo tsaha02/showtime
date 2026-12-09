@@ -11,6 +11,9 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "test:ci": "node devops/scripts/run-ci.cjs",
+    "scan:images": "node devops/scripts/scan-images.cjs",
+    "check:ci": "npm run lint && npm run typecheck && npm run build && npm run test:ci && npm run scan:images",
     "db:migrate": "npm run db:migrate --workspace=apps/api",
     "db:seed": "npm run db:seed --workspace=apps/api"
   },
@@ -21,5 +24,12 @@
   "engines": {
     "node": ">=18"
   },
-  "packageManager": "npm@11.12.1"
+  "packageManager": "npm@11.12.1",
+  "overrides": {
+    "body-parser": "^1.20.9",
+    "proxy-addr": "^2.0.8",
+    "engine.io": "^6.6.13",
+    "socket.io-adapter": "^2.5.9",
+    "ws": "^8.23.0"
+  }
 }

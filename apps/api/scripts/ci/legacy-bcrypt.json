@@ -1,0 +1,6 @@
+{
+  "note": "Public synthetic compatibility fixture, not a user credential.",
+  "generatedWith": "bcrypt@5.1.1",
+  "password": "Public synthetic Phase3 legacy compatibility input",
+  "hash": "$2b$10$TiBkvkm1UsoWqSLFdrMVOe0uGVwo5UnAqMvO75.nKADTVw/4cbbvS"
+}

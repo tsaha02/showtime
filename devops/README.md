@@ -10,10 +10,11 @@ All phases are planned until completion evidence is recorded in the journal.
 
 **Interactive overview:** open
 [the offline DevOps map](visualizations/showtime-devops-map.html) in a browser.
-It connects Phase 0–2 work to concrete examples, explains image/container/
+It connects Phase 0–3 work to concrete examples, explains image/container/
 Compose, lists changed files and provides short manager-ready summaries.
 Phase 2 includes the actual gateway/startup flow and checked guest booking.
-Phases 3–13 remain a planned roadmap until implemented and checked.
+Phase 3 adds actual CI stages, failure/fix examples and the verified merge gate.
+Phases 4–13 remain a planned roadmap until implemented and checked.
 Update this map at phase completion, not after individual commands.
 Use an overall phase brief and GUI actions where helpful; defer command
 internals unless needed. Keep concise Markdown notes during work and batch
@@ -487,7 +488,8 @@ front of them, mirroring the production layout.
 `devops/nginx/gateway.conf`.
 
 **Runtime checkpoint, 9 December:** local runtime acceptance checked;
-[PR #3](https://github.com/tsaha02/showtime/pull/3) is open for review.
+[PR #3](https://github.com/tsaha02/showtime/pull/3) is merged (392b536).
+All three Vercel/preview checks passed on head 6dec199; local main was synced.
 Assistant checked gateway/API/Postgres/Redis health, migration exit 0 and all
 three Nginx configurations, directly observed a guest mock booking and live
 booked-seat update in another session, and repeated the seed without changing
@@ -507,6 +509,20 @@ with live seat updates working across two browser tabs.
 **Goal:** every pull request is automatically checked. Broken code
 can't be merged.
 
+**Verified checkpoint, 9 December:** all four implementation milestones passed
+on devops/phase-3-ci. [PR #4](https://github.com/tsaha02/showtime/pull/4)
+is open and ready for review; it is not merged. Type-error red/green,
+broken-constraint failure and ready-state merge blocking were observed.
+Main protection requires the three GitHub Actions jobs, up-to-date branches
+and admin enforcement. Corrected head e8883db passed all six checks in
+[run 48304688293](https://github.com/tsaha02/showtime/actions/runs/48304688293).
+Downloaded behaviour report confirms normal mode, test/cleanup exit 0 and
+seven matching input hashes; API/web/admin scans each show 0 HIGH/0 CRITICAL.
+Dependabot config activates on main after merge. Final map/PDF/progress files
+need review, commit/push and checks on the final head before learner merge.
+See [PHASE-3.md](PHASE-3.md). Phases 4–13 are the ten remaining future phases;
+Phase 0/1 deferred lessons stay open independently.
+
 **Concepts**
 - **CI (Continuous Integration):** every change is automatically
   built and tested the moment it's pushed, so problems are caught in
@@ -515,8 +531,9 @@ can't be merged.
   `.github/workflows/`) contains *jobs*, which contain *steps*, which
   run on a *runner* (a temporary VM GitHub gives you).
 - **Triggers:** `on: pull_request`, `on: push`.
-- **Caching:** reuse `node_modules` and Docker layers between runs to
-  keep CI fast.
+- **Caching:** reuse npm download cache to reduce repeated downloads;
+  `npm ci` still installs locked dependencies. Docker cache use is a separate
+  optimization, not a completion requirement.
 - **Image scanning:** **Trivy** checks images for known
   vulnerabilities (CVEs).
 - **Branch protection:** GitHub refuses to merge into `main` unless CI
