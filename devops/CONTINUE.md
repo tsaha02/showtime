@@ -1,151 +1,112 @@
 # Continue the ShowTime DevOps learning track
 
-This file is the handoff for a new chat or interrupted session. Keep it
-in the repository so the learning history does not depend on chat history.
+This repository is the durable handoff if chat history is lost. Never include
+private settings, tokens or credentials in a new chat.
 
 ## Paste this into a new chat
 
-> Continue my ShowTime DevOps learning track. Read AGENTS.md,
-> devops/CONTINUE.md, devops/README.md, and the latest devops/JOURNAL.md
-> entries. Check the repository state, summarize the verified checkpoint,
-> and guide me through the next unfinished step. I am working six hours
-> daily toward a 14-working-day target. Preserve learning and checks,
-> including items I explicitly deferred for later; do not restart them now.
-> Explain files and commands; I run the learning/deployment commands.
+> Continue my ShowTime DevOps track. Read AGENTS.md, devops/CONTINUE.md,
+> devops/README.md, the tracker and latest devops/JOURNAL.md entries. Inspect
+> the working tree and current PR state before choosing the next unfinished
+> action. Explain the overall phase flow in everyday Bengali-English with
+> more English technical words, using one ShowTime booking example. I prefer
+> six hours daily toward 14 working days, with extra days for required checks.
+> Keep deferred lessons deferred unless I resume them. I run learning and
+> deployment commands unless I explicitly delegate them. Keep my secrets private.
 
-Open this repository in the new session, or provide these files and the
-relevant project files if the repository is unavailable there. Keep a
-backup or push commits to your own remote when ready; a local commit alone
-is not a remote backup. Never include `.env` files or secret values.
+## Current checkpoint: 9 December 2026, Asia/Kolkata
 
-## Current checkpoint
+- Phase 0: setup/Git done, PR #1 merged; deeper learning deferred.
+- Phase 1: implementation merged in PR #2, base main d4a456b; remaining
+  Dockerfile explanations deferred. Do not repeat branch creation or PR #2.
+- Phase 2: local runtime acceptance checked; PR review/merge pending.
+  Branch devops/phase-2-compose, initial implementation commit 2153ca2,
+  [PR #3](https://github.com/tsaha02/showtime/pull/3), base main.
+  Guide/checkpoint/PDF changes travel on the same phase branch. Read current
+  GitHub draft/check/merge state; do not assume the PR has been merged.
+- Phases 3–13: not started. Eleven implementation phases remain after the
+  Phase 2 PR closes, plus explicitly deferred learning. No mastery claim.
+- Learner explicitly delegated guide update and PR work to the assistant
+  on 9 December. This does not authorize merging or cloud deployment.
 
-- Last updated: 9 December 2026 (Asia/Kolkata).
-- Objective: learn DevOps by migrating ShowTime from Vercel/Render to GCP.
-- Agreed pace: six focused hours daily, preferably two three-hour blocks.
-- Progress updates requested on 6 December: after each completed step,
-  state what was finished, the next small action and remaining phase work.
-  All five setup checklist items are complete; initial cost estimate and
-  cleanup plan are recorded. Learner explicitly deferred further exercises,
-  explanations and recap for now on 8 December. Setup and Git workflow are
-  verified complete and PR #1 is merged. Record remaining learning as
-  deferred, not completed; do not request those results now.
-- Teaching preference (explicit learner feedback): previous explanations
-  were too technical and hard to follow. Use one idea at a time, plain words,
-  a familiar example, then a concrete ShowTime example and a small practical
-  step with expected results. Define terms first; avoid jargon-heavy command
-  batches and frequent quizzes. If unsure, re-explain differently with a
-  worked example. Use a natural Bengali-English mix. On 8 December the
-  learner specifically requested all remaining Phase 0 explanation and
-  local exercises in one response, with Git work in the next prompt.
-  Read the Teaching method section in root AGENTS.md.
-- Target: 14 working days / 84 hours, with extra days when needed.
-  Day 1 started on 4 December 2026. Follow the schedule in `README.md`.
-- Implementation status: Phase 0 **setup/Git done; learning deferred**;
-  Phase 1 **PR pending; learning deferred**; phases 2–13 Not started. Thirteen implementation
-  phases remain including current Phase 1. Full Phase 0 learning acceptance
-  is not claimed.
-- Current branch: `devops/phase-1-docker`, verified locally. Latest commit: `1039200`
-  (`Merge pull request #1 from tsaha02/devops/phase-0-setup`). No upstream
-  is shown for the new phase branch yet. Phase 0 learning-notes commit
-  `8f61aef` is included. Do not repeat branch creation.
-- Repository: `tsaha02/showtime`, default branch `main`.
-- PR [#1](https://github.com/tsaha02/showtime/pull/1) verified through GitHub
-  CLI: MERGED on 8 December IST, head `devops/phase-0-setup`, base `main`,
-  merge commit matches local main. All three Vercel checks passed on
-  head `8f61aef` before merge. Do not recreate, ready or merge PR #1 again.
-- Tool inventory and GitHub authentication were verified during Phase 0.
-  Docker hello-world passed; the API image now exists. Exact versions,
-  resolved setup errors and earlier evidence are in JOURNAL.md. Do not
-  repeat installation, account setup or authentication without a new issue.
-- GCP checkpoint is learner-reported, not a live inventory: intended
-  organization/project and billing linkage confirmed; CLI project corrected
-  privately; defaults asia-south1 and asia-south1-a. Trial screenshot expires
-  5 March 2027. Credit balance remains private and is not a current quote.
-- Budget is learner-confirmed: monthly INR 10,000, alerts-only, one project,
-  all services, actual-spend thresholds 25/50/75/100%, billing emails enabled.
-  Promotional-credit exclusion was instructed, not independently inspected.
-  Alerts do not cap spending. Do not repeat the budget wizard.
-- Do not request identifiers, account emails, secret values or raw account
-  configuration; do not inspect cloud credentials/config to recover them.
-  No cloud compute/database/cluster was created by this learning exercise;
-  current live resources are not independently inventoried.
-- Phase 1 source/config, visualization and documentation changes remain
-  local/uncommitted. Three private local settings files are present with
-  mode 600 (metadata checked; contents not read). Learner supplied PostgreSQL
-  accepting-connections output. Learner confirmed expected app-role/ownership
-  results, API health and database connection success. Redis and both frontend
-  build/run/refresh steps were reported done without raw output. Revised
-  builds, proxy/API/Socket.IO, serving checks, nginx validation and browser
-  routing checks were subsequently reported done. Remaining Dockerfile
-  explanations were explicitly deferred on 9 December to proceed with PR.
-  Stage/commit/push and PR creation are next; none is yet claimed complete.
+## What has been checked
 
-## Exact next action: Phase 1 Docker
+- Compose 5.8.1 is learner-reported. The learner built/started the stack and
+  recovered the observed shell-init permission failure using the new public
+  SQL init. Supplied output showed migration exit 0 and healthy dependencies.
+- Assistant later checked quiet Compose validation, healthy gateway/API/
+  Postgres/Redis, web/admin running, migrate Exited (0), and nginx -t for
+  gateway/web/admin. Health is not a substitute for the booking checks below.
+- Demo seed/login/data and two-session hold/release are learner-confirmed.
+  Assistant directly observed guest mock booking SHOW-M8QAR6, seat A1, demo
+  show 10 December 2026 at 18:00, then A1 booked/disabled in an already-open
+  other session without a manual refresh. No real payment/email claim.
+- Find Booking and restart persistence are learner-confirmed. Learner stopped
+  further lookup testing; do not reopen it. Exact restart commands/logs were
+  not supplied; recreation/backup restoration were not independently checked.
+  My Bookings was not tested because guest checkout was chosen.
+- Assistant repeated the opt-in seed; migration succeeded again and existing
+  fixture was preserved. Before/after counts: users 2, movies 1, shows 7,
+  bookings 1, booked-seat records 1. Keep these records; no reset or volume deletion.
+- Private devops/local files are ignored/untracked. Assistant did not read
+  their contents or local cloud credentials. No new cloud deployment/inventory.
 
-1. Phase 0 setup/Git is verified: PR #1 merged, main 1039200, head
-   8f61aef passed three Vercel checks. Do not repeat setup, calculator,
-   branch creation or PR #1 work. Deferred lessons remain deferred.
-2. Initial estimate is recorded in README.md and the 8 December journal:
-   calculator gross USD 122.78; conditional GKE base 44.96; initial budget
-   about 60/month with allowances. Recheck actual design, prices and credit
-   eligibility before deployment; these figures are not a cap.
-3. Learner reported no real cloud VM/SQL/cluster creation. No cloud
-   inventory or deletion was performed. Preserve project/budget setup,
-   Vercel/Render and recovery data; do not request private identifiers.
-4. Current branch devops/phase-1-docker is already verified. Workspace
-   scripts and TypeScript/Vite configs were inspected. Root .dockerignore
-   is prepared, excluding local dependencies/output, dotenv/local DB files,
-   history/tooling/logs and guide PDFs. apps/api/Dockerfile is now prepared:
-   Node 24 Bookworm slim/OpenSSL, npm 11.12.1, scoped API/shared install,
-   explicit Prisma 5 generation, shared-before-API compilation, separate
-   production dependency pruning and non-root runtime. Workspace-local
-   dependencies and generated Linux client are preserved. Learner reports
-   building the API image. Screenshot on 8 December confirms local image
-   showtime-api:phase1 with disk usage 381 MB. Do not repeat the build.
-   Learner subsequently confirmed the targeted startup settings match
-   (node user, /app/apps/api, node dist/index.js). Exact architecture was
-   not reported. Network showtime-phase1-net creation is learner-confirmed
-   on 9 December; do not repeat it. PostgreSQL readiness output supplied:
-   /var/run/postgresql:5432 - accepting connections. This proves server
-   readiness. Subsequently learner confirmed role-check expected results,
-   API /health working and Prisma SELECT 1 connection OK. Redis start/PING
-   and API-to-Redis check were reported done, without exact output. Never
-   request full inspect/Config.Env output. Do not repeat these setup steps.
-5. Exact next action: learner stages the explicit Phase 1 source/config/docs
-   paths, checks git diff --cached --check and --stat, commits, pushes
-   devops/phase-1-docker with -u, then opens one PR to main. Do not repeat
-   branch creation or PR #1. PR title/body are prepared at
-   /private/tmp/showtime-phase1-pr.md (temporary; recreate if unavailable).
-   No commit, push, new PR or merge is claimed yet. Verify after results;
-   check required CI/preview statuses before any later merge.
-   Learner replied done to frontend serving checker, both nginx -t commands,
-   and browser relative URL verification. Exact outputs were not supplied;
-   do not turn these reports into independent inspection or demonstrated
-   mastery. WebSocket/polling and API/database checks are recorded above.
-   Basic build/runtime and RUN/CMD explanations were given; learner said
-   containers need rebuilding, clarified to rebuild image/recreate container.
-   Remaining Dockerfile lines, COPY/caching, permissions and settings review
-   were explicitly deferred on 9 December. Do not require lessons or a quiz
-   before this PR, and do not mark full learning acceptance complete.
-   Both frontends default to relative API/socket URLs with explicit VITE
-   overrides retained. Nginx template runtime upstream in this lab is
-   showtime-phase1-api:4000, Docker DNS 127.0.0.11; frontend ports 5173/5174.
-   Default api:4000 needs an api service/alias. Existing containers/settings
-   are reported running; do not rebuild/recreate without a new issue.
-   No migrations/seeds or successful booking/auth checks are claimed.
-   Preserve API/PostgreSQL/Redis and DB volume showtime-phase1-postgres-data;
-   actual mounts not independently inspected. devops/local is ignored and
-   untracked (paths checked, no secret contents read). Do not rerun helper,
-   role SQL or rotate credentials.
-6. Carry local handoff/status/PDF edits into this phase's commit. Phase 1
-   remains open for deferred learning. Disk-type lesson is still due in Phase 5 before
-   real VM creation. Use Bengali-English teaching and factual step updates.
+## Current implementation and guide
 
-## Handoff checklist for every future session
+- docker-compose.yml: dedicated showtime-phase2 project/network and named
+  PostgreSQL/Redis volumes. Only gateway publishes 127.0.0.1:80. PostgreSQL
+  health gates migrate deploy; migration success and Redis health gate API.
+  Web/admin then gateway start. Explicit tools profile contains the demo seed.
+- devops/nginx/gateway.conf: localhost -> customer web, admin.localhost ->
+  admin; /api and /socket.io -> api:4000. Frontend Nginx serves built files.
+- Public SQL initializes the limited app role on empty storage; explicit
+  recovery already performed after partial PG initialization. No automatic
+  reset, destructive old seed or credential rotation. See PHASE-2.md.
+- API runs compiled code with local HTTP cookie behavior in Compose;
+  deployed image production defaults are retained. No third-party keys.
+- Offline interactive guide: devops/visualizations/showtime-devops-map.html.
+  Actual Phase 0–2 flows, booking/startup/restart examples, clickable parts,
+  changed files and manager summaries; 3–13 remain roadmap. Animations explain
+  connections and do not run commands or contact the real app. Old rejected
+  showtime-docker-flow.html removed at request; do not recreate it.
+- Browser checks passed for all phases/controls, desktop/mobile widths,
+  keyboard and reduced motion, without external requests/JavaScript errors.
+  Phase-boundary PDF regeneration accompanies these notes.
 
-Record the current phase/day, branch/commit/PR, prepared versus executed
-work, evidence, blockers, running resources, cleanup and exact next action.
-Keep detailed commands/errors in JOURNAL.md and this handoff concise enough
-to resume without chat history. Verify disagreements before repeating work;
-never infer cloud deployment from files or include secret values in notes.
+## Exact next action
+
+1. Read current git status and PR #3 details/checks. Finish any outstanding
+   documentation/PR readiness work only if the current state requires it.
+   No repeat setup, SQL recovery, seed, booking or persistence test is needed
+   without a new failure. Do not infer demonstrated understanding from done.
+2. Learner reviews/merges PR #3 in GitHub after checks pass; assistant does
+   not merge without delegation. Verify merge, sync main, then create one
+   Phase 3 branch. Do not start Phase 3 implementation on the Phase 2 branch.
+3. Give a short Phase 3 brief: current local stack works; next add automatic
+   PR build/tests so changes are checked before merge. Inspect existing tests
+   before proposing CI. Preserve booking/auth/concurrency/security checks.
+
+## Teaching, privacy and resource continuity
+
+- Use an overall phase brief: current setup, change, reason and visible result.
+  Prefer Docker Desktop/GitHub UI where clearer. Group related actions;
+  defer flag-level detail. Give a short manager-ready summary at phase end.
+- Use everyday Bengali-English, more English words; avoid formal translations.
+  Explain one connection at a time. Deferred Phase 0/1 lessons remain open.
+- Keep concise Markdown checkpoints at milestones/pauses. Update the HTML
+  at phase completion or explicit request; batch PDF then or at wrap-up.
+- Preserve Phase 1 containers/network/volume and the new Phase 2 fixture.
+  Vercel/Render stay live until verified Phase 13 cutover. No cleanup here.
+- GCP organization/project/billing and corrected CLI defaults asia-south1 /
+  asia-south1-a are learner-confirmed historical setup, not a live inventory.
+  Do not request identifiers/emails/raw configuration or inspect cloud secrets.
+- Monthly INR 10,000 alerts-only budget and 25/50/75/100% thresholds are
+  learner-confirmed. Credit exclusion was instructed, not independently
+  checked. Alerts are not a cap. Historical calculator gross USD 122.78 and
+  conditional GKE-credit base USD 44.96 are estimates, not spending permission.
+  Recheck actual design/prices/eligibility before provisioning. Trial screenshot
+  showed expiry 5 March 2027; no current balance claim. Disk-type lesson is due
+  in Phase 5 before a real VM. No cloud VM/SQL/cluster creation is claimed here.
+
+At each pause record evidence, branch/PR, blockers, running resources and
+exact next action. Separate prepared files, learner reports and observed results.

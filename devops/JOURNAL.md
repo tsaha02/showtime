@@ -54,8 +54,8 @@ strings with passwords). Write `<redacted>` instead.
 | Phase | Topic | Status | Date done | PR |
 |---|---|---|---|---|
 | 0 | Tools, Linux/networking, cost controls, Git workflow | Setup/Git done; learning deferred | | [#1](https://github.com/tsaha02/showtime/pull/1) (merged) |
-| 1 | Docker | PR pending; learning deferred | | |
-| 2 | Docker Compose | Not started | | |
+| 1 | Docker | Implementation merged; learning deferred | | [#2](https://github.com/tsaha02/showtime/pull/2) (merged) |
+| 2 | Docker Compose | Local runtime checked; PR review pending | 2026-12-09 (runtime) | [#3](https://github.com/tsaha02/showtime/pull/3) (open) |
 | 3 | CI + race/auth/booking tests | Not started | | |
 | 4 | GCP foundations + Artifact Registry | Not started | | |
 | 5 | VM + Nginx + HTTPS | Not started | | |
@@ -888,3 +888,269 @@ push with upstream and one PR to main. Body: /private/tmp/showtime-phase1-pr.md.
 None executed yet. Verify results and required checks before any later merge.
 Status: PR pending; learning deferred. Preserve containers, private settings
 and DB volume. Resume lessons when requested.
+
+
+## 2026-12-09: Phase 1 PR merged and local main synchronized
+
+**Independent GitHub evidence:** PR #2 is MERGED from devops/phase-1-docker
+into main, head aae1710021bdc7f8707b9ee94c29bb2641860955, merge commit
+d4a456bdc7ae3c7b3ed4ca6354b8bf732454fa3d. Merge time 2026-12-08 20:15:05 UTC
+is 9 December IST. All three checks passed on that head: Vercel customer
+frontend, Vercel admin and Vercel Preview Comments. These are preview
+checks, not an automated Docker/integration test suite. No private local
+settings appear in the PR file list.
+
+**Independent local evidence after learner sync:** git status showed
+main...origin/main with no changed files; latest commit d4a456b matches
+GitHub's merge commit. Phase 1 implementation/Git workflow is merged.
+Remaining Dockerfile learning is deferred at the learner's explicit request;
+full learning acceptance is not claimed. Runtime checks remain learner
+reports; no new container/cloud inventory, migrations or seeds were run.
+
+**Documentation maintenance:** updated tracker, README and handoff and
+regenerated the companion PDF after the clean-main check. These checkpoint
+changes are local/uncommitted; carry them onto the upcoming Phase 2 branch.
+Do not commit them directly to main or create a second Phase 1 PR.
+
+**Next learner actions:** git switch -c devops/phase-2-compose, then docker
+compose version. Neither has been executed or confirmed yet. Phase 2 is
+Not started, with twelve implementation phases remaining plus deferred
+lessons. Inspect migrations and plan isolated Compose data/settings before
+writing stack/gateway configuration. Preserve Phase 1 containers/private
+settings/data and Vercel/Render. Phase 2 acceptance still requires working
+booking and live updates across two browser tabs, beyond health checks.
+
+## 2026-12-09: Concept-first teaching and replacement interactive guide
+
+**Learner feedback and scope:** learner reported following commands without
+an overall understanding and needs a short, manager-explainable system flow.
+Accepted the proposed phase overview, recurring customer/seat journey,
+GUI-friendly actions, grouped milestones and concise presentation summaries.
+Explicitly requested a new interactive, animated standalone HTML guide for
+Phase 0 onward, deletion of the rejected earlier guide, and updates at phase
+completion rather than after commands. Remaining deep lessons stay deferred;
+no understanding/mastery is inferred from runtime acknowledgements.
+
+**Prepared:** devops/visualizations/showtime-devops-map.html is a self-contained
+offline guide with clickable Phase 0/1 components, finite play/pause and
+next/previous request animations, customer/admin variants, website/health/
+unauthenticated API examples and a clearly labelled conceptual seat-hold
+example. Includes image/container/Compose comparison, actual changed files,
+manager-ready summaries and planned Phase 2–13 outcomes. The guide makes no
+live app requests, runs no commands and stores only view preferences locally.
+Booking/tables/auth remain unverified. Removed showtime-docker-flow.html as
+requested; older journal mentions remain historical. Added maintenance notes
+in visualizations/README.md and updated AGENTS.md/README/CONTINUE.md.
+
+**Verification:** JavaScript syntax and diff whitespace checks passed.
+Local Playwright/Chrome checks covered all 14 phases, view tabs, component
+selection, four scenarios, step boundaries, play/pause, admin switching,
+keyboard activation and reduced-motion behavior. Widths 1440, 1024, 768, 390
+and 320 were checked; an initial mobile overflow was found and fixed.
+Desktop flow, concept/setup screens and mobile rendering were visually
+reviewed. No JavaScript errors or external HTTP requests occurred. These
+are guide UI tests, not app/container/cloud tests. Learner review is next.
+
+**Current repo:** phase-2-compose branch independently verified at base
+d4a456b; Compose version not yet reported. No Compose/gateway implementation
+is prepared. Guide/docs edits and removal are local/uncommitted. PDF remains
+the prior merge checkpoint; per the newly accepted batching cadence, fold
+these notes into it at the next phase boundary/session wrap-up or explicit
+request, rather than rebuilding after each small change. Next: learner opens
+and reviews the replacement guide; then concept-first Phase 2 preparation.
+
+## 2026-12-09: Guide accepted; use spoken Bengali and more English
+
+Learner accepted the replacement guide and requested everyday spoken Bengali
+with more English instead of formal Bengali words. Updated guide wording,
+labels and accessible descriptions (for example Related files and check),
+plus AGENTS.md, handoff and guide maintenance notes. Flow/control behavior
+is unchanged. JavaScript syntax, diff checks and existing local browser
+interaction/responsive checks passed; the updated concept screen was visually
+reviewed. No app/container/cloud commands were run. PDF update remains batched.
+Next: concept-first Phase 2 preparation; Compose version is still unconfirmed.
+Do not require another guide approval or treat acceptance as topic mastery.
+
+
+## 2026-12-09: Phase 2 Compose files prepared; local settings validation next
+
+**Learner result:** Compose version 5.8.1 reported. Existing phase-2-compose
+branch already verified; no repeat setup needed. Accepted concept-first,
+casual Bengali/English teaching and the replacement guide.
+
+**Prepared files:** docker-compose.yml defines isolated showtime-phase2
+project/network/Postgres+Redis volumes, healthy dependencies, one-off migrate
+job, compiled API, web/admin and a single loopback-port-80 gateway. A tools
+profile adds explicit demo seed only. Added gateway.conf routing localhost
+and admin.localhost by host, API/socket paths directly to API with upgrade
+support. Added API tooling build target; final non-root runtime remains.
+
+prepare-phase2-env.cjs prepares four ignored owner-only files with generated
+separate admin/app/demo credentials, preserves complete existing settings,
+refuses partial state and prints no values. Public init-phase2-postgres.sh
+creates the limited lab role on empty PG storage; TCP health avoids init's
+temporary socket-only server. migrate deploy applies checked-in history,
+not reset/db push. seed-phase2.cjs guards the dedicated DB/marker/passwords,
+uses a transaction/advisory lock, creates two demo accounts/movie/screen/18
+seats/seven future shows, never deletes data, refuses nonempty unrelated app
+data and preserves an existing fixture. Existing seed.ts was deliberately
+not used because it deletes app records and fetches external movie data.
+Added PHASE-2.md with the flow, intended commands and acceptance checks.
+
+**Local-only settings:** compiled API uses NODE_ENV=development for local
+HTTP Lax/non-Secure cookies; production image default remains unchanged.
+No third-party payment/email keys; later booking uses the mock payment path.
+Phase 1 containers/network/volume and Render/GCP data are not targets.
+
+**Assistant checks:** JS and shell syntax, diff checks and js-yaml parsing
+passed; confirmed migration gate, opt-in seed and single published service.
+Bundled Python lacked yaml; used existing js-yaml instead. Helper tests ran
+only in an isolated temporary directory: mode 600, no overwrite, partial
+state refusal; test directory removed. Seed target/password guards rejected
+invalid cases in a VM mock before any DB client construction. No real local
+settings read/generated, Docker command, migration or seed was run by the
+assistant. Real migration application/fixture/runtime behavior remains untested.
+
+**Exact next learner action:** run prepare-phase2-env.cjs then docker compose
+config --quiet. After success, build/up and inspect job/container status,
+then explicit demo seed and browser booking/live-update/persistence checks.
+Files are prepared, not deployed; Phase 2 stays In progress. HTML/PDF updates
+remain batched at the agreed boundary. Official references consulted:
+https://docs.docker.com/compose/how-tos/startup-order/ and Prisma migrate
+workflow docs; repo uses Prisma 5, so no v7 config/API upgrade was introduced.
+
+## 2026-12-09: Phase 2 startup stopped at PostgreSQL exit 126
+
+Learner reported private-settings/config step done, then supplied compose
+ps -a after build/up: postgres Exited (126), redis healthy; migrate, API,
+web, admin and gateway Created. Images are listed, but no full build log,
+migration or app startup success is claimed. Dependencies correctly prevent
+the app from proceeding while PostgreSQL is unavailable.
+
+Public init script is mode 644 with valid bash syntax. Official PostgreSQL
+entrypoint sources non-executable .sh files; mode alone does not explain
+this failure. Need the specific startup error from PostgreSQL container logs
+before changing implementation. No Docker commands were run by the assistant,
+no permissions changed and no settings/data/volumes were removed. Next learner
+action: Docker Desktop showtime-phase2 postgres container Logs, report only
+relevant error line with any private values redacted. Phase 2 remains open.
+
+
+## 2026-12-09: Permission error identified; SQL init and non-destructive recovery prepared
+
+Screenshot shows PostgreSQL 16.16 on aarch64 initializing PGDATA, starting
+its temporary socket server and CREATE DATABASE, then entrypoint trying
+running /docker-entrypoint-initdb.d/01-app-role.sh and failing /bin/bash:
+bad interpreter: Permission denied. It does not establish the underlying
+host/filesystem security cause; it confirms executable script startup failed.
+Role initialization did not complete; restart alone skips init on existing
+PGDATA. No data loss or successful migration is inferred.
+
+Replaced public .sh with init-phase2-postgres.sql and updated the read-only
+Compose mount. psql getenv reads APP_DB_PASSWORD without printing it. SQL
+guards target DB/admin and minimum password length, serializes setup,
+creates the app role only if missing, preserves existing password, enforces
+limited role flags and assigns only the lab DB owner in a transaction.
+No delete/reset/credential rotation. YAML/mount and diff checks passed;
+PostgreSQL 16 documentation confirms getenv/gset/if support. SQL has not
+been executed/validated against a running database by the assistant.
+
+Prepared learner recovery: up -d --wait postgres, then explicit psql -X -f
+of the new init SQL against showtime_phase2. Expect healthy and COMMIT;
+then resume up -d and verify migrate exit 0. Updated PHASE-2.md and handoff.
+No Docker commands, SQL or private settings reads were run by assistant.
+Runtime recovery remains pending. No HTML/PDF update for this command-level fix.
+
+
+## 2026-12-09: Phase 2 stack starts after recovery; demo data next
+
+Learner supplied up/ps output: postgres/redis/API healthy, migration Exited
+(0), web/admin running and gateway running with health starting. Gateway
+publishes only 127.0.0.1:80. This confirms the migration job completed and
+startup gate passed after recovery; it does not verify app booking/auth or
+claim gateway health has passed. No new assistant Docker/SQL execution.
+
+Next learner command: docker compose --profile tools run --rm seed.
+Reviewed dedicated-target/empty-data guards and opt-in job configuration;
+no source change to the seed was needed. Seed not yet run/confirmed. Then
+verify website/admin routing, private demo logins, two-session holds/live
+updates, mock booking and persistence. No HTML/PDF regeneration for this
+individual runtime milestone; Phase 2 acceptance remains pending.
+
+## 2026-12-09: Guest booking and live booked-seat update observed
+
+Learner reported demo seed, customer/admin login/data display, and two-session
+hold/release checks working. Then explicitly delegated the booking check to
+the assistant. No logged-in session was available in the accessible browser;
+learner chose guest booking rather than sharing private demo credentials.
+
+Using native Chrome UI, assistant opened the demo movie/show for 10 December
+2026 at 18:00, with an independent normal and Incognito session. In Incognito,
+selected A1, entered fictional guest data, verified the screen explicitly
+said mocked checkout and failure simulation was off, and confirmed one test
+booking. Accessibility UI showed Booking confirmed, reference SHOW-M8QAR6,
+A1 (SILVER), total 150 INR. No real payment or email delivery is claimed.
+After closing only the assistant-created Incognito session, the already-open
+normal seat map showed A1 Already booked and disabled without manual reload.
+This directly observes booking confirmation and a cross-session seat update.
+
+Browser connector was unavailable; native UI was used. Some native actions
+and screenshots lagged the accessibility state; fresh reads/keyboard focus
+were used, without injecting scripts, reading browser secrets or private
+settings. Find Booking action was interrupted; learner then explicitly said
+no further check was needed and confirmed it worked. Record lookup as
+learner-confirmed, not assistant-verified. My Bookings was not tested because
+this was guest checkout. No private credential files were read.
+
+Stopped browser actions as requested. Restart/recreation persistence and
+remaining idempotency/recovery checks, Phase 2 map/PDF boundary update and
+Git/PR remain. No stack restart or data deletion was performed; Phase 2 is
+not marked complete. Current booking is test data in the dedicated local DB.
+
+## 2026-12-09: Phase 2 runtime checkpoint, guide update and PR #3
+
+**Learner confirmation:** restart persistence checked; requested guide and
+PR update. This authorizes assistant Git/PR work for this phase. Exact restart
+commands/logs were not supplied; record persistence as learner-confirmed,
+not independently proven container recreation or backup restoration.
+Find Booking remains learner-confirmed; no further lookup testing was done.
+
+**Assistant verification:** docker compose config --quiet passed. Fresh
+compose ps -a showed gateway/API/Postgres/Redis healthy, web/admin running
+and migrate Exited (0). Gateway, web and admin nginx -t passed. Repeated
+docker compose --profile tools run --rm seed: migration completed again and
+seed reported existing data kept unchanged. Before/after counts were users 2,
+movies 1, shows 7, bookings 1 and booked-seat records 1. Count output contained
+no personal records or credentials. No reset, data deletion or secret reads.
+
+**Phase 2 acceptance:** local startup, migrations, routing, demo data, guest
+mock booking and cross-session live booked-seat update checked. Login and
+hold/release are learner-confirmed; guest checkout did not test My Bookings.
+Phase 0/1 deferred lessons remain deferred; no topic mastery, real payment,
+email delivery, automated full test suite or cloud deployment is claimed.
+
+**Guide/docs:** replaced the rejected old HTML with the standalone offline
+map. Phase 2 now has its actual gateway, migration/startup dependency flow,
+API/Redis/Postgres/volume connections, booking/restart examples, changed files
+and manager summary. Phase 0/1 remain historical snapshots, 3–13 planned.
+Guide tests passed: all 14 phases, tabs, node details, Phase 0–2 scenarios,
+step boundaries, play/pause, customer/admin switching, keyboard activation,
+reduced motion and widths 1440/1024/768/390/320; no JavaScript errors or
+external requests. Desktop/mobile visuals reviewed. Updated PHASE-2.md,
+README and handoff; PDF regenerated at this agreed boundary. Teaching
+preferences and the update cadence are preserved in AGENTS.md.
+
+**Git:** implementation/map commit 2153ca2 pushed on devops/phase-2-compose.
+Opened [PR #3](https://github.com/tsaha02/showtime/pull/3) against main as a
+draft while finishing checkpoint/PDF notes; review readiness and checks must
+be read from GitHub rather than inferred from this historical entry. Private
+devops/local files remain ignored and absent from the commit. Main matched
+the branch base d4a456b before the first Phase 2 commit. No merge performed.
+
+**Resume:** review PR #3 and its checks, then learner merges through GitHub.
+After verified merge, sync main and create one separate Phase 3 branch for
+CI/build/auth/booking/concurrency checks. Do not repeat setup, recovery, seed,
+booking or persistence merely to manufacture progress. Keep local test data
+and Vercel/Render running; do not delete Phase 1 resources. No live cloud
+inventory or cost check was performed in this session. Time spent was not
+measured; do not infer an elapsed day number from the six-hour schedule.

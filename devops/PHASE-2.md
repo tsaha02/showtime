@@ -1,7 +1,8 @@
 # Phase 2: one local stack with Compose
 
 Current status, 9 December 2026: local runtime acceptance checked; Phase 2
-PR review is next. Compose 5.8.1 is learner-reported. Keep the existing
+[PR #3](https://github.com/tsaha02/showtime/pull/3) review is next.
+Compose 5.8.1 is learner-reported. Keep the existing
 phase-2-compose branch; the commands below document the workflow, not a
 request to repeat the completed setup.
 

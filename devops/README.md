@@ -8,6 +8,18 @@ Revision 1.3 — 8 December 2026. The Markdown plan is the source of truth;
 [the PDF guide](ShowTime-DevOps-Learning-Plan.pdf) is generated from it.
 All phases are planned until completion evidence is recorded in the journal.
 
+**Interactive overview:** open
+[the offline DevOps map](visualizations/showtime-devops-map.html) in a browser.
+It connects Phase 0–2 work to concrete examples, explains image/container/
+Compose, lists changed files and provides short manager-ready summaries.
+Phase 2 includes the actual gateway/startup flow and checked guest booking.
+Phases 3–13 remain a planned roadmap until implemented and checked.
+Update this map at phase completion, not after individual commands.
+Use an overall phase brief and GUI actions where helpful; defer command
+internals unless needed. Keep concise Markdown notes during work and batch
+PDF regeneration at phase completion/session wrap-up. The PDF may lag the
+latest small checkpoint until that boundary.
+
 - **This file** is the plan: what we'll do, in order, and why.
 - **[JOURNAL.md](JOURNAL.md)** is your record: what you actually did,
   the commands you ran, what broke, and how you fixed it. Write in it
@@ -41,7 +53,8 @@ Decisions already made:
                  └── Render Redis    (seat locks + Socket.io pub/sub)
 ```
 
-Everything is click-configured in two dashboards. There are no
+This is the starting baseline before the learning track. Everything was
+click-configured in two dashboards. There were no
 Dockerfiles or automatic pull-request checks. A manual API race-test
 script exists, but it is not yet a CI gate. There is no
 infrastructure-as-code. If either account disappeared, rebuilding would
@@ -435,10 +448,13 @@ laptop, in CI, and in the cloud.
 **Done when:** `docker run` starts each image, the API answers
 `/health`, and you can explain every line of each Dockerfile.
 
-**Checkpoint, 9 December:** implementation and local runtime checks are
-learner-reported; phase commit/PR is next. The learner explicitly deferred
-remaining Dockerfile explanations to proceed with Git. Keep full learning
-acceptance open and revisit those lessons later, without blocking this PR.
+**Checkpoint, 9 December:** implementation merged in PR #2 (merge commit
+d4a456b); all three Vercel/preview checks passed on head aae1710. Local main
+is synced and was clean before the subsequent documentation update.
+Runtime checks are learner-reported. Remaining Dockerfile explanations
+are explicitly deferred; full learning acceptance stays open. Phase 2
+runtime work is now checked on its separate branch and PR #3. Do not
+repeat Phase 1 work or PR.
 
 **Interview check:** Why multi-stage? Why not run as root? What's the
 difference between `CMD` and `ENTRYPOINT`? Why do layer order and
@@ -469,6 +485,17 @@ front of them, mirroring the production layout.
 
 **What we'll build:** `docker-compose.yml` and
 `devops/nginx/gateway.conf`.
+
+**Runtime checkpoint, 9 December:** local runtime acceptance checked;
+[PR #3](https://github.com/tsaha02/showtime/pull/3) is open for review.
+Assistant checked gateway/API/Postgres/Redis health, migration exit 0 and all
+three Nginx configurations, directly observed a guest mock booking and live
+booked-seat update in another session, and repeated the seed without changing
+fixture/booking counts. Learner confirmed login, hold/release, Find Booking
+and restart persistence; exact restart commands were not supplied. Recreation
+and backup restore are not claimed. See [PHASE-2.md](PHASE-2.md) for workflow
+and evidence limits. Guide/PDF updated at this phase boundary; learning
+acceptance is separate from successful runtime checks.
 
 **Done when:** you can book a seat end-to-end at `http://localhost`,
 with live seat updates working across two browser tabs.

@@ -32,7 +32,7 @@
 <main class="main" id="main">
   <div class="topline"><span class="eyebrow">THE JOURNEY, CONNECTED</span><span class="offline">Offline guide · কোনো live system control করে না</span></div>
   <header class="hero"><h1>কী বানালাম,<br>কীভাবে একসাথে কাজ করে।</h1><p>Phase বেছে নাও। Diagram-এর অংশে click করো। “পরের ধাপ” দিয়ে একটা request-এর পথ অনুসরণ করো—কোনো command চালাতে হবে না।</p></header>
-  <div class="statusbar"><span class="pill">Phase 0 · setup / PR #1 merged</span><span class="pill">Phase 1 · implementation / PR #2 merged</span><span class="pill pending">Phase 2 · booking + live update checked</span></div>
+  <div class="statusbar"><span class="pill">Phase 0 · setup / PR #1 merged</span><span class="pill">Phase 1 · implementation / PR #2 merged</span><span class="pill pending">Phase 2 · booking checked / PR #3 open</span></div>
   <section aria-labelledby="phase-title">
     <div class="phase-head"><div><div class="eyebrow" id="phase-kicker"></div><h2 id="phase-title"></h2><p id="phase-goal"></p></div><span class="tag" id="phase-tag"></span></div>
     <nav class="tabs" id="tabs" aria-label="Guide view"></nav>
@@ -52,7 +52,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phases = [
  {name:'Setup ও Git',status:'Setup merged · learning বাকি',goal:'কাজ শুরু করার tools, safe cloud project setup আর GitHub-এ changes রাখার workflow ready করেছি।',outcome:'PR #1 merged',target:'Tools ready, project/billing/budget setup এবং branch → PR → main workflow। Lessons এখনও deferred।'},
  {name:'Docker-এ ShowTime',status:'Implementation merged · learning বাকি',goal:'API ও দুটো website চালানোর packages বানিয়েছি; local containers-এর মধ্যে connections পরীক্ষা করেছি।',outcome:'PR #2 merged',target:'তিনটা app-এর images ও local runtime checks। Full Dockerfile understanding এখনও বাকি।'},
- {name:'Docker Compose',status:'Runtime checks done · PR প্রস্তুত',outcome:'Local booking checked',goal:'একটা Compose file দিয়ে stack চালিয়েছি; gateway, migration ও demo data দিয়ে local booking check করেছি।',target:'এক command-এ stack শুরু; migration সফল; দুই browser tab-এ live seat updates ও booking কাজ করবে।',parts:['Compose file','Database + migration','API + websites','একটা gateway'],files:['docker-compose.yml','devops/nginx/gateway.conf']},
+ {name:'Docker Compose',status:'Runtime checked · PR #3 review বাকি',outcome:'Local booking checked',goal:'একটা Compose file দিয়ে stack চালিয়েছি; gateway, migration ও demo data দিয়ে local booking check করেছি।',target:'এক command-এ stack শুরু; migration সফল; দুই browser tab-এ live seat updates ও booking কাজ করবে।',parts:['Compose file','Database + migration','API + websites','একটা gateway'],files:['docker-compose.yml','devops/nginx/gateway.conf']},
  {name:'CI / GitHub Actions',goal:'প্রতি PR-এ automatic checks চালিয়ে broken changes আগে ধরা।',target:'Build, দরকারি tests ও booking/auth/concurrency checks pass; required checks ছাড়া merge বন্ধ।',parts:['Pull request','Build + tests','Result','Merge gate']},
  {name:'GCP foundations',goal:'Cloud-এ permissions, API access ও Docker image রাখার private জায়গা ready করা।',target:'সীমিত permissions-এ Artifact Registry-তে image push/pull এবং keyless CI access check।',parts:['IAM','Artifact Registry','CI identity','Push / pull']},
  {name:'VM deployment',goal:'প্রথমে একটা cloud computer-এ ShowTime চালিয়ে domain ও HTTPS যুক্ত করা।',target:'real HTTPS request ও recovery check; খরচ ও cleanup check।',parts:['VM','Containers','Domain + HTTPS','Recovery']},
