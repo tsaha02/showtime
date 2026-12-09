@@ -26,8 +26,11 @@ When asked to start or continue the DevOps learning/migration track:
 7. Use one branch/PR per implementation phase. Keep Vercel/Render running
    until the verified cutover. Follow the plan's data-isolation, migration,
    cost-control, and recovery requirements.
-8. If the plan or journal changes, regenerate the companion PDF with
-   `node devops/scripts/build-guide.cjs` and visually review its pages.
+8. Batch documentation so it does not interrupt learning. Keep concise
+   Markdown checkpoints at meaningful milestones and session pauses.
+   Regenerate the companion PDF with `node devops/scripts/build-guide.cjs`
+   at phase completion or a session wrap-up, or when explicitly requested,
+   and visually review its pages. Do not rebuild it after every command.
 
 9. Respect the learner's privacy preference: do not request project IDs,
    billing account IDs, account emails, tokens, or raw configuration output.
@@ -35,11 +38,40 @@ When asked to start or continue the DevOps learning/migration track:
    success/failure confirmations. Do not inspect local cloud credentials
    or account configuration to recover identifiers the learner withheld.
 
+10. Maintain the offline interactive guide at
+   `devops/visualizations/showtime-devops-map.html`. Update it when a phase
+   completes (or the learner explicitly requests a revision), not per
+   command. Show actual work, changed files, connections, practical examples
+   and presentation summaries. Distinguish reported/verified work from
+   simulations, deferred learning and future plans. Preserve the phase 0–13
+   roadmap. The rejected showtime-docker-flow.html was removed; do not
+   recreate it. Keep the guide self-contained and usable offline.
+
+
 ## Teaching method (learner preference)
 
+- On 9 December the learner reported that command-by-command execution
+  had not built an overall understanding. Prioritize a phase-level mental
+  model and the ability to explain the work to their manager. Before each
+  phase, briefly cover current setup, intended change, reason and observable
+  outcome. Reuse one customer visiting ShowTime/booking a seat as the running
+  example. Explain connections before command syntax; keep deeper lessons
+  deferred unless requested. Preserve practical completion/security/recovery
+  checks and the six-hour pace; do not promise mastery in 14 days.
+- Prefer Docker Desktop and GitHub UI for actions where they make the
+  work easier to understand (inspection, logs, start/stop, PR review/merge).
+  Use files/CLI where repeatability or troubleshooting makes them useful;
+  explain the action's purpose without a flag-by-flag lecture. Group related
+  actions into meaningful milestones instead of making every command a new
+  teaching turn. After a phase, give a short truthful manager-ready summary.
 - Discuss and explain in a natural Bengali-English mix, as requested by
   the learner. Keep technical names in English and explain their meaning
   in simple Bengali; use another language when the learner requests it.
+- Use everyday spoken Bengali with more English words, matching the
+  learner's speech. Avoid formal/literary Bengali in chat and guide text:
+  prefer "Related files", "check", "change", "connection" and "summary"
+  over harder Bengali equivalents. Explain for understanding rather than
+  translation purity; keep the tone conversational.
 - On 8 December the learner explicitly deferred exercises and explanations
   for now to proceed with Git. Honor that choice: do not request exercise
   results or a recap as a prerequisite to saving progress. Record deferred
@@ -58,8 +90,8 @@ When asked to start or continue the DevOps learning/migration track:
 - Prefer short explanations and a small worked example or diagram. Increase
   detail when asked; do not replace clarity with a long technical answer.
 - Before a command, explain what it does and what success should look like.
-  Start with one command or a small related pair, then interpret the result
-  together before moving on. Avoid large command batches for new concepts.
+  When teaching unfamiliar command syntax, use a small related group;
+  otherwise group actions by their practical goal and interpret the outcome. Avoid large command batches for new concepts.
 - If the learner is unsure, re-explain using a different example and work
   through the answer. Do not simply repeat a quiz or add more terminology.
   Use occasional gentle checks; do not turn every reply into an exam.
