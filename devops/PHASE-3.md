@@ -7,8 +7,9 @@ Initial image scans failed; fresh local remediation/regression/image checks
 now pass. Draft PR #4's first run failed on the intended TS2322 probe.
 Probe removal pushed as 82f39a6; corrected run 48296988821 passed all three
 CI jobs and three Vercel/preview checks. Main protection/constraint demo next.
-Main protection is now verified active. Constraint demo workflow flag prepared
-locally; its failing run and merge-blocking proof have not occurred yet.
+Main protection is verified active. Constraint demo 114d16a failed on the
+intended two-commit assertion in run 48299550764. Ready-state merge blocking
+is now verified; temporary workflow flag removed locally, corrected green pending.
 PR #3 is merged;
 main was synced at 392b536 before creating this branch.
 [Phase 3 draft PR #4](https://github.com/tsaha02/showtime/pull/4) is open.
@@ -173,12 +174,15 @@ Type-error red -> corrected green is now verified on GitHub, not only locally.
    Draft PR #4 is now open and first failure observed. Do not recreate it.
 3. Correction commit/push/full CI pass is complete. Keep this single PR and
    move to main protection setup below; do not repeat the successful run.
-4. Main protection is verified. SHOWTIME_CI_BREAK_CONSTRAINT: '1' is now
-   added locally to the behaviour run step environment. Commit/push it and
-   progress notes on PR #4. The DB-race helper, only after container/URL/DB-marker
-   checks, drops the disposable unique seat index. Two commits must make its
-   assertion fail. No production schema/migration/Phase 2 data changes. Remove
-   the temporary workflow setting and push again to prove full green.
+4. Main protection and negative run are verified. Workflow flag was pushed
+   in 114d16a. The guarded helper removed the disposable unique index, then
+   the assertion saw committed/committed instead of committed/rejected and
+   failed. Artifact: demo true, test exit 1/cleanup 0, all seven inputs match.
+   Quality passed, images skipped. No production schema/migration/data changes.
+   PR now has isDraft false, conflict-free MERGEABLE, mergeStateStatus BLOCKED
+   under strict/admin-enforced required checks. Ready-state blocking proof
+   is complete. Temporary workflow env/comment removed locally; learner
+   commits/pushes the correction next. Corrected CI has not run yet.
 5. With protection/blocking and corrected green verified, finish the guide/
    PDF/PR notes and wait for the final head's checks before learner merge.
    Repo metadata initially showed public/ADMIN, no rulesets and main unprotected;
@@ -187,8 +191,8 @@ Type-error red -> corrected green is now verified on GitHub, not only locally.
 The constraint demo is default-off in devops/compose/ci.yml. Behaviour summaries
 record whether it was enabled. Only static guard/order/syntax checks have run
 for these newly prepared demo hooks; the green baseline predates them. Actual
-type-error red/green proof is complete; constraint red/green proof and
-required-check blocking under an actual failed run remain open.
+type-error red/green, constraint red proof and ready-state merge blocking are
+complete. Constraint correction is prepared; corrected CI green still needed.
 
 ### Main protection setup (learner uses GitHub UI)
 
@@ -219,6 +223,10 @@ it ready while red and inspect merge-blocking status under the active rule.
 Then remove the demonstration setting, reach green, update final guide/docs
 and wait for that final head's checks before learner merge. This proves the
 required gate instead of relying only on draft status to prevent merging.
+Ready-state verification completed: PR #4 isDraft false at 114d16a,
+mergeable MERGEABLE but mergeStateStatus BLOCKED while behaviour is failed.
+All three required contexts, strict mode and admin enforcement remain active.
+No merge attempt or bypass was needed to inspect the blocked state.
 The settings follow [GitHub branch protection documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule).
 
 Keep deferred Phase 0/1 lessons open, Phase 2 fixture intact and Vercel/Render

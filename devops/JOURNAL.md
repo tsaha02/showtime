@@ -1512,3 +1512,41 @@ push. After confirming the intended CI failure, learner marks the PR ready
 while red; inspect required-check merge blocking. Then remove temporary env,
 push fix, require full green and complete final guide/PDF/PR updates. No real
 data/schema/migration, cloud, credential or deployment change was performed.
+
+## 2026-12-09: Constraint failure confirmed on CI; ready-state blocking next
+
+Learner pushed 114d16a. Read PR #4/run 48299550764: quality SUCCESS,
+behaviour FAILURE, images SKIPPED; three Vercel/preview checks passed.
+Failed log explicitly shows disposable unique index removed, then the race
+assertion got committed/committed rather than committed/rejected. This is the
+intended business-rule failure, not setup/network trouble. Artifact confirms
+demo true, test exit 1, cleanup exit 0, not interrupted, seven input hashes
+match. Run: https://github.com/tsaha02/showtime/actions/runs/48299550764
+
+Current PR isDraft true, mergeStateStatus BLOCKED under verified protection.
+To demonstrate required-check blocking on a ready PR, next learner action is
+Ready for review on PR #4 without merging. Verify ready/head/failing checks/
+BLOCKED, then remove the temporary workflow env and push correction. Do not
+remove it prematurely or repeat the negative run. No fix/merge/settings change
+or runtime command executed by assistant. Updated Markdown checkpoint only;
+final map/PDF/PR update follows corrected green. Phase 2/data untouched.
+
+## 2026-12-09: Ready-state merge gate proven; demo correction prepared
+
+After learner selected Ready for review, read GitHub PR #4: OPEN, isDraft
+false, head 114d16a, mergeable MERGEABLE (no content conflict), mergeStateStatus
+BLOCKED. Required behaviour check remains failed; quality succeeded, image job
+skipped. Re-read main protection: three GitHub Actions contexts, strict true,
+enforce_admins true, approval count 0. This verifies the gate blocks the ready
+PR on the actual failed check; no merge attempt/bypass or settings change.
+
+Removed only temporary env/comment from the workflow behaviour run step.
+Guarded demo helper remains default-off; next disposable database applies
+normal migrations/index. No app schema, production data or existing local
+fixture change. Static YAML confirms no active workflow break flag and Compose
+default remains 0. Correction is local/uncommitted; no corrected run claimed.
+
+Exact next learner commands: git add -u; commit correction/notes; git push.
+Verify all three CI jobs on new head with normal-mode behaviour result and
+scan reports. Then finish phase HTML/PDF/PR documentation and final head
+checks before learner merge. Keep the single PR #4; no repeat probes/setup.

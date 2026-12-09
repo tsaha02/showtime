@@ -517,8 +517,9 @@ findings; the new baseline now passes behaviour/cleanup and all three runtime
 scans with 0 HIGH/0 CRITICAL. Dependabot is prepared. Draft PR #4's first CI
 run caught the intended type error (TS2322); correction 82f39a6 passed all
 three CI jobs on GitHub. Main protection is now verified with strict required
-checks/admin enforcement. Constraint failure/fix and actual merge-block proof
-remain pending; keep this PR open for the rest of the phase.
+checks/admin enforcement. Constraint demo 114d16a produced the intended failed
+booking race, and ready PR merge blocking is verified. Demo flag removal is
+prepared; corrected full green and final guide/PR update remain pending.
 See [PHASE-3.md](PHASE-3.md) for the exact install/validation next action.
 
 **Concepts**

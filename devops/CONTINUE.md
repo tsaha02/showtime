@@ -42,8 +42,12 @@ private settings, tokens or credentials in a new chat.
   artifact confirms test/cleanup exit 0, demo off, all seven inputs match.
   Learner's main protection independently verified: all three CI checks bound
   to GitHub Actions, strict/up-to-date true, enforce_admins true, PR required
-  with 0 approvals; force pushes/deletions/lock off. Negative test flag is now
-  enabled locally in workflow behaviour step only, not committed/pushed.
+  with 0 approvals; force pushes/deletions/lock off. Negative demo pushed as
+  114d16a; run 48299550764 confirms quality success, intended DB-race failure
+  (two commits), images skipped, demo true/test exit 1/cleanup 0. PR remains
+  ready (isDraft false), same head 114d16a and mergeStateStatus BLOCKED.
+  Strict required checks/admin enforcement rechecked. Blocking proof is done;
+  temporary workflow env/comment now removed locally, correction not pushed.
   Commit 13655c3 pushed on devops/phase-3-ci; remote branch SHA verified.
   PR: https://github.com/tsaha02/showtime/pull/4 (draft). Do not create another.
   See PHASE-3.md. Do not repeat branch creation, merge or main sync.
@@ -97,20 +101,20 @@ private settings, tokens or credentials in a new chat.
 
 ## Exact next action
 
-1. Main protection is verified complete; do not repeat setup. Learner now
-   git add -u, commit and push the prepared constraint demo plus progress
-   notes on the same phase branch/PR #4. Workflow test step temporarily has
-   SHOWTIME_CI_BREAK_CONSTRAINT='1'; no other job/production setting changed.
-2. Inspect actual new CI failure: quality should pass, DB race must fail
-   after dropping only its disposable unique index. Confirm report's demo
-   flag true, nonzero test result and cleanup success. No negative run yet;
-   do not call an unrelated setup error the intended demonstration. No real
-   schema/migration or Phase 2 data changes. Default Compose flag stays off.
-3. After the constraint run actually fails, learner marks PR ready while red
-   and assistant verifies required-check merge blocking; then remove demo
-   setting, push correction and reach full green. Protection now verified
-   active with strict required checks/admin enforcement. No settings changed
-   by assistant. Preserve one Phase 3 PR; do not merge the negative demo.
+1. Learner git add -u, commit and git push the prepared workflow correction
+   and progress notes. Do not repeat Ready for review, protection setup,
+   type probe or negative demo. PR #4 stays the same; remote negative head
+   remains 114d16a until this push. Temporary demo env/comment removed locally.
+2. Inspect the corrected CI head: require all three jobs green, behaviour
+   report demo false/test 0/cleanup 0 and three-image scan pass. No correction
+   run yet; do not claim that the demonstration has returned to green.
+   Negative capability remains guarded/default-off; no real schema/migration
+   or Phase 2 data change. A fresh disposable DB recreates the normal index.
+3. Ready-state blocking proof is verified: isDraft false, conflict-free
+   mergeable true, mergeStateStatus BLOCKED, failed required behaviour check,
+   strict settings/admin enforcement true. After corrected green, finish
+   phase map/PDF/PR notes, commit/push them and await final head checks before
+   learner merge. No settings or merge performed by assistant.
 4. Green baseline evidence: behaviour-runs/2026-12-09T10-45-19-107Z-a0bb0f72
    and image-scans/2026-12-09T10-49-46-056Z-487b41b6 under devops/local/ci/.
    Tests/cleanup exit 0, all inputs matched when reviewed; API/web/admin
