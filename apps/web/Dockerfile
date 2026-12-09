@@ -1,5 +1,5 @@
 # Build from the repository root: the web app also needs packages/shared.
-FROM node:24-bookworm-slim AS build
+FROM node:26-bookworm-slim AS build
 WORKDIR /app
 
 RUN npm install --global npm@11.12.1
