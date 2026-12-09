@@ -514,9 +514,9 @@ generation, lint, typecheck and build. Learner reported all three local checks
 passed. Supplied logs verify the isolated auth/booking/race suite passed with
 tests exit 0 and cleanup. Initial image scan failed on OS/app/installer-package
 findings; the new baseline now passes behaviour/cleanup and all three runtime
-scans with 0 HIGH/0 CRITICAL. Dependabot is prepared. An intentional type-error
-probe is now ready for the first draft PR; actual GitHub red/green proof and
-required-check enforcement remain pending. Do not merge the demo probe.
+scans with 0 HIGH/0 CRITICAL. Dependabot is prepared. Draft PR #4's first CI
+run caught the intended type error (TS2322); probe removal is prepared locally.
+Corrected green CI, constraint-failure proof and required checks remain pending.
 See [PHASE-3.md](PHASE-3.md) for the exact install/validation next action.
 
 **Concepts**

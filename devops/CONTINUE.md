@@ -35,9 +35,11 @@ private settings, tokens or credentials in a new chat.
   Fresh grouped local validation completed: saved behaviour run/cleanup both
   exit 0, all seven input hashes matched; fresh three-image scan reports all
   0 HIGH/0 CRITICAL. These are the green baseline before deliberate demos.
-  Temporary API type-error probe is now present for the first draft PR;
-  local check:ci is expected to fail until it is removed after CI proof.
-  No GitHub run/Phase 3 PR.
+  Draft PR #4 is open; run 48296002453 on 13655c3 failed at intended TS2322.
+  Behaviour/images skipped because quality failed. Type-error red proof is
+  observed; temporary probe is now deleted locally, fix not pushed yet.
+  Commit 13655c3 pushed on devops/phase-3-ci; remote branch SHA verified.
+  PR: https://github.com/tsaha02/showtime/pull/4 (draft). Do not create another.
   See PHASE-3.md. Do not repeat branch creation, merge or main sync.
 - Phases 4–13: not started; Phase 3 still open, plus deferred learning.
 - Learner explicitly delegated guide update and PR work to the assistant
@@ -89,19 +91,12 @@ private settings, tokens or credentials in a new chat.
 
 ## Exact next action
 
-1. Learner prepares the first Phase 3 draft PR. Do not rerun passing baseline
-   checks or remove apps/api/src/ci-typecheck-probe.ts yet: it deliberately
-   assigns text to a number, with isolated static TS2322 confirmed. Observe
-   GitHub's actual Code quality and build failure before removing the probe.
-   Six generated files are now staged for removal from tracking; local
-   copies remain. Staged review confirms 29 intended phase paths, no private
-   devops/local entries, no whitespace errors and no unstaged implementation
-   changes. Source .ts configs stay. Do not repeat git rm --cached or setup.
-   Next: stage this updated handoff/journal, commit/push devops/phase-3-ci,
-   then create a draft PR into main. No commit/push/Phase 3 PR exists yet.
-   Learner runs these Git commands by default.
-2. After commit/push, learner creates a draft PR into main in GitHub. First
-   observe type failure, remove probe and push fix. For constraint proof,
+1. Learner stages tracked changes (git add -u), commits the probe removal
+   and updated progress notes, then git push. PR #4 already exists; do not
+   recreate PR/branch or repeat setup. Actual CI log confirms TS2322 at
+   ci-typecheck-probe.ts:3. File removed locally only; observe the corrected
+   GitHub run before claiming green. No other app runtime change here.
+2. Once the corrected CI run is verified, prepare constraint proof:
    set SHOWTIME_CI_BREAK_CONSTRAINT=1 only on the behaviour run step, push and
    observe DB race failure; remove that temporary workflow setting and push
    to full green. The default is off. Guarded DB race drops only its named

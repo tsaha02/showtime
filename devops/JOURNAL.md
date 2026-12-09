@@ -1436,3 +1436,31 @@ implementation edits. No commit/push/PR yet. Updated this checkpoint after
 review, so stage CONTINUE.md/JOURNAL.md once more before commit. Next learner
 step: commit/push the phase branch and create a draft PR into main, share its
 link, then inspect actual CI failure. Do not merge or remove probe prematurely.
+
+## 2026-12-09: Initial phase commit pushed; draft PR still needs creation
+
+Learner reported done. Local branch clean at 13655c3 with matching upstream;
+GitHub branch API independently confirms the same full commit. All-state PR
+query for devops/phase-3-ci returns none, and workflow run list is empty.
+Commit/push is complete; draft PR creation is not yet complete. Do not repeat
+Git steps or infer red/green proof. Updated handoff/PHASE-3.md locally for the
+next phase commit. Next: learner opens compare page, base main/compare phase
+branch, and chooses Create draft pull request. No PR/settings change by assistant.
+
+## 2026-12-09: Draft PR #4 observed; intentional type error caught by CI
+
+The PR appeared after the initial refresh: #4 OPEN/draft, base main, head
+13655c3. Independently read CI run 48296002453: Code quality and build FAILURE,
+Auth booking and concurrency SKIPPED, Runtime image security SKIPPED. Vercel
+customer/admin and Preview Comments succeeded; those do not replace CI.
+Failed log confirms Check TypeScript types, src/ci-typecheck-probe.ts(3,14),
+TS2322: string is not assignable to number. This is the intended red proof,
+not a package install failure. Run: https://github.com/tsaha02/showtime/actions/runs/48296002453
+PR: https://github.com/tsaha02/showtime/pull/4
+
+After observing that evidence, removed only the temporary probe locally and
+updated progress notes. No other app code change, no rerun or push by assistant.
+Corrected CI has not run yet. Exact next learner actions: git add -u, commit
+probe removal/notes, git push; inspect the new run. Keep the same draft PR.
+After corrected CI, perform guarded constraint failure/fix proof and configure
+main required checks. No merge, deployment or branch-protection change here.

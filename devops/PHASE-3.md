@@ -4,9 +4,10 @@ Status, 9 December 2026: workflow and isolated behaviour tests prepared on
 devops/phase-3-ci. Learner reported local lint/typecheck/build successful;
 the full disposable behaviour suite passed in the learner's supplied log.
 Initial image scans failed; fresh local remediation/regression/image checks
-now pass. A temporary type-error probe is present for the first draft PR.
-GitHub workflow has not run. PR #3 is merged;
-main was synced at 392b536 before creating this branch. No Phase 3 PR yet.
+now pass. Draft PR #4's first run failed on the intended TS2322 probe.
+Probe removed locally; corrected CI not run yet. PR #3 is merged;
+main was synced at 392b536 before creating this branch.
+[Phase 3 draft PR #4](https://github.com/tsaha02/showtime/pull/4) is open.
 
 ## The change in one picture
 
@@ -154,19 +155,18 @@ Original failed reports are preserved; zero findings is this dated scan scope.
 
 ## Current next action: draft PR and real CI failure proof
 
-The local green baseline is established. apps/api/src/ci-typecheck-probe.ts
-now intentionally assigns text to a number; static TS2322 confirmed. Do not
-run check:ci expecting green with it present, and do not remove it before the
-learner observes the first draft PR's actual GitHub failure.
+The local green baseline is established. PR #4 run 48296002453 independently
+shows Check TypeScript types failed on ci-typecheck-probe.ts line 3, TS2322.
+Behaviour/image jobs skipped as configured, not failed functional tests.
+The temporary probe has now been removed locally; commit/push this correction
+and notes, then inspect the actual GitHub result. Do not claim green yet.
 
-1. Stop tracking the six generated Vite JS/d.ts/tsbuildinfo files with
-   git rm --cached; keep local copies and tracked .ts source configs. Their
-   diff matches the already-existing source proxy configuration, not new
-   hand-written changes. .gitignore now prevents future generated-file noise.
-2. Stage/review explicit phase files, then commit/push and create one draft
-   Phase 3 PR into main using GitHub. Do not merge it yet. No Phase 3 PR exists.
-3. Observe Code quality and build fail on TS2322, then remove the probe and
-   push the correction. Keep this single PR for all phase work.
+1. Generated-file tracking cleanup is committed; local copies and tracked
+   .ts source configs stay. Do not repeat the cleanup command.
+2. Staging/review/commit/push completed at 13655c3; remote branch verified.
+   Draft PR #4 is now open and first failure observed. Do not recreate it.
+3. Commit/push the local probe removal and progress notes. Confirm quality,
+   behaviour and image jobs on the new head. Keep this single PR for all work.
 4. Temporarily add SHOWTIME_CI_BREAK_CONSTRAINT: '1' to the behaviour run step
    environment and push. The DB-race helper, only after container/URL/DB-marker
    checks, drops the disposable unique seat index. Two commits must make its
@@ -180,7 +180,8 @@ learner observes the first draft PR's actual GitHub failure.
 The constraint demo is default-off in devops/compose/ci.yml. Behaviour summaries
 record whether it was enabled. Only static guard/order/syntax checks have run
 for these newly prepared demo hooks; the green baseline predates them. Actual
-GitHub red/green demonstrations and required-check enforcement remain open.
+type-error red proof is observed; corrected green run, constraint red/green
+proof and required-check enforcement remain open.
 
 Keep deferred Phase 0/1 lessons open, Phase 2 fixture intact and Vercel/Render
 running. The interactive map remains the completed Phase 0–2 overview until
