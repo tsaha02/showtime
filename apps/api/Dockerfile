@@ -38,6 +38,10 @@ RUN npm run db:generate --workspace=@showtime/api
 RUN npm run build --workspace=@showtime/shared
 RUN npm run build --workspace=@showtime/api
 
+# One-off local migration/demo jobs use build tools; the API runtime stays lean.
+FROM build AS tooling
+COPY devops/scripts/seed-phase2.cjs /app/devops/scripts/seed-phase2.cjs
+
 FROM dependencies AS production-dependencies
 # Already-built native modules are retained; install hooks need not run again.
 RUN npm prune --omit=dev --ignore-scripts \
