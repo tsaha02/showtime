@@ -1,5 +1,5 @@
 # Run docker build from the repository root, not from apps/api.
-FROM node:24-alpine3.24 AS base
+FROM node:26-alpine3.24 AS base
 WORKDIR /app
 
 # Prisma 5 generates its musl/OpenSSL 3 engine inside this Alpine build.
