@@ -515,8 +515,10 @@ passed. Supplied logs verify the isolated auth/booking/race suite passed with
 tests exit 0 and cleanup. Initial image scan failed on OS/app/installer-package
 findings; the new baseline now passes behaviour/cleanup and all three runtime
 scans with 0 HIGH/0 CRITICAL. Dependabot is prepared. Draft PR #4's first CI
-run caught the intended type error (TS2322); probe removal is prepared locally.
-Corrected green CI, constraint-failure proof and required checks remain pending.
+run caught the intended type error (TS2322); correction 82f39a6 passed all
+three CI jobs on GitHub. Main protection is now verified with strict required
+checks/admin enforcement. Constraint failure/fix and actual merge-block proof
+remain pending; keep this PR open for the rest of the phase.
 See [PHASE-3.md](PHASE-3.md) for the exact install/validation next action.
 
 **Concepts**

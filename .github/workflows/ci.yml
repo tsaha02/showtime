@@ -75,6 +75,9 @@ jobs:
           package-manager-cache: false
 
       - name: Run isolated tests and clean disposable stack
+        # Temporary negative proof; remove after observing required-check blocking.
+        env:
+          SHOWTIME_CI_BREAK_CONSTRAINT: '1'
         run: node devops/scripts/run-ci.cjs
 
       - name: Keep behaviour result for review

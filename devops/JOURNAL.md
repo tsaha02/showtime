@@ -1464,3 +1464,51 @@ Corrected CI has not run yet. Exact next learner actions: git add -u, commit
 probe removal/notes, git push; inspect the new run. Keep the same draft PR.
 After corrected CI, perform guarded constraint failure/fix proof and configure
 main required checks. No merge, deployment or branch-protection change here.
+
+## 2026-12-09: Corrected Phase 3 CI fully green; main protection next
+
+Learner pushed 82f39a6, independently verified as PR #4 head. Run 48296988821
+passed Code quality and build (1m20s), Auth booking and concurrency (1m30s),
+Runtime image security (3m15s), plus three Vercel/preview checks. First image
+job was observed pending; waited for completion without rerunning it. This
+completes type-error red -> fix -> green on actual GitHub CI.
+Run: https://github.com/tsaha02/showtime/actions/runs/48296988821
+
+Downloaded the named CI artifacts to temporary review directories, read only
+summary JSON: behaviour passed, test/cleanup 0, demo false, all seven public
+input hashes match. Image summary passed; API/web/admin each 0 HIGH/0 CRITICAL.
+No runtime image scan/test rerun by assistant; these are GitHub runner results.
+Local baseline and CI results are distinct evidence. No unrelated files/secrets.
+
+Prepared GitHub UI protection instructions from official branch-protection
+docs: exact main, PR required (solo approvals off), required quality/behaviour/
+image checks, up-to-date branch and admin no-bypass. Keep PR draft while setup.
+Do protection before the planned constraint demo, then mark ready only once
+that demo actually fails, to prove merge blocking from required checks rather
+than draft status. Remove demo setting after proof and verify full green.
+No setting change, negative DB run, merge or deployment performed. Phase 3
+remains open for protection/blocking and constraint red/green proof, then final
+map/PDF/PR update. These notes remain on the same branch for the next commit.
+
+## 2026-12-09: Main protection verified; constraint negative run prepared
+
+Learner reported rule created. Read-only protection API confirms PR required,
+0 approving reviews for solo lab, strict/up-to-date true, three exact required
+CI contexts bound to GitHub Actions, enforce_admins true, force pushes and
+deletions false, branch lock false. No bypass/admin exception configured by
+assistant. PR #4 remains draft at green 82f39a6; protection configuration is
+verified, but no claim the failure state has blocked a ready PR yet.
+
+Prepared temporary workflow env SHOWTIME_CI_BREAK_CONSTRAINT='1' only on the
+behaviour test run step. Root quality/images/deployment settings unchanged.
+Compose default remains 0; test guards plus DB identity verification precede
+only the disposable index drop. No actual negative test run or push. Expected
+next result: quality success, DB race assertion failure because two bookings
+commit, nonzero suite result/cleanup 0, images skipped. An unrelated setup
+failure would not satisfy this proof. Do not merge demo or weaken protection.
+
+Next learner commands: git add -u; commit prepared demonstration/notes; git
+push. After confirming the intended CI failure, learner marks the PR ready
+while red; inspect required-check merge blocking. Then remove temporary env,
+push fix, require full green and complete final guide/PDF/PR updates. No real
+data/schema/migration, cloud, credential or deployment change was performed.

@@ -5,7 +5,11 @@ devops/phase-3-ci. Learner reported local lint/typecheck/build successful;
 the full disposable behaviour suite passed in the learner's supplied log.
 Initial image scans failed; fresh local remediation/regression/image checks
 now pass. Draft PR #4's first run failed on the intended TS2322 probe.
-Probe removed locally; corrected CI not run yet. PR #3 is merged;
+Probe removal pushed as 82f39a6; corrected run 48296988821 passed all three
+CI jobs and three Vercel/preview checks. Main protection/constraint demo next.
+Main protection is now verified active. Constraint demo workflow flag prepared
+locally; its failing run and merge-blocking proof have not occurred yet.
+PR #3 is merged;
 main was synced at 392b536 before creating this branch.
 [Phase 3 draft PR #4](https://github.com/tsaha02/showtime/pull/4) is open.
 
@@ -158,30 +162,64 @@ Original failed reports are preserved; zero findings is this dated scan scope.
 The local green baseline is established. PR #4 run 48296002453 independently
 shows Check TypeScript types failed on ci-typecheck-probe.ts line 3, TS2322.
 Behaviour/image jobs skipped as configured, not failed functional tests.
-The temporary probe has now been removed locally; commit/push this correction
-and notes, then inspect the actual GitHub result. Do not claim green yet.
+The temporary probe was removed and pushed as 82f39a6; corrected CI run
+48296988821 passed quality, behaviour and image security. Behaviour artifact
+confirms exit 0/cleanup 0, demonstration flag false and all seven inputs match.
+Type-error red -> corrected green is now verified on GitHub, not only locally.
 
 1. Generated-file tracking cleanup is committed; local copies and tracked
    .ts source configs stay. Do not repeat the cleanup command.
 2. Staging/review/commit/push completed at 13655c3; remote branch verified.
    Draft PR #4 is now open and first failure observed. Do not recreate it.
-3. Commit/push the local probe removal and progress notes. Confirm quality,
-   behaviour and image jobs on the new head. Keep this single PR for all work.
-4. Temporarily add SHOWTIME_CI_BREAK_CONSTRAINT: '1' to the behaviour run step
-   environment and push. The DB-race helper, only after container/URL/DB-marker
+3. Correction commit/push/full CI pass is complete. Keep this single PR and
+   move to main protection setup below; do not repeat the successful run.
+4. Main protection is verified. SHOWTIME_CI_BREAK_CONSTRAINT: '1' is now
+   added locally to the behaviour run step environment. Commit/push it and
+   progress notes on PR #4. The DB-race helper, only after container/URL/DB-marker
    checks, drops the disposable unique seat index. Two commits must make its
    assertion fail. No production schema/migration/Phase 2 data changes. Remove
    the temporary workflow setting and push again to prove full green.
-5. Require Code quality and build, Auth booking and concurrency and Runtime
-   image security on main, with admin enforcement/no bypass; verify blocking.
-   Repo metadata says public/ADMIN, rulesets empty and main unprotected. No
-   protection was changed. Configure and verify after checks are registered.
+5. With protection/blocking and corrected green verified, finish the guide/
+   PDF/PR notes and wait for the final head's checks before learner merge.
+   Repo metadata initially showed public/ADMIN, no rulesets and main unprotected;
+   the learner's classic protection is now verified. No setting changed by assistant.
 
 The constraint demo is default-off in devops/compose/ci.yml. Behaviour summaries
 record whether it was enabled. Only static guard/order/syntax checks have run
 for these newly prepared demo hooks; the green baseline predates them. Actual
-type-error red proof is observed; corrected green run, constraint red/green
-proof and required-check enforcement remain open.
+type-error red/green proof is complete; constraint red/green proof and
+required-check blocking under an actual failed run remain open.
+
+### Main protection setup (learner uses GitHub UI)
+
+After all three check contexts are registered, open repository Settings ->
+Branches -> Add classic branch protection rule. Branch name pattern: main.
+Select Require a pull request before merging. Leave Require approvals off
+for this solo learning repository; CI is the enforced gate in this lesson.
+Select Require status checks to pass before merging and Require branches
+to be up to date before merging. Add these exact GitHub Actions checks:
+
+- Code quality and build
+- Auth booking and concurrency
+- Runtime image security
+
+Select Do not allow bypassing the above settings so normal admin merges
+follow the same gate. Leave Lock branch, Allow force pushes and Allow deletions
+off. Click Create/save. Assistant then reads the resulting protection object
+to verify actual settings, rather than treating the UI instructions as proof.
+Do not change settings or merge on the learner's behalf without delegation.
+
+Saved rule independently verified: strict status checks for all three named
+jobs, each bound to GitHub Actions; enforce_admins true; PR review setting
+present with approval count 0; force push, deletion and branch lock disabled.
+This confirms configuration, not yet the deliberate red-state merge-block proof.
+
+Keep PR #4 draft during setup. After the constraint demo actually fails, mark
+it ready while red and inspect merge-blocking status under the active rule.
+Then remove the demonstration setting, reach green, update final guide/docs
+and wait for that final head's checks before learner merge. This proves the
+required gate instead of relying only on draft status to prevent merging.
+The settings follow [GitHub branch protection documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule).
 
 Keep deferred Phase 0/1 lessons open, Phase 2 fixture intact and Vercel/Render
 running. The interactive map remains the completed Phase 0–2 overview until

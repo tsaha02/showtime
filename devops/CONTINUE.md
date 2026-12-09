@@ -37,7 +37,13 @@ private settings, tokens or credentials in a new chat.
   0 HIGH/0 CRITICAL. These are the green baseline before deliberate demos.
   Draft PR #4 is open; run 48296002453 on 13655c3 failed at intended TS2322.
   Behaviour/images skipped because quality failed. Type-error red proof is
-  observed; temporary probe is now deleted locally, fix not pushed yet.
+  observed; probe removal pushed as 82f39a6. Corrected run 48296988821 is
+  green for all three CI jobs plus three Vercel/preview checks. Behaviour
+  artifact confirms test/cleanup exit 0, demo off, all seven inputs match.
+  Learner's main protection independently verified: all three CI checks bound
+  to GitHub Actions, strict/up-to-date true, enforce_admins true, PR required
+  with 0 approvals; force pushes/deletions/lock off. Negative test flag is now
+  enabled locally in workflow behaviour step only, not committed/pushed.
   Commit 13655c3 pushed on devops/phase-3-ci; remote branch SHA verified.
   PR: https://github.com/tsaha02/showtime/pull/4 (draft). Do not create another.
   See PHASE-3.md. Do not repeat branch creation, merge or main sync.
@@ -91,21 +97,20 @@ private settings, tokens or credentials in a new chat.
 
 ## Exact next action
 
-1. Learner stages tracked changes (git add -u), commits the probe removal
-   and updated progress notes, then git push. PR #4 already exists; do not
-   recreate PR/branch or repeat setup. Actual CI log confirms TS2322 at
-   ci-typecheck-probe.ts:3. File removed locally only; observe the corrected
-   GitHub run before claiming green. No other app runtime change here.
-2. Once the corrected CI run is verified, prepare constraint proof:
-   set SHOWTIME_CI_BREAK_CONSTRAINT=1 only on the behaviour run step, push and
-   observe DB race failure; remove that temporary workflow setting and push
-   to full green. The default is off. Guarded DB race drops only its named
-   unique index after disposable-target identity verification. No real
-   migration/schema or Phase 2 data changes. Negative runs not performed yet.
-3. Verify all three CI job checks and configure required checks on main;
-   enforce for admins and verify a red check cannot merge. Repo read confirms
-   public/ADMIN; no active rulesets and main unprotected (404). No protection
-   changes made by assistant. Preserve one Phase 3 PR; do not merge demos.
+1. Main protection is verified complete; do not repeat setup. Learner now
+   git add -u, commit and push the prepared constraint demo plus progress
+   notes on the same phase branch/PR #4. Workflow test step temporarily has
+   SHOWTIME_CI_BREAK_CONSTRAINT='1'; no other job/production setting changed.
+2. Inspect actual new CI failure: quality should pass, DB race must fail
+   after dropping only its disposable unique index. Confirm report's demo
+   flag true, nonzero test result and cleanup success. No negative run yet;
+   do not call an unrelated setup error the intended demonstration. No real
+   schema/migration or Phase 2 data changes. Default Compose flag stays off.
+3. After the constraint run actually fails, learner marks PR ready while red
+   and assistant verifies required-check merge blocking; then remove demo
+   setting, push correction and reach full green. Protection now verified
+   active with strict required checks/admin enforcement. No settings changed
+   by assistant. Preserve one Phase 3 PR; do not merge the negative demo.
 4. Green baseline evidence: behaviour-runs/2026-12-09T10-45-19-107Z-a0bb0f72
    and image-scans/2026-12-09T10-49-46-056Z-487b41b6 under devops/local/ci/.
    Tests/cleanup exit 0, all inputs matched when reviewed; API/web/admin
