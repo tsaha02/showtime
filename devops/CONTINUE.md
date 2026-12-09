@@ -26,8 +26,9 @@ private settings, tokens or credentials in a new chat.
   [run 48318004139](https://github.com/tsaha02/showtime/actions/runs/48318004139).
   Merge commit: 45c11fc58cb8e9fe911e64a74c24acc6f4f4af00.
 - Local main/origin main were verified synced at 45c11fc before learner
-  created devops/phase-4-gcp. Current branch is that phase branch; all Phase 4
-  files remain uncommitted, with no Phase 4 PR yet. Assistant performs no
+  created devops/phase-4-gcp. Learner committed/pushed Phase 4 as 857de8f;
+  remote branch SHA was verified. [PR #14](https://github.com/tsaha02/showtime/pull/14)
+  is OPEN, ready for review (not draft), base main, head 857de8f. Assistant performs no
   learning/deployment/Git mutations without delegation; learner runs them.
 - Main CI 48340216609 passed all three jobs. No repeat of Phase 3 checks,
   demonstrations, branch creation or main sync needed.
@@ -45,7 +46,8 @@ private settings, tokens or credentials in a new chat.
   rows and a zero displayed total. Report filters/project are outside the crop;
   no current usage-free/balance claim. Recheck after reporting catches up.
 - Remaining Phase 4 wrap-up: billing follow-up, foundations/manager recap reference, learner guide review and
-  one phase commit/PR with final-head CI. Practical image checks passed;
+  final progress checkpoint and final-head CI/merge. PR description is added.
+  Practical image checks passed;
   do not mark all learning/phase acceptance complete from acknowledgements.
 - Phases 5–13 remain unstarted. Vercel/Render and local fixtures stay intact.
 
@@ -120,14 +122,20 @@ no update PR or scheduled execution has been verified and no auto-merge is confi
    is a service account; VPC is cloud networking, not created here. Keep
    runtime/automation permissions narrow and keyless setup in the right phase.
    Do not require a quiz before saving; understanding is not established by done.
-4. HTML/PDF/progress preparation and assistant review are complete; PDF revision
-   1.4 has 67 visually reviewed pages. Draft PR body is prepared at
-   /private/tmp/showtime-phase4-pr.md (temporary; recreate from current evidence
-   if missing). Learner
-   stages all intended new and modified files, commits/pushes branch, then
-   creates the phase PR. No Phase 4 Git mutation/PR exists yet. Prepare a final
-   PR description from current scope/evidence; do not reuse the Phase 3 body.
-5. Verify final branch head CI including eight tool-guard tests, existing
+4. Phase files were committed/pushed by learner in 857de8f; PR #14 exists.
+   Learner added its description; read-only verification confirmed the scope
+   and evidence limits are present. Four local Markdown checkpoint files
+   (CONTINUE, JOURNAL, README and PHASE-4) remain uncommitted. Learner stages,
+   commits and pushes these in this PR, then checks the resulting head before
+   merging. PDF revision 1.4/map remain the
+   reviewed phase-boundary snapshot (67 PDF pages); do not rebuild per command.
+5. CI run 48383227000 passed all three jobs on 857de8f; both Vercel previews
+   and preview comments passed. Downloaded actual behaviour
+   receipt: passed true, test/cleanup exit 0, demo false, all seven public
+   input hashes match. Downloaded CI scan reports were re-evaluated: all three
+   report/summary image IDs match and each has 0 HIGH/CRITICAL findings.
+   These CI rebuilds are distinct from the frozen publication images/receipts.
+   PR was OPEN/conflict-free/CLEAN at that head. Verify the next pushed head CI including
    quality/behaviour/image security gates and previews before learner merge.
    Cost check/remaining acceptance must be truthful. After actual merge/main
    sync, Phase 5 starts with VM/storage/network/cost brief before provisioning.

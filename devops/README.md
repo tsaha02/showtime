@@ -564,13 +564,15 @@ registry by hand. (Automation comes in Phase 9. Do it manually once
 first so you know what the automation does.)
 
 **Checkpoint, 10 December:** technical publication checks verified on
-uncommitted devops/phase-4-gcp. Three linux/amd64 images carry source 45c11fc,
+devops/phase-4-gcp, committed/pushed as 857de8f in
+[PR #14](https://github.com/tsaha02/showtime/pull/14) (open). Three linux/amd64 images carry source 45c11fc,
 actual exact-image scans show 0 HIGH/0 CRITICAL, and real remote-manifest/
 digest-pinned pull receipts match each configuration ID/platform/revision.
 See [PHASE-4.md](PHASE-4.md) and [safe identity evidence](phase4-verification.json).
 Initial billing view is checked (empty service table; reporting follow-up remains).
-Recap/guide and phase PR/final CI
-remain. No new cloud app runtime or Phase 4 PR claimed. Phases 5–13 are the
+CI run 48383227000 passed all three jobs on 857de8f; both frontend previews
+passed. Final progress checkpoint push, its CI and PR merge remain, along
+with learner recap/guide review. No new cloud app runtime claimed. Phases 5–13 are the
 nine future phases after this phase closes; deferred lessons remain separate.
 
 **Concepts**

@@ -57,7 +57,7 @@ strings with passwords). Write `<redacted>` instead.
 | 1 | Docker | Implementation merged; learning deferred | | [#2](https://github.com/tsaha02/showtime/pull/2) (merged) |
 | 2 | Docker Compose | Implementation merged; runtime checked | 2026-12-09 | [#3](https://github.com/tsaha02/showtime/pull/3) (merged) |
 | 3 | CI + race/auth/booking tests | Implementation accepted and merged; four milestones verified | 2026-12-09 | [#4](https://github.com/tsaha02/showtime/pull/4) (merged) |
-| 4 | GCP foundations + Artifact Registry | Technical registry/pull checks verified; initial billing view empty; follow-up/recap/PR pending | | |
+| 4 | GCP foundations + Artifact Registry | Technical checks and CI on 857de8f pass; final checkpoint/merge, billing follow-up and recap remain | | [#14](https://github.com/tsaha02/showtime/pull/14) (open) |
 | 5 | VM + Nginx + HTTPS | Not started | | |
 | 6 | Isolated data, Cloud SQL, secrets, restore + migration safety | Not started | | |
 | 7 | Kubernetes locally | Not started | | |
@@ -1815,3 +1815,49 @@ review and phase Git/PR/final-head CI remain open.
 Updated concise Markdown checkpoint and PR draft only; PDF/map remain the
 reviewed phase-boundary snapshot until the next batch update. No cloud/Git
 mutation or repeat image work performed.
+
+## 2026-12-10: Phase 4 pushed and PR #14 reviewed; CI still running
+
+Learner ran staging/commit/push and opened PR #14. Read-only verification:
+local and remote phase branch at 857de8fbba5949a970e62268a85b9fd7a766803d;
+working tree was clean before this milestone update. PR is OPEN, not draft,
+base main, matching head, conflict-free. Description is empty; learner needs
+to add the prepared description through GitHub UI. No assistant PR mutation.
+
+CI run 48383227000: quality/build (including new publication-tool guard step)
+and behaviour pass; both Vercel app previews and preview comments pass.
+Downloaded actual behaviour receipt: passed true, run/cleanup exits 0,
+deliberateConstraintFailure false, all seven public source hashes match.
+Runtime image-security job still running at this checkpoint; not full green
+and no merge clearance claimed. No local application tests/scans repeated.
+
+Next: review image-security outcome, add PR description and batch this final
+checkpoint into the same PR; verify the final pushed head checks before any
+learner merge. Billing reporting follow-up, learner recap/guide review and
+deferred learning remain explicit. Markdown-only checkpoint edits are local,
+uncommitted; PDF/map remain the reviewed phase-boundary snapshot.
+
+## 2026-12-10: PR #14 description present; CI on 857de8f fully green
+
+Learner added the description; read-only PR check confirms publication,
+verification/tooling/docs scope and billing/runtime limits. PR remains OPEN,
+not draft, head 857de8f; merge state CLEAN. No merge performed.
+
+[CI run 48383227000](https://github.com/tsaha02/showtime/actions/runs/48383227000)
+completed successfully: Code quality and build, Auth booking and concurrency,
+Runtime image security. Both Vercel app previews and preview comments pass.
+Downloaded CI image-scans artifact and re-evaluated API/web/admin reports:
+each summary image ID matches report Metadata.ImageID; 0 HIGH/CRITICAL each,
+required OS/API dependency coverage present. Existing behaviour receipt
+already verified tests/cleanup 0, demo false and seven matching input hashes.
+CI rebuilds are not the frozen publication images; publication proof remains
+the previously reviewed separate exact-ID scan/pull receipts.
+
+Prepared final Markdown checkpoint in CONTINUE/JOURNAL/README/PHASE-4. Learner
+needs to stage/commit/push these four files to this same PR, then verify all
+checks on that new head before merging. No assistant Git/cloud mutation,
+rebuild, publication or repeat local tests. No further checkpoint rewrite
+needed just to record each check transition. Keep this green-head evidence;
+after actual merge/main sync, batch the phase guide/status update at the next
+boundary. Billing reporting follow-up and learner recap remain explicit;
+deferred Phase 0/1 lessons are not promoted to complete.
