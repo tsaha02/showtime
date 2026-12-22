@@ -23,9 +23,11 @@ When asked to start or continue the DevOps learning/migration track:
    with completed work, evidence, blockers, and the exact next action.
    Record only observed results; distinguish prepared files from commands
    actually run. Never record credentials, tokens, or connection passwords.
-7. Use one branch/PR per implementation phase. Keep Vercel/Render running
-   until the verified cutover. Follow the plan's data-isolation, migration,
-   cost-control, and recovery requirements.
+7. Use one branch/PR per implementation phase. Customer and admin frontends
+   stay on Vercel per the learner's 10 December decision, including after GCP
+   learning. Move API/database/Redis to GCP; retire Render only after verified
+   backend cutover and retention/recovery checks. Follow the plan's data-
+   isolation, migration, cost-control, and recovery requirements.
 8. Batch documentation so it does not interrupt learning. Keep concise
    Markdown checkpoints at meaningful milestones and session pauses.
    Regenerate the companion PDF with `node devops/scripts/build-guide.cjs`
@@ -46,6 +48,44 @@ When asked to start or continue the DevOps learning/migration track:
    simulations, deferred learning and future plans. Preserve the phase 0–13
    roadmap. The rejected showtime-docker-flow.html was removed; do not
    recreate it. Keep the guide self-contained and usable offline.
+
+11. On 10 December the learner clarified that ShowTime is a negligible-traffic
+    practice app for a manager demo. Minimize real and recurring cost across
+    all phases. Learner selected a US Free Tier region for the VM. Prefer the
+    smallest measured working configuration and demo-only runtime; verify
+    eligibility, shared free allowances, IP/storage/transfer charges and the
+    demo restart/HTTPS path before provisioning. Do not default to 4 GB RAM,
+    Balanced disk, permanent reserved IPv4, paid managed services or production
+    HA for this app. Use a larger resource only with evidence and a fresh cost
+    review. Preserve all learning phases/checks; provision costly later labs
+    only when needed and clean up unused resources after verified exercises.
+    Keep a cheap final-demo baseline; revisit any permanent GKE/Cloud SQL
+    cutover against this preference. Trial credits are not a spending target.
+    On 11 December the learner set INR 500/month as the maximum affordable
+    out-of-pocket cost for this demo, preferring INR 200-300 or less. This is
+    a planning ceiling, not an implemented billing cap. Evaluate recurring cost
+    without trial credits, including taxes and retained resources. Do not enable
+    paid billing or increase resources automatically; prefer demo-only runtime
+    and verified cleanup if the baseline cannot meet this limit.
+
+12. Latest interview scope: full React Native Android feature parity for BOTH
+    customer and admin, with interactive native UI and device/edge-case tests.
+    The earlier 4-5 hour customer-MVP proposal is superseded. Maintain the
+    feature/dependency/evidence matrix in MOBILE_PLAN.md; do not silently omit
+    features or claim all possible mobile cases covered. Reuse business APIs
+    and the same server-side data; native authentication, push, payments,
+    location and sharing may need adapters or small scoped API extensions.
+    Tonight's target is Phase 5 backend/data on GCP with existing Vercel web
+    and admin end-to-end verified. Frontend URL/config/proxy changes are allowed
+    where required; learner performs Vercel console changes. Announce the
+    night's target complete only after recorded acceptance passes; report
+    blockers instead of claiming completion for a deadline. On 22 December the
+    learner explicitly deferred remaining Phase 5 checks to commit/push the
+    working deployment checkpoint and start mobile. Honor that order without
+    declaring Phase 5 complete: mobile follows the saved checkpoint, then
+    resume deferred Phase 5 acceptance before Phase 6-13. Final mobile HTML
+    guide is requested after the app
+    is finished. Do not rebuild guides per command.
 
 
 ## Teaching method (learner preference)

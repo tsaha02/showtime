@@ -1,0 +1,16 @@
+{
+  "scope": "Reviewed learner-run tools scan and private publication receipts; not a live cloud inventory or VM migration result.",
+  "scanRun": "2026-12-19T18-24-48-648Z-1d45dac5",
+  "publicationRun": "2026-12-19T18-27-30-461Z-8e6362ae",
+  "imageId": "sha256:b955ce4f71f0e9169a187d53da2008a950cc6ea9c2abee29402a9b857ae1cbbc",
+  "configDigest": "sha256:b955ce4f71f0e9169a187d53da2008a950cc6ea9c2abee29402a9b857ae1cbbc",
+  "registryDigest": "sha256:2e7c576f339f20dc76b615258465e18c31740b8922679d3a7fbc6b0280a7eb30",
+  "platformManifestDigest": "sha256:2e7c576f339f20dc76b615258465e18c31740b8922679d3a7fbc6b0280a7eb30",
+  "versionTag": "phase5-b955ce4f71f0e9169a187d53da2008a950cc6ea9c2abee29402a9b857ae1cbbc",
+  "platform": "linux/amd64",
+  "high": 0,
+  "critical": 0,
+  "scanCleanupExitCode": 0,
+  "uploadCompleted": true,
+  "publicationPassed": true
+}

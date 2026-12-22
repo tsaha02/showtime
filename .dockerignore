@@ -17,6 +17,7 @@ apps/*/vite.config.d.ts
 **/.env
 **/.env.*
 devops/local/
+devops/phase5/private/
 apps/api/prisma/dev.db
 apps/api/prisma/dev.db-journal
 

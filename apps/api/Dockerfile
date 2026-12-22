@@ -76,3 +76,16 @@ RUN node -e "require('@showtime/shared'); require('bcrypt'); const { Prisma } = 
 # Documents the container port; publishing a host port is a separate run option.
 EXPOSE 4000
 CMD ["node", "dist/index.js"]
+
+# VM migration/seed jobs need Prisma CLI, not the complete build environment.
+# Keep runtime dependencies for the guarded demo seed; do not ship npm, lint,
+# TypeScript/esbuild or native compilation tools from the build stage.
+FROM runtime AS phase5-tooling
+COPY --from=build --chown=node:node /app/node_modules/prisma /app/node_modules/prisma
+# Prisma 5.22 CLI's declared dependency closure lives under @prisma.
+COPY --from=build --chown=node:node /app/node_modules/@prisma /app/node_modules/@prisma
+COPY --from=build --chown=node:node /app/apps/api/prisma/schema.prisma /app/apps/api/prisma/schema.prisma
+COPY --from=build --chown=node:node /app/apps/api/prisma/migrations /app/apps/api/prisma/migrations
+COPY --chown=node:node devops/scripts/migrate-phase5.cjs /app/devops/scripts/migrate-phase5.cjs
+RUN node /app/node_modules/prisma/build/index.js --version
+CMD ["node", "/app/devops/scripts/migrate-phase5.cjs"]

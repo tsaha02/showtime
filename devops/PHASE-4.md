@@ -1,12 +1,13 @@
 # Phase 4: private image storage in Google Cloud
 
 Checkpoint: 10 December 2026. Branch devops/phase-4-gcp, based on merged
-Phase 3 main 45c11fc. Learner committed/pushed phase files as 857de8f and opened
-[PR #14](https://github.com/tsaha02/showtime/pull/14). Three images are stored
+Phase 3 main 45c11fc. Learner committed/pushed phase files as 857de8f, then
+checkpoint 15982bd. [PR #14](https://github.com/tsaha02/showtime/pull/14) merged
+as fef20bf; local main/origin/main/GitHub main sync was verified. Three images are stored
 and registry/pull identities verified. Initial billing view was empty;
-reporting follow-up remains. CI run 48383227000 passed all three jobs on
-857de8f; both frontend previews passed. Final checkpoint push/checks and PR
-merge remain. No cloud app runtime deployed.
+reporting follow-up remains. Final PR head 15982bd passed all six checks in
+run 48385169085; earlier CI run 48383227000 also passed. No cloud app runtime
+deployed. Learning recap remains separate from implementation completion.
 
 ## Overall flow
 
@@ -300,7 +301,8 @@ establish mastery. Phase 0/1 deferred learning stays open.
 Technical checks are verified: 3/3 target builds/labels, exact scans and
 registry/pull identities. Initial billing review performed; remaining: reporting
 follow-up, learner's phase
-recap/guide review, final checkpoint and PR/final-head CI/merge. Preserve required topics and
+recap/guide review. Phase PR/final-head checks/merge and local main sync are
+verified; next implementation phase is Phase 5. Preserve required topics and
 checks; don't infer full understanding or phase closure from acknowledgements.
 The assistant prepares files and reviews evidence; learner runs Git/console
 steps unless explicitly delegated. Keep Vercel/Render and local fixtures.
