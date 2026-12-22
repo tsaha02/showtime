@@ -57,8 +57,8 @@ strings with passwords). Write `<redacted>` instead.
 | 1 | Docker | Implementation merged; learning deferred | | [#2](https://github.com/tsaha02/showtime/pull/2) (merged) |
 | 2 | Docker Compose | Implementation merged; runtime checked | 2026-12-09 | [#3](https://github.com/tsaha02/showtime/pull/3) (merged) |
 | 3 | CI + race/auth/booking tests | Implementation accepted and merged; four milestones verified | 2026-12-09 | [#4](https://github.com/tsaha02/showtime/pull/4) (merged) |
-| 4 | GCP foundations + Artifact Registry | Technical checks and CI on 857de8f pass; final checkpoint/merge, billing follow-up and recap remain | | [#14](https://github.com/tsaha02/showtime/pull/14) (open) |
-| 5 | VM + Nginx + HTTPS | Not started | | |
+| 4 | GCP foundations + Artifact Registry | Implementation/publication merged; final PR CI and main sync verified; billing follow-up/recap remain | 2026-12-10 (implementation) | [#14](https://github.com/tsaha02/showtime/pull/14) (merged) |
+| 5 | VM + Nginx + HTTPS | Tools scan/publication verified; data/seed/API/public HTTPS learner-reported working; renewal/DNS restart/Vercel/full acceptance pending | | |
 | 6 | Isolated data, Cloud SQL, secrets, restore + migration safety | Not started | | |
 | 7 | Kubernetes locally | Not started | | |
 | 8 | GKE routing/TLS, two-pod tests + recovery | Not started | | |
@@ -1861,3 +1861,937 @@ needed just to record each check transition. Keep this green-head evidence;
 after actual merge/main sync, batch the phase guide/status update at the next
 boundary. Billing reporting follow-up and learner recap remain explicit;
 deferred Phase 0/1 lessons are not promoted to complete.
+
+## 2026-12-10: Phase 4 merged; main synchronized; next phase boundary
+
+Read-only verification confirmed learner pushed final checkpoint 15982bd,
+with all six PR checks passing in run 48385169085. Learner merged PR #14:
+merge fef20bf42f38fed2816720b5602a174a8618fba2, 10 December IST. Learner then
+switched to main and pulled. Local main, origin/main and live GitHub main
+match fef20bf; tree was clean before this phase-boundary documentation batch.
+
+Merge CI run 48387034144: quality/build and behaviour pass, image-security
+still running at this checkpoint. This is distinct from the final green PR
+run. Publication proof remains the real frozen-ID scan and remote/pull
+receipts already reviewed; no actual registry rebuild/republication repeated.
+No cloud app deployment/VM/database/cluster creation or live inventory claimed.
+
+Nine Dependabot PRs #5-#13 were observed open, separate from #14. Learner was
+advised to merge only the phase PR; major-version updates require separate
+compatibility review. No update PR was merged by assistant or claimed accepted.
+
+Prepared phase-end status/map/PDF refresh on main without Git mutations.
+Learner should create devops/phase-5-vm next, carrying uncommitted guide/status
+files to the next phase branch. Do not open another Phase 4 implementation PR.
+Phase 5 has not provisioned resources; teach the VM/storage/network/cost
+overview before actual creation. Keep isolated demo data, existing local
+fixtures and Vercel/Render. Billing reporting follow-up and learner foundation
+recap/guide review remain; deferred Phase 0/1 lessons remain deferred.
+
+Phase-boundary validation: offline map Phase 0-13 navigation, prior/new
+flows, URL parts, CI cases, finite controls, keyboard, reduced motion and five
+viewport widths passed; no JavaScript errors/external requests. Desktop and
+mobile screenshots visually reviewed. PDF revision 1.5 regenerated and all
+69 pages visually reviewed, including merge evidence and resume pages; no
+clipping/overlap observed. Markdown whitespace check passed. No runtime files
+or frozen scan/verifier/identity inputs changed; no repeated app tests needed.
+Final learner action remains creating devops/phase-5-vm with these local
+documentation changes, then preparing the VM plan before cloud provisioning.
+
+## 2026-12-10: Phase 5 branch verified; main green; VM plan prepared
+
+Read-only check confirms learner created devops/phase-5-vm at fef20bf, with
+phase-end guide/status edits carried onto it. Main CI 48387034144 now passes
+all three jobs on that merge commit. Do not repeat Phase 4 work.
+
+Prepared PHASE-5.md: five milestones, customer-booking flow, RAM/disk lesson,
+Standard/Balanced/SSD comparison, proposed regular E2 medium (4 GB RAM,
+shared CPU)/Ubuntu 24.04 amd64/30 GB Balanced disk in Mumbai. This is a lab
+starting proposal, not measured capacity or a verified current price. Official
+Google docs reviewed for machine shape, disks, billing, IP charges, IAP and
+repository Reader. Actual quote/capacity/access remain unverified.
+
+Repo inspection found runtime API image excludes migration CLI/schema/seed;
+Phase 2 seed is guarded to its own database. Plan requires a separately
+scanned/published amd64 tools image and new guarded Phase 5 seed, preserving
+all original guards/fixtures. Proposed cloud host Nginx handles routing/TLS;
+app host ports loopback-only, DB/Redis private. Scoped IAP/OS Login and a
+repository-Reader VM service account are proposed, not created or granted.
+
+No cloud configuration/credentials/private local files inspected, no cloud
+mutation, Docker/application execution or Git mutation performed. No VM,
+network, static IP, service account, new image or deployment config created.
+Next learner action is private Compute Engine form/quote review after the
+short storage/VM brief; provisioning waits for scoped access/cost readiness.
+Milestone 1 is prepared, not passed; milestones 2-5 remain unexecuted.
+PDF/map remain the reviewed Phase 4 boundary snapshot; no per-command rebuild.
+
+## 2026-12-10: Minimum-cost demo requirement; US Free Tier candidate chosen
+
+Learner clarified negligible traffic and boss-demo use, with minimum ongoing
+cost as a requirement. Learner selected the US Free Tier region option.
+Persisted this in AGENTS.md and revised PHASE-5/README/CONTINUE. Initial
+4 GB/Mumbai/Balanced/permanent-static-IP proposal is superseded, not executed.
+
+Read-only Docker stats of the six existing Phase 2 containers: API 79.35 MiB,
+PostgreSQL 43.55, Redis 10.34, web 7.934, admin 7.652, gateway 8.742;
+sum 157.568 MiB idle. No containers were started/reconfigured. Snapshot
+excludes host OS, migration/startup/booking peaks and ARM/amd64 differences;
+no cloud capacity test or claim that 1 GB is sufficient yet.
+
+Official Free Tier, IP, registry and disk billing docs reviewed. Revised
+candidate: regular e2-micro/1 GB in us-central1, 30 GB pd-standard within
+remaining eligible shared allowances; demo-hour ephemeral IPv4, idle stop,
+controlled registry growth and cached pulls. Existing Mumbai registry remains;
+cross-continent transfer/storage/IP can still incur charges. No zero-bill,
+remaining-credit, exact-total or account-eligibility claim.
+
+Capacity gate before presentation: migrations, HTTPS login/booking/live
+updates, restart/persistence and host/container memory/OOM/disk checks;
+review 2 GB e2-small cost only if measured failure warrants it. Do not build
+or run Trivy on the tiny VM. Stop/start can change ephemeral IP, so hostname,
+origin/certificate renewal and runtime-stop backstop need a tested workflow.
+All later phases remain; expensive labs are time-bounded, not permanently
+online by default. Final cutover topology must respect the cost priority.
+
+Next learner action is private revised US quote/remaining-allowance review;
+no VM creation until cost/access/capacity-test readiness. No cloud/Git
+mutation or new deployment files; guide/PDF remain batched at phase boundary.
+
+## 2026-12-10: DevOps explicitly paused for React Native interview demo
+
+Learner requested holding VM setup for an upcoming interview, then resuming
+at the exact same point after mobile work. Preserve Phase 5 milestone 1:
+US us-central1/e2-micro/30 GB Standard candidate; private quote/remaining
+Free Tier allowance, scoped access and capacity/restart plan still unverified.
+No new cloud resource creation was reported or performed. Current branch
+devops/phase-5-vm at fef20bf and uncommitted DevOps edits remain intact.
+
+Learner asked whether a meaningful mobile demo is feasible in 2-5 hours and
+selected Android phone + a new React Native app in this repo. Read-only repo
+inspection found React web/admin, Express API and shared TypeScript contracts,
+but no mobile/Expo workspace. Android SDK adb/emulator executables are present;
+device connectivity and full native build setup are not yet verified.
+
+Proposed focused customer flow: catalog -> showtimes -> seats/holds -> guest
+demo checkout -> confirmation/ticket, reusing backend business rules with a
+native interface. Web MUI/DOM screens cannot be reused unchanged. Guest
+booking/session-header support exists in source; live API/phone integration
+remains a check, not a promise. No production booking/payment/email mutation.
+Mobile implementation has not started; prepare it on an isolated feature
+branch/worktree so DevOps edits stay separate. Learner wants implementation
+in meaningful steps and will ask for a final interactive HTML revision guide.
+Record actual mobile evidence before claiming completion, then await explicit
+DevOps resume. No phase-end PDF/map rebuild for this small pause checkpoint.
+
+Actual read-only public API check for mobile feasibility: /health returned
+HTTP 200 and ok true; /api/movies?bookable=true returned HTTP 500 with an
+error/message envelope. No cause inferred, no live booking/payment/email
+created and no deployed config changed. Existing backend cannot be assumed
+fully ready; repair or local demo connectivity is the first implementation
+gate. Focused 4-5 hour mobile demo is conditional, not guaranteed; 2 hours
+would be a narrower prototype, not full feature parity. Native phone testing
+and rehearsal are required before any claim of interview readiness.
+
+## 2026-12-10: Revised interview order; backend first; fresh data approved
+
+Learner reconsidered mobile-first and proposed advancing DevOps until the
+backend is working, then mobile, with the pause/resume flow documented.
+Learner explicitly confirmed fresh demo data is acceptable and reports old
+Render PostgreSQL "Expired / Suspended". No direct dashboard/credential
+inspection, exact HTTP-500 root cause or old-data recoverability verified.
+Official Render docs confirm free PostgreSQL has an expiry policy; no paid
+upgrade or old service/data deletion performed or authorized for execution here.
+
+Updated recommendation: Phase 5's five milestones/acceptance -> Android
+React Native customer MVP -> resume Phase 6-13. VM-hosted Postgres/Redis
+make Cloud SQL/GKE unnecessary prerequisites for the initial working API.
+Public HTTPS and DB-backed booking/session/live-update/persistence/capacity
+and recovery checks remain required; /health alone is insufficient.
+Future migration/restore learning uses the chosen verified Phase 5 demo source,
+not a falsely claimed Render import. Minimum-cost policy and all phases remain.
+
+Old deployment cleanup is separate after verified acceptance/data-retention/
+recovery decisions, not a dependency of mobile API development. Current
+branch and all uncommitted DevOps work are preserved. Mobile implementation
+has not begun. Phase 5 remains plan-only, quote/access/capacity readiness not
+passed and no new cloud resources reported/created. Planning ranges recorded
+as conditional (roughly 4-8 hours cloud work/checks plus 4-5 focused mobile),
+not a promise to finish both tonight. Exact next practical step remains the
+private revised US quote/allowance check before resource creation.
+
+## 2026-12-10: Full customer/admin mobile scope; Vercel retained; tonight's gate
+
+Learner explicitly rejected a small/mobile-MVP slice and requested parity
+with all existing working desktop features plus interactive native UI, allowing
+a full day if needed. Clarification confirmed customer AND admin mobile
+screens. Earlier 2-5 hour/guest-flow scope is superseded; no one-day promise.
+Created MOBILE_PLAN.md with source inventory, dependency/verification matrix,
+native UX/security/edge-case criteria and actual-device completion rules.
+Read-only inventory: 23 customer + 13 admin page files; not feature-readiness proof.
+
+Learner chose Vercel as continuing host for BOTH frontend apps even after
+GCP learning. Backend/database/Redis move to GCP. Updated master target,
+Phase 5 diagram/milestones and Phase 13 so frontend removal is not required.
+Retain existing frontend Docker images as learning artifacts, but do not run
+duplicate frontend services on the tiny VM just for the new deployment.
+
+Existing business endpoints/shared DTOs/Socket.IO rules are reusable. Current
+source uses separate customer/admin HTTP-only cookie sessions, not a general
+Bearer mobile API. Native session/push/payment/location/ticket implementations
+may require adapters or small scoped API extensions; do not duplicate booking
+logic or promise zero API changes for all device features. Remote push/native
+module requirements may need an actual development build/APK. No mobile code
+or API extension implemented, no device/provider tests passed by this review.
+
+Tonight's target: Phase 5 GCP API/data plus actual Vercel customer/admin
+integration and end-to-end acceptance. PHASE-5.md includes completion gate:
+migrations/demo data, both frontend redeploy/configs, roles/session/refresh,
+feature baseline/provider dependencies, Socket.IO, persistence/capacity,
+recovery/operations and cost/idle-stop evidence. Browser cross-site-cookie
+policy may require HTTP proxy/config changes; test rather than assume changing
+base URL is sufficient. Learner will apply Vercel console settings/redeploys.
+Provider-disabled responses are not working-feature evidence. No real money
+or unsolicited messages should be generated by assistant tests.
+
+Only announce the night's target complete after recorded required checks
+pass; otherwise name blockers. Then full mobile next work block, HTML revision
+guide after actual mobile completion, and DevOps resumes Phase 6-13. Today's
+action is plan preparation only: no cloud/Git mutation or new resource,
+runtime config, feature change or deployment performed. Exact next practical
+action remains the private minimum-cost US quote/allowance check, followed
+by scoped access/network preparation. PDF/map updates stay batched.
+
+### VM form quote checkpoint — not provisioned
+
+Learner reports the requested VM form settings are selected, with a displayed
+estimate of USD 6.11/month, about USD 0.01/hour, and explicitly confirms Create
+has not been clicked. Record as learner-reported form quote, not actual billing,
+independently verified settings or proof of a zero-cost Free Tier deployment.
+Shared billing-account allowance remains unanswered. Snapshot schedule/default
+extras and scoped access/network checks remain before creation. Next console
+action: inspect Data protection and clear the default snapshot schedule selection
+on the new VM form; no existing snapshot or policy deletion requested. Planned
+backup/restore acceptance remains required. No cloud/Git mutation or PDF rebuild.
+
+## 2026-12-11: No backups selected; trial expiry and recurring budget clarified
+
+Learner confirmed selecting No backups in the VM create form, not creating
+the VM or deleting existing snapshot resources. Learner continues the track
+but may shut down after the trial; maximum affordable recurring out-of-pocket
+demo cost is INR 500/month, preferably INR 200-300 or less. This is a planning
+ceiling, not an implemented technical spending cap. Updated instructions,
+master plan, Phase 5 cost policy and continuation checkpoint.
+
+Checked current Google documentation: standard USD 300 Welcome credit expires
+90 days from signup even if unused; paid upgrade does not extend expiry. Free
+Tier is separate and account/shared usage dependent. Unupgraded trial stops
+resources at expiry/exhaustion; a Paid account may incur uncovered charges.
+Actual account type, remaining credit/expiry and Free Tier use remain private
+and unverified. No guaranteed post-trial rupee total, paid upgrade, cloud/Git
+mutation, budget modification or stop automation performed. Earlier INR 10,000
+alerts-only budget needs review for the new low budget; notifications do not
+enforce this VM's spending ceiling. Next: private account/allowance check and
+post-credit cost/alerts review, then scoped network/access setup. PDF/map stay
+batched; not regenerated for this checkpoint.
+
+### Custom VPC created; VM network selection next
+
+Learner reported only default in the current project's network list. After
+guided custom-VPC/subnet creation, supplied screenshot visibly shows
+showtime-phase5-vpc: Custom, one subnet, MTU 1460, zero listed firewall rules.
+This proves the visible VPC listing, not subnet region/range, all effective
+organization policies, attached VM identity or live connectivity. Proposed
+subnet remains showtime-phase5-us-central1 / us-central1 / 10.50.0.0/24 until
+selected/checked. Assistant performed no cloud mutation. VM has not been
+reported created. Exact next action: select new VPC/subnet on the existing
+VM form with automatic internal IPv4 and ephemeral external IPv4; then scoped
+firewall, dedicated Reader identity and OS Login/IAP setup. Account allowance,
+budget revision and final VM cost checks remain before VM creation. No PDF/map
+rebuild for this network checkpoint.
+
+### Network form and two firewall rules learner-confirmed
+
+Learner confirmed Done after the instructed new VPC/subnet, automatic internal
+IPv4, ephemeral external IPv4 and Standard us-central1 service-tier selection.
+Then confirmed creation of each instructed ingress rule: priority 1000, logging
+off, network showtime-phase5-vpc, target tag showtime-phase5; IAP source
+35.235.240.0/20 to TCP 22 and public source 0.0.0.0/0 to TCP 80,443. These are
+learner confirmations, not an independent configuration or connectivity audit.
+No VM exists by reported evidence; no login or app port test passed yet.
+
+Next: create showtime-phase5-vm service account with project-wide permissions
+and optional principal grants left empty, then grant Artifact Registry Reader
+only on existing showtime repository. No service account creation/role grant
+is claimed yet. Remaining gates: attached identity/scopes, OS Login/IAP,
+account allowance, lowered budget, final VM review and later capacity/runtime
+checks. No assistant cloud/Git mutation or per-command PDF/map regeneration.
+
+### VM service account and repository Reader grant learner-confirmed
+
+Learner confirmed creating showtime-phase5-vm after instructions to leave
+project-wide roles and optional principal grants empty. Supplied grant-dialog
+screenshot shows resource showtime and Artifact Registry Reader selected;
+principal is intentionally redacted. Clarified that roles/artifactregistry.reader
+is the same role's technical ID, not another required console field. Learner
+then confirmed saving the grant. These confirmations do not prove complete
+effective IAM permissions, attachment to a VM or successful registry access.
+Private service-account email/project identifiers were not read or recovered.
+
+Next: VM form -> Security -> Identity and API access -> select dedicated
+service account and cloud-platform scope; explain IAM is the actual permission
+boundary. OS Login/IAP, final allowance/budget/quote checks and VM creation
+remain pending. No assistant cloud/Git mutation or PDF/map rebuild.
+
+### OS Login form selection evidenced; Balanced disk mismatch caught
+
+Learner explicitly confirmed dedicated VM service account selected and Allow
+full access to all Cloud APIs selected. Subsequent Security screenshot shows
+Control VM access through IAM permissions checked, 2-Step Verification unchecked,
+vTPM/integrity monitoring checked and Secure Boot unchecked. These are create-
+form settings, not proof of a running VM or successful authorized login.
+
+The screenshot also exposes a disk mismatch: USD 9.11/month displayed estimate,
+split into USD 6.11 compute and USD 3.00 for 30 GB Balanced Persistent Disk.
+This supersedes the earlier reported USD 6.11 total; do not infer why it changed.
+Next: change only boot disk type to Standard Persistent Disk, preserve 30 GB
+and Ubuntu 24.04 LTS amd64 non-Pro, then recheck form quote/No backups before
+continuing human IAM, observability/defaults and allowance/budget review. No VM
+creation, cloud mutation by assistant, actual bill or Free Tier pass claimed.
+
+### Disk correction and Ops Agent opt-out learner-confirmed
+
+Learner confirmed Done after instructions to correct the create-form boot disk
+to Standard Persistent Disk, 30 GB, preserving the OS and checking No backups.
+No corrected quote/screenshot provided yet. Then confirmed Done after the
+instruction to uncheck automatic Ops Agent installation (or leave unchecked).
+Detailed observability learning remains Phase 11; direct local logs/capacity
+checks remain required for Phase 5. These are learner-reported form settings,
+not verification of any running VM. Next: human OS Login/IAP role readiness,
+dedicated service-account-use permission and final account/budget/cost review.
+No human IAM grant, VM creation, login or image pull claimed by these steps.
+
+### Human login roles and dedicated identity-use grant learner-confirmed
+
+After project IAM instructions, learner supplied an IAM screenshot showing their
+human principal with existing Owner and inherited organization roles. No private
+identifier is copied here. Guided Grant access to that same human principal
+with Compute OS Admin Login and IAP-secured Tunnel User; learner confirmed Done.
+Then guided Service Account User on the dedicated showtime-phase5-vm service
+account, granted to the learner's own human account; learner confirmed Done.
+No independent effective-IAM audit, running VM, IAP session or successful
+authorized login is established by these confirmations.
+
+Next: update the existing project-scoped monthly budget from the historical
+INR 10,000 setting to INR 200 for early alerts; exclude Promotions, retain
+Free tier credits, use actual thresholds 50/90/100 percent and existing email
+notifications. This is proposed, not executed or an enforced spending cap.
+Actual billing type, earlier shared VM/disk usage and corrected form quote
+remain unanswered; resolve them before VM creation. No assistant cloud/Git
+mutation or PDF/map rebuild.
+
+### Intended project matched; extra-project billing disabled per learner
+
+Billing screenshot showed three identically named projects linked to one billing
+account. Guided private ID comparison with the VM form; no identifiers copied
+into documentation or recovered through local account configuration. Learner
+confirms keeping the matched project and disabling billing on the other two,
+which they report were empty/mistaken creations. Learner also used the word
+deleted; no permanent project-deletion status, resource inventory or absence
+of outstanding charges independently verified. Do not repeat destructive cleanup.
+No assistant cloud mutation. Resume existing project-scoped INR 200 budget
+revision (Promotions excluded, Free tier included, early actual/email alerts),
+then missing account type/prior shared usage/corrected quote and final VM review.
+
+### Lower monthly budget saved per learner; final cost inputs pending
+
+Learner confirmed Done after instructions to save the ID-matched project's
+INR 200 monthly alerts-only budget, all services, actual thresholds 50/90/100
+percent, email enabled, Promotions excluded and Free tier included. Record as
+learner confirmation; no independent settings receipt inspected. Historical
+INR 10,000 amount is superseded, not a current budget target. No hard spending
+cap, automatic stop or guaranteed INR total implied. Next: obtain private-status
+confirmation of account type and prior shared VM/disk usage plus corrected
+Standard-disk form quote, then final form/runtime-stop plan review before
+learner creates VM. No cloud/Git mutation by assistant; no PDF/map rebuild.
+
+### Final account/quote inputs learner-confirmed; creation review next
+
+Learner explicitly reports Free Trial account, first VM/boot disk on this
+billing account, 30 GB Standard Persistent Disk, corrected total form estimate
+USD 6.11/month. These confirmations supersede the prior unanswered inputs and
+Balanced-disk mismatch. No private identifiers inspected; no zero-bill guarantee,
+actual Free Tier credit audit or current remaining balance/expiry inferred.
+
+Next guided action: Availability policies -> VM provisioning model advanced
+settings -> Set a time limit for the VM -> By hours, 6 -> On VM termination:
+Stop. This maxRunDuration backstop resets on stop/start and still requires
+post-creation configuration/runtime verification; it is not yet executed.
+Then final VM settings checklist and learner Create, expecting RUNNING. If the
+time-limit setting is unavailable, resolve before creation. Do not claim VM,
+login, registry access or app deployment exists until actual evidence. No cloud
+or Git mutation by assistant and no PDF/map rebuild for this checkpoint.
+
+### Runtime option located in Machine configuration; 6 hours selected
+
+Earlier documentation-based navigation to Advanced did not match the learner's
+console. Full Advanced screenshot confirms no visible provisioning control
+there, Don't use a reservation selected, Google-managed encryption and the
+corrected 30 GB Standard disk (USD 0.00 displayed) / USD 6.11 total form quote.
+Learner then located the setting in Machine configuration and explicitly
+reports Standard provisioning, Set a time limit for the VM, By hours = 6.
+Do not repeat the incorrect Advanced navigation. Termination action has not
+been explicitly confirmed; next instruction is to ensure Stop, retain final
+reviewed settings, then Create and report Running. No VM creation, automatic
+stop test or login evidence yet. Assistant made no cloud/Git mutation.
+
+### VM Create step learner-confirmed; first IAP login pending
+
+After final settings/Stop instruction and OS Login checkbox explanation,
+learner confirmed Done after the explicit Create instruction. Treat VM creation
+as learner-reported; Running state not yet explicitly confirmed or independently
+inspected. Do not repeat creation. No hardware, saved termination action/time
+limit, actual automatic stop, authorized login, image pull or app runtime proof.
+Next: check existing VM is Running, then learner uses gcloud compute ssh with
+--tunnel-through-iap, explicit us-central1-a and their private matched project ID.
+CLI is used to force IAP despite the VM's external IP; do not open public SSH
+or recover withheld local account configuration. Ask only connection success
+or redacted error. Assistant performed no cloud/Git mutation; guides stay batched.
+
+### First VM shell login screenshot verified
+
+Learner supplied Ubuntu terminal screenshot with first-user home-directory
+creation and a shell prompt on showtime-phase5-vm after the guided explicit
+IAP SSH command. This verifies successful guest shell access; the preceding
+command invocation/transport is not visible in the crop. No private username
+or identifier copied. Standard Ubuntu licensing/no-warranty text is not an error.
+Exact Ubuntu version, architecture, RAM/disk, sudo privilege, saved Stop/time
+limit and registry pull are not established by the banner. Next: read-only
+uname -m, lsb_release -ds, free -h and df -h / in this existing VM shell; then
+privilege/scheduling/identity checks before installing Docker/backend. No app
+deployment, booking/capacity/recovery pass or automatic stop test claimed.
+
+### Learner reports OS/hardware commands done; asks remaining work
+
+Learner reports completing uname/OS/memory/root-disk commands but supplied no
+values; do not label exact hardware or OS version independently verified. Current
+phase still needs privilege/saved Stop scheduling/registry checks, Docker/Compose
+and host proxy setup, backend deployment files/tools/migrations/fresh demo seed,
+HTTPS plus both Vercel integrations, full acceptance/capacity/recovery/cost checks,
+and phase guide/PR workflow. Next small action is a non-interactive sudo privilege
+check in the already-open VM shell, then scheduling verification. No app runtime
+or phase completion claimed; no PDF/map rebuild for a status question.
+
+## 2026-12-17: Remote sudo succeeds; interactive SSH disconnect remains
+
+Learner supplied interactive SSH failures with Broken pipe, including after
+reaching the guest prompt. Troubleshooter reported forward/return connectivity
+REACHABLE and zero issues for permissions, VPC, VM status and boot. Output
+reported Network Management API enabled; learner accepted Monitoring API
+enablement. No private resource identifiers retained in this entry.
+
+Learner then reports `root` from IAP SSH with remote `--command="sudo -n whoami"`.
+This confirms remote execution/passwordless sudo by learner report, not stable
+interactive SSH or a diagnosed disconnect cause. Next: filtered saved scheduling
+readback (maxRunDuration and instanceTerminationAction), expected 21600 seconds
+and STOP. Automatic stop, hardware values, registry pull and backend deployment
+remain unverified. Assistant performed no cloud mutation; no PDF/map rebuild.
+### Scheduling readback matched (17 December)
+
+Learner explicitly answered yes after being asked whether both filtered saved
+values matched 21600 seconds and STOP. Treat saved duration/action as
+learner-confirmed, not a completed automatic-stop runtime test. Next: read back
+OS/architecture/RAM/root-disk values using the successful remote-command path
+before installation. Interactive SSH stability remains unresolved.
+## 2026-12-17: Hardware values reviewed; Docker installation/test reported
+
+Received readback: x86_64, Ubuntu 24.04.5 LTS, 953 MiB total RAM / 469 MiB
+available, no swap; root filesystem 29 GB with 26 GB available. These are idle
+values, not application capacity evidence. Prepared install-phase5-docker.sh
+using Docker's official Ubuntu repository; bash syntax validation passed.
+Learner's first execution failed because the remote script was missing, then
+learner confirmed SCP 100%, installation done, and grouped hello-world/Compose
+check done. Exact versions/test output were not supplied; completion is
+learner-reported. No cloud mutation executed by assistant.
+
+Inspected Phase 2 Compose/API Dockerfile/env configuration: runtime lacks
+migration tools; existing seed guards Phase 2 only. Preserve those guards and
+prepare separate Phase 5 deployment/tooling/demo data. Next learner action:
+install host Nginx/Certbot and verify nginx -t; application deployment, HTTPS,
+registry access, memory/recovery and Vercel integration remain pending.
+
+## 2026-12-19: Attached VM identity reads private API manifest
+
+Learner supplied exact PASS from check-phase5-registry.sh: VM identity can read
+requested private image manifest, no image layers downloaded, temporary Docker
+credentials removed. This verifies manifest access from the learner's run;
+it is not a runtime-image identity or app-health pass. Before this success,
+IAP failed to reach port 22 while learner reports VM stopped; guided Start was
+followed by remote bash reaching a missing /tmp script error. Learner recopied
+the helper and then supplied PASS. Do not attribute the stop to scheduling
+without event evidence or assume /tmp files survive reboot.
+
+Nginx/Certbot install and nginx -t were previously learner-reported done, with
+no raw result supplied. Updated registry helper adds explicit --pull-api mode
+to download linux/amd64 layers and compare image ID/platform to the frozen API
+receipt in phase4-images.json. Shell syntax check passed; execution is pending.
+No layer download, API/DB/Redis startup, HTTPS, Vercel cutover or capacity/
+recovery pass yet. Assistant made no cloud mutation; no PDF/map regeneration.
+
+### API downloaded; false identity mismatch corrected
+
+Learner supplied successful manifest access followed by pull-mode identity FAIL.
+Safe local inspect projection then showed linux/amd64 and ID
+sha256:2c0884cf83742ffc9df059d425ac38f4755f843719f64a2ae81c55d0cdf4b233.
+This matches the frozen API registry/platform manifest digest exactly, while the
+initial helper required only the classic Docker config ID. Docker/containerd
+image-ID semantics explain this false rejection; storage-driver readback was
+not performed. No unrelated image accepted or application started.
+
+Corrected helper checks platform plus the config or manifest identity linked in
+the existing Phase 4 receipt. Added --verify-local-api mode without registry
+access or downloads. Four tests pass: config ID, manifest ID, unknown-ID rejection
+and wrong-platform rejection; bash syntax check passes. Learner must copy the
+updated script and run local-only verification. No rebuild/re-pull needed;
+backend deployment/tooling/fresh-data/HTTPS/capacity/recovery remain pending.
+
+### Local verification reported done; guarded migration image prepared
+
+Learner reports done after corrected --verify-local-api instructions; final
+PASS text not supplied. Previously pasted identity/platform already matched
+saved API manifest. No repeat pull needed. Prepared phase5-tooling Dockerfile
+target and migrate-phase5.cjs: one-time Prisma migrate deploy restricted to
+SHOWTIME_DEPLOYMENT=phase5, host postgres, database showtime_phase5 and
+showtime_phase5_app role. Rejects other ports/schemas/connection overrides;
+does not reset or seed. Prisma diagnostics are suppressed to avoid logging
+private connection details. Existing Phase 2 tools/runtime target preserved.
+
+Nine registry identity / migration guard tests pass; git diff whitespace check
+passes. Learner's next action is a Mac linux/amd64 phase5-tooling build; no build,
+scan, publication or migration executed by assistant. Seed/Compose/private
+settings/HTTPS/Vercel/capacity/recovery still pending. Existing general seed.ts
+is destructive with known example passwords; it will not be used unchanged for
+the public Phase 5 demo. No app deployment or phase completion claimed.
+
+### Tooling build blocked by esbuild ETXTBSY
+
+Learner supplied npm ci failure in dependencies stage, esbuild install.js binary
+validation reporting spawnSync ETXTBSY, Node 24.24.0. Deprecated-package warnings
+preceded this error but did not terminate the build. Similar historical upstream
+reports involve Docker on Apple Silicon; not proof of this instance's cause.
+No dependencies, versions, install hooks, Docker storage or VM resources changed.
+Next: one controlled unchanged build retry with plain progress and complete
+command (learner's pasted retry ended with a backslash). Cancel incomplete shell
+continuation first if present. Repeated failure requires environment investigation;
+tools image build and all later scan/publication/migration steps remain pending.
+
+### Tooling build retry succeeded
+
+Learner supplied successful BuildKit image write/name output for local
+showtime-api-tools:phase5-amd64 with written image ID
+sha256:2adf7451dae868f232d595c3927cfdeaa1f3e279114758c384935d93fcfe9019.
+Unchanged controlled retry passed; original ETXTBSY root cause remains unknown.
+Next: isolated no-network tools-content/platform/non-root/guard smoke check,
+then security scan of this exact tools image before publication. No migration,
+DB startup, registry tools push or scan pass inferred from successful build.
+
+### Tools smoke PASS; exact-image scan prepared
+
+Learner explicitly reports PASS for the no-network tools smoke command checking
+x64 execution, non-root user, Prisma CLI file and migration invalid-target guard.
+Prepared scan-phase5-tools.cjs for the reported built image ID only; no runtime
+image rebuild. It reads the exported image config bytes to link Trivy's config
+ID correctly across Docker storage implementations, checks linux/amd64, scans
+OS and Node packages with the existing digest-pinned scanner, and blocks HIGH/
+CRITICAL, EOL, missing coverage, scanner errors and interrupted/failed cleanup.
+Reports/cache stay under ignored devops/local; temporary export is removed.
+
+Fourteen identity, migration and scanner report-gate unit tests pass; whitespace
+check passes. These tests are not a real image scan. Next learner action: run
+node devops/scripts/scan-phase5-tools.cjs on Mac and supply final result; review
+actual receipt before tools publication. No cloud mutation or guide rebuild.
+
+### Actual tools scan failed; lean migration stage prepared
+
+Learner supplied HIGH 41 / CRITICAL 3 and gate FAIL. Assistant read the exact
+run's summary/tools report at 2026-12-19T18-14-38-334Z-5504ec77: matching image/
+config ID 2adf7451..., cleanup 0, interrupted false. Findings are in Node
+dependencies: npm bundle (brace-expansion/ip-address/pacote/picomatch/sigstore/
+tar) and app dev tools (brace-expansion/cross-spawn/shell-quote). No Alpine
+findings reported. Do not upload this blocked build or ignore findings.
+
+Changed phase5-tooling from full tooling stage to runtime plus Prisma CLI and
+its inspected declared @prisma dependency closure, schema/migrations and guarded
+runner. Retains runtime packages for forthcoming safe demo seed. Does not ship
+general destructive seed.ts; build asserts Prisma CLI can execute --version.
+This removes unnecessary npm/lint/compiler files rather than skipping scans.
+No lockfile/dependency changes. Scanner accepts rebuilt artifact by freezing
+tag ID before export, scanning that ID, checking report config identity and
+checking tag remains unchanged. Failed receipt preserved.
+
+Fourteen unit tests and whitespace check pass; no replacement image built or
+actual scan performed by assistant. Next learner action: rebuild tools and run
+scan only after successful build. No zero-finding claim or registry publication.
+
+### Lean tools actual scan passes; private publication helper ready
+
+Learner reports PASS. Assistant inspected actual latest run
+2026-12-19T18-24-48-648Z-1d45dac5: image/config digest
+sha256:b955ce4f71f0e9169a187d53da2008a950cc6ea9c2abee29402a9b857ae1cbbc,
+linux/amd64, HIGH 0 / CRITICAL 0, cleanup 0, interrupted false. Re-evaluated full
+tools report with the gate and verified current scan-input hashes unchanged.
+No severity/exclusion weakening; earlier failing receipt preserved.
+
+Prepared publish-phase5-tools.cjs: validates latest clean scan (no older-pass
+fallback), freezes scanned ID, accepts private API reference without echoing it,
+derives api-tools destination inside existing Mumbai/showtime repository, tags
+by config digest, uploads and verifies registry platform manifest/config digest
+and stable tag. Safe publication receipt excludes private destination/project
+identifiers. Twenty unit tests pass; actual receipt/input validation passes;
+whitespace check passes. Learner runs upload command next; assistant made no
+registry/cloud mutation. VM tools pull/data/services/HTTPS/Vercel and recovery/
+capacity remain pending. No phase completion or PDF/map regeneration.
+
+## 2026-12-20: Tools publication verified; VM digest-pinned pull prepared
+
+Learner reports publication PASS. Assistant reviewed actual safe receipt
+2026-12-19T18-27-30-461Z-8e6362ae: uploadCompleted true, passed true,
+interrupted false; scanned config b955ce4f... linked to registry/platform
+manifest sha256:2e7c576f339f20dc76b615258465e18c31740b8922679d3a7fbc6b0280a7eb30.
+Recorded safe non-identifying phase5-tools-verification.json. No independent
+live cloud inventory or VM tools runtime inferred from publication receipt.
+
+Extended learner-run registry helper with --pull-tools: derives existing
+api-tools repository privately from prior API reference, pins reviewed platform
+digest, uses attached VM token, checks known config/manifest IDs and platform,
+then runs Prisma --version with no network in a temporary container. Credentials
+removed; no migration/database/API service starts. Twenty-three unit tests and
+bash syntax check pass; VM pull/smoke execution pending. Next learner action:
+copy updated helper then run --pull-tools. Assistant made no cloud mutation;
+Compose/settings/demo data/HTTPS/Vercel/capacity/recovery still pending.
+
+### VM tools pull helper ordering bug corrected
+
+Learner supplied `image: unbound variable` at --pull-tools derivation. Assistant
+confirmed script used image before reading stdin; failure occurred before token
+request or image download. Corrected read/validate/derive order using a shared
+input function. Added tag/digest stdin regression, empty-input clear failure and
+wrong-package checks. All 26 tests, bash syntax and whitespace checks pass.
+Next learner step: copy corrected helper and rerun same --pull-tools command.
+No successful VM tools pull or Prisma smoke claimed; no rebuild/rescan/upload
+required for this host-only helper fix. Assistant made no cloud mutation.
+
+### VM tools pull and Prisma smoke PASS; data configuration prepared
+
+Learner supplied exact PASS: VM tools identity/platform match and Prisma CLI
+runs without database access, application not started, temporary Docker auth
+removed. This establishes the reviewed tools artifact/CLI on VM; no migration
+or app-health acceptance implied.
+
+Prepared devops/phase5/compose.yaml, guarded init-postgres.sql and prepare-host.sh
+plus short README. Data-only project uses isolated volumes/internal network,
+no published ports, authenticated Redis, separate non-superuser Postgres app
+role, bounded logs and starting memory limits. VM preparation generates fresh
+root-only env files atomically, preserves existing credentials and blocks
+partial settings; does not start services, pull images or run migrations.
+Private directory excluded from Git/build context. General destructive seed
+not used. Postgres/Redis tags still need actual digest/runtime review.
+
+Validated bash syntax and Python generator syntax; synthetic temp-env test
+checked distinct secrets, DB/Redis credential consistency, 0600 permissions and
+Compose config --quiet. No real credentials read/generated by assistant, no
+containers started. Whitespace check passes. Next: learner copies directory
+to /tmp/phase5 and runs preparation with private stdin reference. Actual VM
+configuration, data startup/seed/restore, API/HTTPS/Vercel/capacity pending.
+
+### Private settings reported PASS; data startup/auth helper ready
+
+Learner reports PASS after prepare-host.sh instructions. Treat private settings/
+Compose validation as learner-reported; no password files inspected by assistant.
+Prepared start-data.sh for existing VM: verifies official image references,
+pulls/pins observed linux/amd64 digests, preserves other settings/credentials,
+starts only Postgres/Redis with bounded health wait, checks dedicated app login,
+restricted DB role/ownership, authenticated Redis and rejection without auth.
+No migration, seed, reset, external port or VM resource resizing. Diagnostics
+stay root-only; safe data-verification.json records outcome and public image IDs.
+
+Bash/Python syntax, official-image ref/digest guard cases and simulated Docker
+start/auth flow pass. Simulation included Redis NOAUTH exit status 1 and
+preservation of unrelated private env entries; no real Docker/cloud commands
+executed by assistant. Next learner action: copy new helper and run with sudo.
+Actual startup/auth, capacity, data-image vulnerability audit, migration/data,
+recovery and API/HTTPS/Vercel still pending. No phase completion claimed.
+
+### Data startup PASS reported; first migration next
+
+Learner reports PASS after start-data.sh, whose final gate checks data-service
+health, dedicated app password/role/ownership and positive/negative Redis auth.
+Raw output/safe VM data-verification receipt not supplied; exact runtime data
+image digests not independently reviewed. No repeat startup or data reset.
+
+Reviewed schema/migration source: 12 migration directories, 21 app models;
+no required superuser extension found in migrations. Next learner action:
+run existing isolated migrate Compose service with --rm --no-deps --pull never,
+using root-only private settings and existing pinned tools image. Migration
+creates/updates tables, not demo seed or API startup. Actual migration result,
+table checks, safe fixture, data-image audit, capacity/recovery and both Vercel
+integrations remain pending. Assistant executed no cloud commands.
+
+### Migration PASS reported; safe feature-oriented demo fixture prepared
+
+Learner reports migration PASS; exact command output/table inventory not pasted.
+Prepared separate seed.cjs, keeping existing destructive development seed unused.
+New script requires dedicated Phase 5 URL/app role, opt-in and strong distinct
+demo passwords; locks/transactions all changes and refuses nonempty app data
+without matching marker/accounts. Repeat runs preserve bookings and passwords.
+Fixtures cover fictional offline SVG posters, movies/upcoming title, events,
+3 cities/6 screens/144 seats, non-overlapping future sessions, past/customer/
+guest bookings and eligible reviews, wallet ledger, coupons and food. All are
+synthetic and do not count as end-to-end booking/provider acceptance.
+
+Added explicit seed Compose job, read-only source bind into existing verified
+tools image. Updated preparation --existing mode preserves all existing private
+settings/pins and creates root-only demo credentials once; no new private API
+reference required. No image rebuild, dependency changes or extra cloud service.
+
+Thirty-three unit tests pass, including wrong-target/password guards, schedule
+headroom, repeat/nonempty guards and a full simulated fixture checked against
+Prisma model fields, seat uniqueness, review eligibility and wallet ledger.
+Synthetic generator test validates demo password separation/0600, exclusive
+no-overwrite and updated Compose config; bash/whitespace checks pass. These are
+not actual DB execution. Next learner action: copy folder, refresh existing
+configuration, run explicit seed job. API/HTTPS/Vercel, provider feature tests,
+data-image audit, capacity/recovery and phase PR remain pending.
+
+### Demo seed PASS reported; loopback API startup/read checks prepared
+
+Learner reports PASS after seed job; detailed fixture summary not pasted. No
+actual business API booking/payment/provider acceptance inferred from fixture.
+Added application-profile API to Compose: existing reviewed immutable image,
+non-root, 127.0.0.1:4000 binding, bounded logs/memory, internal DB network plus
+outbound bridge. Prepared start-api.sh to install updated public Compose and
+start only API (no pulls, migration, reseed or data recreation), wait for health,
+check artifact/user/binding/restarts/OOM, read seeded movies/events/shows/seat
+map through HTTP and record startup latency/memory. Seat map uses DB and Redis.
+Safe receipt stays on VM; raw startup diagnostics root-only.
+
+Bash/Python syntax, synthetic valid/rejected startup states, fixture response
+checks and Docker Compose port/network/memory validation pass. No real VM API
+startup/read performed by assistant. Memory is a startup snapshot, not load/
+capacity acceptance; historical image scan is not a current vulnerability audit.
+Next learner action: copy updated folder then run start-api.sh. HTTPS/Vercel/
+browser auth/full booking/live updates/provider checks, current image audit,
+backup/restore/persistence/capacity/stop-path/PR remain pending.
+
+### Local backend smoke PASS reported; free hostname chosen
+
+Learner reports PASS after start-api.sh. Memory line/safe runtime receipt not
+supplied; treat loopback startup/read/binding/restart checks as learner-reported,
+not independent capacity or browser/provider acceptance. No repeat startup.
+Learner explicitly chose no owned domain/free hostname for HTTPS. Reviewed
+DuckDNS official free-service/update documentation; selected it for stable
+hostname with ephemeral VM IP, without paid Cloud DNS or reserved static IP.
+
+Next learner action: create hostname in their own DuckDNS account and privately
+set current IPv4 to the running VM external IPv4. Request only success, not
+hostname/IP/account/token identifiers. No DNS/account/cloud mutation by assistant.
+Automatic private-token DNS updates, TLS/renewal and restart/reachability tests
+still to prepare/verify; all Vercel/browser/business/recovery/capacity/current
+image audit and cost/phase PR gates remain. No night/phase completion claimed.
+
+### DuckDNS IPv4 update reported; DNS/HTTP certificate readiness prepared
+
+Learner reports hostname/current IPv4 update done after guided DuckDNS steps.
+Actual hostname/addresses not requested or recorded. Prepared prepare-http.py:
+private stdin hostname, strict single-label DuckDNS validation, A matches VM
+metadata IPv4, AAAA absent; dedicated HTTP challenge-only Nginx site and local
+probe, validation/activation rollback and no replacement of unrelated sites or
+existing HTTPS config. No certificate, paid DNS/static IP, public API proxy or
+automatic DNS update. Hostname/log stay on VM; safe receipt has booleans only.
+
+Reviewed official Certbot webroot and DuckDNS docs. Six hostname/DNS/template
+tests pass; no live cloud/DNS/Nginx command by assistant. Learner's next action:
+set hostname variable privately, copy/run helper, then curl public challenge
+path from Mac and report fixed response only. Certificate issuance waits for
+external HTTP reachability. Prior full browser/booking/provider/current-image/
+capacity/restore/cost/phase PR gates remain pending.
+
+## 2026-12-21: HTTP readiness reported done; certificate request prepared
+
+Learner asked what hostname means; clarified full chosen DuckDNS address only,
+without https/path. Learner then reports done after copying/running HTTP helper,
+and done after external Mac curl expected showtime-acme-ready. Exact response or
+safe VM readiness receipt not supplied; this is learner-reported evidence only.
+
+Prepared issue-certificate.py with explicit --accept-terms acceptance, saved
+hostname/current DNS verification, Certbot webroot certonly against fixed Let's
+Encrypt production CA, keep-until-expiring and conditional old-client no-email
+flag. Captures private logs on VM; validates resulting certificate DNS SAN and
+24h validity, saves safe expiry receipt. No private key read/copied by assistant.
+Certificate issuance does not activate Nginx TLS or verify renewal.
+
+Ten Python DNS/hostname/certificate command/SAN tests pass; whitespace check
+passes. Next learner action: copy updated folder and run helper if accepting
+linked Subscriber Agreement. No actual CA request or cloud mutation by assistant;
+no certificate issued evidence yet. All HTTPS/Vercel/current-image/feature/
+renewal/DNS automation/recovery/capacity/cost/phase PR gates still pending.
+
+### Certificate step reported done; HTTPS proxy activation prepared
+
+Learner reports done after certificate request instructions with explicit terms
+flag. Exact PASS/expiry/safe receipt not supplied; no assistant live CA/cloud
+action. Prepared activate-https.py: requires issuance receipt, rechecks SAN/
+expiry and API readiness, updates only dedicated Nginx site, validates certificate/
+key/config, reloads, probes trusted TLS with real hostname/SNI through loopback
+resolve (no insecure flags), DB-backed catalog, canonical HTTP redirect and
+Engine.IO polling handshake. Preserves /api and admin/socket URI paths, sets
+upgrade headers and TLS1.2/1.3; rolls previous site back on failed activation.
+Renewal deploy hook prepared, but renewal/timer execution not verified.
+
+Fifteen Python tests pass across DNS/certificate/TLS guards/templates/commands;
+whitespace check passes. These tests do not prove installed Nginx syntax or live
+TLS: actual helper runs nginx -t and certificate-trusted probes on learner VM.
+Next learner action: copy folder, run activation. External HTTPS, actual WebSocket/
+live seat events, Vercel/browser auth, current image audit, all feature/provider,
+renewal/dynamic DNS restart/recovery/load/cost/PR gates remain pending.
+
+### Public HTTPS health reported working; renewal rehearsal next
+
+Learner reports TLS activation done and public Mac HTTPS health working after
+expected {"ok":true} curl. Exact TLS receipt not supplied; record externally
+trusted HTTPS /health as learner-reported. No live endpoint queried by assistant.
+No repeat certificate request needed. Polling/root API helper success does not
+prove full browser auth, live WebSocket seat updates or Vercel cutover.
+
+Reviewed official Certbot dry-run/deploy-hook docs. Next learner action: renewal
+dry-run scoped to this cert against explicit staging endpoint, requesting deploy
+hooks, then direct execution of the prepared reload hook (separate exit status
+check because renewal success alone is not hook execution proof). Actual rehearsal,
+periodic timer, dynamic DNS restart path, current image audit, frontend/business/
+provider/recovery/capacity/cost and PR gates remain pending. No cloud mutation.
+
+### Renewal trial reported done; private-token DNS automation prepared
+
+Learner reports done after scoped staging renewal dry-run and direct reload
+hook instructions. Exact PASS/log not supplied; no timer/cold-boot inference.
+Prepared duckdns-update.py: validates candidate private token through HTTPS
+provider update and current-VM DNS match before storing root-only; preserves
+existing same token, refuses silent different-token replacement. Installed boot
+oneshot and five-minute running-VM timer use saved private file; Certbot timer
+enabled and ordered after successful DNS service and Nginx. No cloud VM start,
+reserved IP, paid DNS, raw credential output or account configuration inspection.
+
+Twenty Python tests pass across DNS/cert/TLS/updater helpers, including synthetic
+token permissions/no overwrite, request-error redaction and mocked successful
+update receipt without hostname/IP/token. Whitespace check passes. No actual
+provider request, token read or systemd install by assistant. Next learner step:
+copy folder, hidden token prompt on Mac, pipe into VM installer, unset local
+variable; report final PASS/error only. Actual boot/timer state and subsequent
+stop/start/DNS/HTTPS/data persistence still pending, followed by Vercel/full
+features/current image audit/recovery/capacity/cost/phase PR gates.
+
+### DNS automation reported done; cold-boot baseline helper prepared
+
+Learner reports done after private token install/unset instructions. Exact PASS/
+safe automation receipt not supplied; do not infer verified cold-boot behaviour.
+Prepared restart-check.py baseline/verify: readiness checks, DB app-role target,
+all 21 tables count/checksum without returning raw rows, service image identity,
+boot marker and bounded one-hour Redis persistence probe. Keeps baseline/marker
+private and installs helper under /opt for use after temporary folder cleanup.
+No service repair, migration, reset or credential rotation. Verify requires
+actual boot change, unchanged DB/images, persisted Redis probe, healthy services,
+timers and DNS update in current boot plus trusted local HTTPS; reports actual
+IPv4 change boolean, keeping addresses hidden. External Mac test follows.
+
+Twenty-three Python tests pass, including same-boot false-pass rejection,
+data/image-change rejection and read-only table coverage. Whitespace check
+passes. No baseline or actual VM stop/start by assistant. Next learner action:
+copy folder and run baseline; only then guide same-VM Stop/Start and verify
+within one hour. Manual restart does not establish max-runtime automatic Stop;
+backup/restore/current-image/Vercel/full-feature/capacity/cost/PR gates remain.
+
+## 2026-12-22: Restart test blocked at bounded Redis probe; diagnose expiry first
+
+Learner reported baseline PASS, then unchanged-boot rejection. Guided full
+same-VM Stop, wait stopped, Start, then verify. Latest supplied error is Redis
+probe differs or expired. Known helper checks changed boot and unchanged DB/
+image snapshot before this point, but no independent live receipt reviewed.
+One-hour probe deadline may have elapsed across sessions; actual age/TTL unknown.
+Neither Redis data loss nor a complete persistence pass is inferred.
+
+Added read-only diagnose mode: age/TTL and marker presence/match/boot booleans,
+no actual probe/token/addresses printed. Does not replace baseline, write Redis
+or reset data. Twenty-six Python tests pass including expected-expiry vs early
+missing vs different-marker classification. Next learner action: copy corrected
+helper and run diagnose. If genuinely expired, fresh test must preserve previous
+evidence and require another real restart; no automatic baseline overwrite or
+flush. Restart/HTTPS-after-boot/full Phase 5 acceptance remains pending.
+
+### Expiry confirmed by diagnostic; preserved-history rearm prepared
+
+Learner supplied diagnostic: baselineAgeSeconds 52270, oneHourWindowElapsed true,
+redisTtlSeconds -2, marker absent/mismatch false, bootChanged true. The one-hour
+test window elapsed (~14h31m); absence is consistent with normal TTL expiry,
+not proof of Redis data loss or successful persistence. No app data altered.
+
+Prepared explicit rearm-expired mode: health/current snapshot checks and
+original changed-boot/unchanged DB+image checks, then only expired missing probe
+permits rearm. Archives old root-only evidence, NX-writes new dedicated marker,
+atomically saves new baseline under lock. New probe windows 24h with duration
+stored in baseline; legacy records default one hour. App session/seat-hold TTLs
+untouched. Another real restart required after rearm; ordinary baseline cannot
+overwrite evidence. Twenty-eight Python tests pass including refusal cases and
+archive preservation. Next learner action: copy/run rearm-expired, then new
+Stop/Start/verify/external HTTPS proof. No cloud mutation by assistant.
+
+### Fresh restart and public HTTPS reported working; Vercel cutover next
+
+Learner reported rearm PASS, encountered the unchanged-boot guard again, then
+reported actual Stop/Start and verification passed. After the requested Mac
+HTTPS /health probe, learner confirms working. These are learner-reported
+results; no final safe receipt or IPv4-change boolean reviewed. No claim that
+the public address actually rotated or that automatic six-hour Stop was tested.
+
+Inspected frontend source: customer VITE_API_URL defaults /api, Socket.IO uses
+VITE_SOCKET_URL or website origin; admin VITE_API_URL defaults /api/admin.
+Both HTTP clients include credentials. Next learner action is customer Vercel
+Production API/Socket URL update and redeploy, keeping old settings privately
+for rollback. Admin follows with /api/admin. Initial catalog success will not
+prove cookie sessions or live sockets; browser auth/refresh/logout and both
+frontend feature checks remain required. If browser third-party cookie rules
+block sessions, evaluate a same-origin HTTP proxy without disabling privacy.
+No frontend config or live Vercel change performed by assistant. Other Phase 5
+security/recovery/capacity/cost acceptance gates remain open.
+
+### Vercel customer/admin and booking flow reported working
+
+Learner applied frontend environment settings/redeploy instructions. Existing
+Secret-typed public VITE_API_URL could not change type in the supplied Vercel
+screenshot; guided recreating only that URL variable as Config, preserving
+VITE_ prefix and Production scope. Customer API /api and socket HTTPS origin,
+then admin /api/admin instructed. Learner reports customer and admin login,
+page refresh and logout/login working. Admin demo password was viewed by the
+learner directly on VM; assistant did not read or receive credentials.
+
+Learner's done confirms requested customer booking/My Bookings/matching admin
+booking walkthrough. No actual booking ID, payment mode, network trace or
+long-lived access-token expiry observed. Record as learner-reported success,
+not complete feature/provider/session-isolation acceptance. Next: independent
+browser sessions on same show, hold/release seat visibility without refresh,
+without payment. Source SeatMapPage subscribes via useShowRoom(showId). Live
+updates and actual WebSocket transport remain to verify; recovery, image audit,
+capacity/cost and other Phase 5 gates stay open. No phase completion claim.
+
+### Learner chooses to defer acceptance, save checkpoint and start mobile
+
+Learner asked to run remaining checks later, then requested commit/push and
+mobile after this phase. Clarified saving a working implementation checkpoint
+is possible without declaring Phase 5 complete. Updated handoff, plan, mobile
+order and durable instructions: save existing devops/phase-5-vm work first;
+full customer/admin React Native follows on its own branch, then deferred
+Phase 5 acceptance before Phases 6-13. No feature/test requirements removed.
+No Render teardown, cloud mutation, Git commit or push by assistant. Learner
+will run explicit staging/review/commit/push commands. First deferred check
+remains independent-browser seat hold/release, with other security/provider/
+recovery/capacity/cost gaps preserved. Phase-end interactive guide revision
+remains deferred because phase acceptance is not complete.

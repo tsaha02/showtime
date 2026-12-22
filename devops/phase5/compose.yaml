@@ -1,0 +1,120 @@
+# Backend lab. API is loopback-only; data has no published ports. UIs stay Vercel.
+name: showtime-phase5
+
+x-logs: &logs
+  driver: local
+  options:
+    max-size: 5m
+    max-file: '2'
+
+services:
+  postgres:
+    image: ${POSTGRES_IMAGE:?Private compose settings required}
+    env_file: ./private/postgres.env
+    command: [postgres, -c, shared_buffers=32MB, -c, max_connections=20, -c, work_mem=2MB, -c, maintenance_work_mem=32MB]
+    restart: unless-stopped
+    mem_limit: 192m
+    logging: *logs
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - type: bind
+        source: ./init-postgres.sql
+        target: /docker-entrypoint-initdb.d/01-app-role.sql
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d showtime_phase5']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    networks: [data]
+
+  redis:
+    image: ${REDIS_IMAGE:?Private compose settings required}
+    env_file: ./private/redis.env
+    command: [sh, -c, 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD" --maxmemory 64mb --maxmemory-policy noeviction']
+    restart: unless-stopped
+    mem_limit: 96m
+    logging: *logs
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -qx PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    networks: [data]
+
+  migrate:
+    profiles: [tools]
+    image: ${TOOLS_IMAGE:?Verified tools image required}
+    user: node
+    init: true
+    env_file: ./private/api.env
+    command: [node, /app/devops/scripts/migrate-phase5.cjs]
+    mem_limit: 256m
+    restart: 'no'
+    logging: *logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+
+  api:
+    profiles: [application]
+    image: ${API_IMAGE:?Verified API image required}
+    user: node
+    init: true
+    env_file: ./private/api.env
+    environment:
+      NODE_OPTIONS: --max-old-space-size=160
+    ports: ['127.0.0.1:4000:4000']
+    mem_limit: 256m
+    restart: unless-stopped
+    logging: *logs
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [data, outbound]
+
+  seed:
+    profiles: [tools]
+    image: ${TOOLS_IMAGE:?Verified tools image required}
+    user: node
+    init: true
+    env_file:
+      - ./private/api.env
+      - ./private/demo.env
+    command: [node, /app/devops/phase5/seed.cjs]
+    mem_limit: 256m
+    restart: 'no'
+    logging: *logs
+    volumes:
+      - type: bind
+        source: ./seed.cjs
+        target: /app/devops/phase5/seed.cjs
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+
+networks:
+  data:
+    internal: true
+  outbound: {}
+
+volumes:
+  postgres-data: {}
+  redis-data: {}

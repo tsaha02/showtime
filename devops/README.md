@@ -1,10 +1,11 @@
 # ShowTime → GCP: DevOps Learning Plan
 
-This is the master plan for moving ShowTime off Vercel + Render and onto
-Google Cloud (GCP). Each step teaches one DevOps concept and also
-applies it to this real project.
+This is the master plan for moving ShowTime's backend/data from Render to
+Google Cloud (GCP), while customer and admin frontends stay on Vercel per
+the learner's 10 December decision. Each step teaches one DevOps concept
+and applies it to this real project.
 
-Revision 1.4 — 10 December 2026. The Markdown plan is the source of truth;
+Revision 1.5 — 10 December 2026. The Markdown plan is the source of truth;
 [the PDF guide](ShowTime-DevOps-Learning-Plan.pdf) is generated from it.
 All phases are planned until completion evidence is recorded in the journal.
 
@@ -34,12 +35,29 @@ instructions live in [AGENTS.md](../AGENTS.md).
 
 Decisions already made:
 
+**Cost priority, 10 December:** learner clarified that this is a negligible-
+traffic practice app for a boss demo. Minimize ongoing cost; no production-
+size or always-on paid topology by default. Learner chose a US Free Tier VM
+candidate; [Phase 5 plan](PHASE-5.md) now uses e2-micro/1 GB/30 GB Standard
+subject to capacity/eligibility checks, demo-hour public IP and idle shutdown.
+Preserve all learning phases; time-bound paid later labs and revisit the
+final hosting topology against this priority. Historical calculator figures
+below are not current resource approvals or a spending target.
+
+**Budget clarification, 11 December:** maximum affordable recurring demo cost
+is INR 500/month out of pocket, ideally INR 200-300 or less, including taxes
+and retained resources. Assess the baseline without temporary trial credits.
+This is a planning limit, not an enforced cap; continued paid hosting is not
+automatic when the trial ends. Prefer on-demand demos or verified cleanup
+if a measured configuration cannot meet this budget.
+
 | Topic | Decision |
 |---|---|
 | GCP account | Plan around the advertised **$300 / 90-day free trial**, subject to account eligibility and current terms; confirm before provisioning |
 | Domain | No paid domain. Use free **nip.io** hostnames (e.g. `showtime.34.12.56.78.nip.io`), which still get real HTTPS |
 | Working style | The assistant writes the files and explains every line. **You run** the commands and click through the console |
-| Old deployment | Vercel + Render **stay live** until GCP is fully working, then get shut down after cutover validation (Phase 13) |
+| Frontend hosting | Customer + admin remain on Vercel, including after GCP learning; change API/socket URLs or proxy/config only as needed |
+| Old backend | Retain Render until verified GCP backend replacement and retention/recovery review; no automatic Vercel teardown |
 | Environments | Separate staging/production namespaces, database users/databases, Redis instances, and secrets |
 | Availability | Zonal GKE and Spot nodes are a cost-conscious learning setup; interruption and recovery are part of the exercises |
 
@@ -64,41 +82,29 @@ be a manual job from memory and `DEPLOYMENT.md`.
 
 ## 2. Where we are going
 
-```
-   Developer ──git push──► GitHub ──► GitHub Actions (CI/CD)
-                                       │ 1. lint, typecheck, test, build
-                                       │ 2. build Docker images, scan them
-                                       │ 3. push images ──► Artifact Registry
-                                       │ 4. deploy ───────┐
-                                                          ▼
- ┌──────────────────────── GKE cluster (Kubernetes) ──────────────────────────┐
- │                                                                             │
- │  Internet ──► Load Balancer IP ──► NGINX Ingress Controller (HTTPS via      │
- │                                     cert-manager + Let's Encrypt)           │
- │     showtime.<IP>.nip.io   /             ──► web pods   (nginx + React)     │
- │     admin.<IP>.nip.io      /             ──► admin pods (nginx + React)     │
- │     both hosts             /api, /socket.io ──► api pods (Node, 2+ copies)  │
- │                                                    │                        │
- │                                  redis (StatefulSet) ◄┤                     │
- └────────────────────────────────────────────────────┼────────────────────────┘
-                                                      │ private network
-                                              Cloud SQL (managed PostgreSQL)
+```text
+Customer React website (Vercel) --+
+Admin React website (Vercel) -----+-- HTTPS --> GCP API entry point
+Future full native mobile -------+                 |
+                                               API container
+                                                /       \
+                                      PostgreSQL         Redis
 
- Secrets: Secret Manager → Kubernetes Secrets
- Logs/metrics/alerts: Cloud Logging + Cloud Monitoring
- All GCP resources defined in Terraform (state stored in a GCS bucket)
+GitHub CI -> verified images -> Artifact Registry -> controlled backend deploy
+Later: Cloud SQL / Kubernetes / Terraform / monitoring learning labs
+Final paid backend topology follows minimum-cost review; frontends stay Vercel
 ```
 
 ### Where does each piece live, and why?
 
-| Piece | Where on GCP | Why this choice |
+| Piece | Hosting plan | Why this choice |
 |---|---|---|
-| **Frontends** (web, admin) | Docker image: **Nginx** serving the built React files, running in GKE | Same deploy process as the API. You also learn Nginx config by writing a real one |
-| **API** | Docker image running in **GKE** (Kubernetes), 2+ replicas | Socket.io needs long-lived connections. Kubernetes keeps it running, restarts it if it crashes, and scales it |
-| **Database** (Postgres) | **Cloud SQL**, Google's managed Postgres | You don't run databases in containers in production unless you have to. Configure and verify backups and recovery. Select the instance tier and price for the chosen region; HA requires a supported configuration |
-| **Redis** | Inside the cluster as a **StatefulSet** | A budget learning choice that teaches StatefulSets and persistent volumes. Losing seat locks affects active customers; test recovery and prove durable booking constraints still prevent double booking |
+| **Frontends** (web, admin) | Existing Vercel deployments | Learner's chosen low-cost hosting; images built in earlier phases remain learning artifacts |
+| **API** | Docker on one small GCP VM first; GKE as a later time-bounded lab | Existing HTTP/Socket.IO business APIs serve web/admin and future full mobile; no frontend fleet required |
+| **Database** (Postgres) | Isolated fresh demo DB on the VM first; Cloud SQL export/restore lab in Phase 6 | Learn managed backups/recovery without making an always-on paid database a prerequisite; final hosting follows cost review |
+| **Redis** | Private Compose service first; StatefulSet learning later | Seat locks/pub-sub need tested recovery; durable booking constraints remain the source of truth |
 | **Docker images** | **Artifact Registry** | GCP's private Docker image store |
-| **Routing + HTTPS** | **NGINX Ingress Controller** + **cert-manager** | One public IP serves all three apps by hostname and path, with free auto-renewing certificates |
+| **Routing + HTTPS** | Nginx on API VM first; Ingress/Gateway/cert-manager later labs | HTTPS API and tested Vercel session/proxy/Socket.IO integration; browser sites remain on Vercel |
 | **Secrets** (JWT, Stripe, …) | **Secret Manager** → Kubernetes Secrets | Never in git, never in images |
 
 ### One design improvement we'll make along the way
@@ -107,14 +113,13 @@ Today the frontends call the API on a **different domain**
 (`vercel.app` → `onrender.com`). That needs CORS, `SameSite=None`
 cookies, and an API URL baked into the frontend at build time.
 
-On GCP, the Ingress will send `/api` and `/socket.io` on the **same
-hostname** to the API. The frontend can then just call `/api`. The
-benefits:
-
-- No cross-site cookie problems.
-- **"Build once, deploy anywhere":** the same frontend image works in
-  local, staging, and production because it contains no
-  environment-specific URL. This is a core DevOps principle.
+With Vercel retained, verify direct HTTPS API cookies/CORS or a same-origin
+HTTP rewrite/proxy with correct cookie/path handling. Test Socket.IO separately;
+do not assume an HTTP proxy supports WebSockets or that SameSite=None alone
+overcomes browser cookie policy. Vite API/socket settings require a frontend
+redeploy to take effect. Keep UI/business screens intact unless a concrete
+integration fix is required. Local same-origin Docker lessons remain valid;
+they are not proof the new hybrid deployment works.
 
 ---
 
@@ -564,15 +569,17 @@ registry by hand. (Automation comes in Phase 9. Do it manually once
 first so you know what the automation does.)
 
 **Checkpoint, 10 December:** technical publication checks verified on
-devops/phase-4-gcp, committed/pushed as 857de8f in
-[PR #14](https://github.com/tsaha02/showtime/pull/14) (open). Three linux/amd64 images carry source 45c11fc,
+devops/phase-4-gcp, merged in
+[PR #14](https://github.com/tsaha02/showtime/pull/14) as fef20bf. Local main,
+origin/main and GitHub main were verified synced. Three linux/amd64 images carry source 45c11fc,
 actual exact-image scans show 0 HIGH/0 CRITICAL, and real remote-manifest/
 digest-pinned pull receipts match each configuration ID/platform/revision.
 See [PHASE-4.md](PHASE-4.md) and [safe identity evidence](phase4-verification.json).
 Initial billing view is checked (empty service table; reporting follow-up remains).
-CI run 48383227000 passed all three jobs on 857de8f; both frontend previews
-passed. Final progress checkpoint push, its CI and PR merge remain, along
-with learner recap/guide review. No new cloud app runtime claimed. Phases 5–13 are the
+Final PR head 15982bd passed all six checks in run 48385169085; the earlier
+857de8f run also passed with downloaded behaviour/scan receipts reviewed.
+Main CI 48387034144 also passed all three jobs on merged fef20bf. Learner recap/guide review
+and billing reporting follow-up remain. No new cloud app runtime claimed. Phases 5–13 are the
 nine future phases after this phase closes; deferred lessons remain separate.
 
 **Concepts**
@@ -595,8 +602,40 @@ commit SHA, and you can explain the image URL format.
 
 ### Phase 5: First cloud deploy on a single VM (Nginx + HTTPS by hand)
 
-**Goal:** get ShowTime live on GCP the "classic" way: one Linux server
-running Docker Compose behind Nginx with a Let's Encrypt certificate.
+**Latest checkpoint, 22 December:** GCP API/Postgres/Redis and public HTTPS
+are deployed according to learner reports; both Vercel frontends' login,
+page refresh/logout/login and customer-to-admin booking flow are reported
+working. Manual restart/persistence and public HTTPS after boot are reported
+passed. Remaining live-update, permissions/provider, current image audit,
+backup/recovery, capacity and cost checks remain open. Learner chose to defer
+them, commit/push this implementation checkpoint, then start full customer/admin
+mobile. Resume deferred Phase 5 acceptance before Phase 6; this supersedes the
+earlier requirement to finish every Phase 5 check before beginning mobile.
+See CONTINUE.md and MOBILE_PLAN.md for the exact handoff; no phase completion
+or old deployment retirement is claimed.
+
+**Checkpoint, 10 December:** branch `devops/phase-5-vm` verified at merged
+main fef20bf. [Phase 5 plan](PHASE-5.md) is prepared with five milestones and
+revised US Free Tier candidate e2-micro/1 GB RAM/30 GB Standard disk,
+demo-hour ephemeral IP, isolated demo data and scoped access. Learner chose
+the US cost option; initial 4 GB/Mumbai/Balanced proposal is superseded.
+Quote review, deployment files and all cloud provisioning remain unexecuted.
+An extra migration/seed tooling image is needed; the three published runtime
+images do not include those tools. No existing local/Render data is reused.
+
+**Interview order update:** learner chose fresh demo data and reports old
+Render PostgreSQL "Expired / Suspended". Complete Phase 5's GCP backend/data
+and both Vercel frontend integrations with all practical checks, then insert
+the full customer AND admin Android React Native app before Phase 6. The
+earlier small-MVP/4-5 hour scope is superseded; see [MOBILE_PLAN.md](../MOBILE_PLAN.md).
+Resume Phases 6-13 afterwards; preserve every learning phase. Tonight's target
+is verified web/admin backend readiness, not mobile implementation.
+Cloud SQL is not required to run Phase 5 API/Postgres/Redis on one VM. Old
+deployment deletion is not a prerequisite and remains a separate verified
+cleanup/cutover decision; no old resources have been removed by this work.
+
+**Goal:** run ShowTime's backend/data on one Linux VM using Docker Compose
+behind Nginx/HTTPS, and make existing customer/admin Vercel apps work against it.
 This is the best way to *really* learn Linux, SSH, firewalls, and
 Nginx before Kubernetes hides those details from you.
 
@@ -607,8 +646,10 @@ Nginx before Kubernetes hides those details from you.
   for ShowTime; what is retained and charged after stopping/deleting a VM.
   Calculator comparison in Phase 0 does not count as learning these topics.
 - **SSH and firewall rules:** only ports 22, 80, and 443 open.
-- **Static external IP:** an IP address that doesn't change, so your
-  nip.io hostname stays valid.
+- **External IP:** compare demo-hour ephemeral IPv4 (released on stop) with
+  a separately priced short static-IP reservation. Static IP stabilizes a
+  nip.io hostname but keeps billing while reserved; rehearse hostname/TLS
+  after IP changes. No permanent reserved address by default for this demo.
 - **nip.io:** free DNS. `anything.34.12.56.78.nip.io` resolves to
   `34.12.56.78`, so no domain purchase is needed.
 - **HTTPS with Let's Encrypt (certbot):** free TLS certificates and
@@ -621,16 +662,21 @@ request with a request ID, check listening ports, and diagnose one broken
 DNS/proxy/backend configuration. Add a basic uptime check now; Phase 11
 expands observability. Record cleanup for the VM, disks, and reserved IP.
 
-**Done when:** ShowTime works over `https://` on the VM, you can diagnose
-a failed request from logs and network checks, and your journal records
-every command. Then **delete unused VM resources** to save credit.
+**Done when:** existing Vercel customer/admin apps work end-to-end against
+the VM's HTTPS API, required feature/session/live-update/persistence/capacity
+checks pass, you can diagnose a failed request from logs/network evidence,
+and the journal records actual execution. Then clean up unused lab resources,
+preserving the verified active backend/demo data; apply tested idle-stop rules.
 
 ---
 
 ### Phase 6: Managed database (Cloud SQL) and secrets
 
-**Goal:** move Postgres to Cloud SQL, copy the real data from Render,
-and store secrets properly.
+**Goal:** learn managed Postgres and secrets using an isolated copy of the
+verified Phase 5 demo database. Learner chose fresh demo data for the interview;
+do not claim old Render records were migrated. If old records are later needed,
+review their recoverability separately. Provision this paid lab only for the
+required learning/check window; permanent Cloud SQL hosting needs cost review.
 
 **Concepts**
 - **Managed vs self-hosted database:** with Cloud SQL, Google handles
@@ -640,8 +686,9 @@ and store secrets properly.
   VPC, never from the public internet.
 - **Backups and point-in-time recovery:** how you undo a disaster.
   We'll practise a restore.
-- **`pg_dump` / `pg_restore`:** export from Render, import to Cloud
-  SQL.
+- **`pg_dump` / `pg_restore`:** export the verified Phase 5 demo database,
+  restore into an isolated Cloud SQL target and compare data. Use Render as
+  a source only if separately requested and an actual export is available.
 - **Migrations in deployment:** `prisma migrate deploy` runs as a
   separate step *before* the new API version starts (not inside the
   API's startup).
@@ -661,7 +708,7 @@ what previous application version can still run against the new schema.
 Serialize migrations per environment. Keep staging/production releases
 from overlapping in the deployment workflow.
 
-**Done when:** Cloud SQL holds a copy of your Render data, automatic
+**Done when:** Cloud SQL holds a verified copy of the chosen source data, automatic
 backups are configured, a restore to a separate database/instance has
 been verified, environments cannot access each other's data, and every
 secret is in Secret Manager. Nothing secret is in git. Record recovery
@@ -711,8 +758,9 @@ protected by PostgreSQL constraints even when temporary locks disappear.
 
 ### Phase 8: GKE (Kubernetes on GCP) with NGINX Ingress and HTTPS
 
-**Goal:** run the same manifests on a real GKE cluster, publicly
-reachable over HTTPS.
+**Goal:** practise the backend manifests on a real GKE cluster, publicly
+reachable over HTTPS, with web/admin still on Vercel. This is a time-bounded
+learning lab; permanent paid hosting is a separate cost decision.
 
 **Concepts**
 - **GKE Standard, zonal, Spot node pool:** the cheap and educational
@@ -873,7 +921,8 @@ find the cause in the logs, and fix it.
 
 ### Phase 13: Cutover, cleanup, and final documentation
 
-**Goal:** GCP becomes the real home of ShowTime.
+**Goal:** verify ShowTime's GCP backend/data cutover and recovery, with
+customer/admin frontends remaining on Vercel.
 
 **Steps**
 - [ ] Rehearse the cutover and restore first. Record the maintenance
@@ -881,7 +930,9 @@ find the cause in the logs, and fix it.
 - [ ] Freeze booking/admin writes on the old deployment, let in-flight
       work finish, then take the final Render snapshot/export. Keep the
       old database read-only while verifying the import.
-- [ ] Final data sync from Render → Cloud SQL (`pg_dump` / `pg_restore`);
+- [ ] Final data sync from the active source database to the chosen GCP target
+      (`pg_dump` / `pg_restore`); choose final hosting against the demo's
+      minimum-cost requirement, not an assumed always-on paid topology;
       compare row counts and key booking/payment relationships. Do not
       use the destructive demo seed as a migration mechanism.
 - [ ] Switch traffic/frontend URLs, run acceptance checks, then enable
@@ -890,7 +941,8 @@ find the cause in the logs, and fix it.
 - [ ] Full end-to-end test on production: register, login, book with
       a Stripe test card, admin panel, and live seat updates.
 - [ ] Retain a verified backup and a defined observation window. Shut
-      down Render + Vercel only after acceptance and recovery checks pass.
+      down unused Render services only after acceptance and recovery checks
+      pass. Keep both Vercel frontend projects; no mandatory frontend removal.
       Remove unused Render Redis as well; confirm data retention before
       deleting the old database.
 - [ ] Rewrite `DEPLOYMENT.md` with verified GCP operational instructions

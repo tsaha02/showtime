@@ -16,7 +16,9 @@ offline document: no server, npm install, external fonts or live app access.
   final PR/main CI evidence is recorded separately from new Phase 4 checks.
 - Phase 4 connected build/scan/tag/push/pull flow, API/web/admin selector,
   clickable URL parts, project/location/IAM/service-account/VPC/cost basics,
-  related files and actual safe identity evidence. Cost review/PR still pending.
+  related files and actual safe identity evidence. PR #14 merged, final PR CI
+  passed, local main synced. Initial billing view was empty; reporting
+  follow-up and learning recap remain. Cloud application runtime is future work.
 - Customer/admin variants, image/container/Compose comparison and file changes.
 - Short manager-facing summaries and the remaining phase 5–13 roadmap.
 
